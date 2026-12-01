@@ -651,6 +651,41 @@ h1{font-size:1.75rem;font-weight:600}
 .pop-bars b{text-align:start}.pop-bars small{grid-column:1/-1;color:var(--muted);font-size:.74rem}
 .pop-kv{margin:0;display:grid;gap:0}.pop-kv div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}.pop-kv div:last-child{border-bottom:0}
 .pop-kv dt{color:var(--muted)}.pop-kv dd{margin:0;font-weight:600}
+/* customer panel: profile, consents and figures (2026-12-01 redesign) */
+.cp{gap:var(--s4)}
+.cp-head{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.cp-av{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(150deg,#8A1030,#E8650A);color:#FBEFE3;font-weight:700;font-size:1.25rem;flex:none;box-shadow:0 8px 20px rgb(138 16 48 / .35)}
+.cp-id{display:grid;gap:4px;min-width:0;flex:1}
+.cp-id>b{font-family:var(--f-display);font-size:1.2rem;line-height:1.2}
+.cp-meta>span:first-child{white-space:nowrap}
+.cp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.8rem;color:var(--muted)}
+.cp-meta .sep{width:3px;height:3px;border-radius:50%;background:var(--line-2)}
+.cp-ok{color:var(--ok)}.cp-wait{color:var(--warn)}
+.cp-pe{display:flex;align-items:center;gap:6px}
+.cp-chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px 4px 10px;border-radius:999px;background:var(--accent-soft);border:1px solid rgb(255 123 63 / .3);color:var(--ink);text-decoration:none;font-size:.82rem;font-weight:500;transition:background-color .2s var(--ease)}
+.cp-chip:hover{background:rgb(255 123 63 / .2)}.cp-chip .ico{width:16px;height:16px;color:var(--accent)}
+.cp-h{font-size:.82rem!important;color:var(--muted)!important;font-weight:500!important;margin-bottom:-6px}
+.cp-cons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.cp-con{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:8px 10px;align-items:center;padding:12px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line);transition:border-color .2s var(--ease),background-color .2s var(--ease)}
+.cp-con.on{border-color:rgb(91 192 138 / .35);background:linear-gradient(160deg,rgb(91 192 138 / .08),var(--bg-2))}
+.cp-ci{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface-2);color:var(--muted)}
+.cp-con.on .cp-ci{background:var(--ok-soft);color:var(--ok)}
+.cp-ci .ico{width:18px;height:18px}
+.cp-cl{display:grid;min-width:0}.cp-cl b{font-size:.86rem;font-weight:500;line-height:1.3}.cp-cl small{font-size:.74rem;color:var(--muted)}
+.cp-con.on .cp-cl small{color:var(--ok)}
+.cp-con .sw{grid-column:1/-1;justify-self:start}
+.cp-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.cp-st{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line)}
+.cp-si{grid-row:1/3;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.cp-si .ico{width:19px;height:19px}
+.cp-st small{font-size:.76rem;color:var(--muted)}
+.cp-st b{font-family:var(--f-display);font-size:1.15rem;font-weight:600;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}
+.cp-st b .data{font-family:var(--f-data);font-size:1.2rem;direction:ltr}
+.cp-st b em{font-style:normal;font-size:.74rem;color:var(--muted);font-weight:400;font-family:var(--f-body)}
+.cp-act{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:.86rem;font-weight:600}
+.cp-act.stay{background:var(--surface-3);color:var(--ink-2)}.cp-act.up{background:var(--ok-soft);color:var(--ok)}.cp-act.down{background:var(--warn-soft);color:var(--warn)}.cp-act.off{background:var(--surface-3);color:var(--muted)}
+.cp-to{font-size:.84rem;color:var(--ink-2);font-family:var(--f-body)}
+@media (max-width:560px){.cp-pe{flex-basis:100%}.cp-meta>span{white-space:nowrap}.cp-cons{grid-template-columns:1fr}.cp-con{grid-template-columns:auto 1fr auto;grid-template-rows:auto}.cp-con .sw{grid-column:auto}.cp-stats{grid-template-columns:1fr}}
 /* services dashboard */
 .dstat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--s2)}
 .dstat a{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s3);border-radius:var(--r);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color var(--dur) var(--ease),transform var(--dur) var(--ease)}
@@ -1594,10 +1629,21 @@ function customerSide(){
   var ev=(S.appEvents||[]).filter(function(x){return x.ref===custRef}).slice(-20).reverse();
   var alerts=((S.appAlerts||{})[custRef]||[]);
   var cat=activeCatalog();
-  var pf=custProfile(custRef);return '<div class="card"><div class="cust-id"><span class="av" aria-hidden="true">'+esc(pf.name.charAt(0))+'</span><span><b>'+esc(pf.name)+'</b><small>حساب <span class="data">'+pf.acctMasked+'</span> · Rank '+(row.rank||'—')+' · بيانات اصطناعية</small></span>'+(function(){var P=personaOf(custRef);return P?'<span class="cust-pe"><a href="#persona" data-perref="'+custRef+'">'+P.primary.ar+'</a>'+personaInfo(custRef,'pi-cust')+'</span>':''})()+'</div><h2>حالة العميل الآن</h2><ul class="checks">'+
-    '<li>'+pillFor(!!(S.consents[custRef]||{}).confirmed,'أكّد','لم يؤكد')+'<span>شاشة الموافقة في التطبيق</span></li>'+
-    [['analysis','تحليل الإنفاق'],['location','الموقع'],['marketing','العروض والتنبيهات']].map(function(x){return '<li>'+pillFor(cs[x[0]],'مفعّلة','متوقفة')+'<span>'+x[1]+' <button type="button" class="btn" data-act="consent" data-k="'+x[0]+'" aria-label="'+(cs[x[0]]?'أوقف':'فعّل')+' '+x[1]+' للعميل"'+dis()+'>'+(cs[x[0]]?'أوقف':'فعّل')+'</button></span></li>'}).join('')+'</ul>'+
-    '<div class="kpis">'+kpi(esc(acc.plan||row.plan||'—'),'الباقة الحالية'+(acc.plan&&acc.plan!==row.plan?' (غيّرها العميل)':''))+kpi(d?fmt(d.cashback,2):'—','كاش باك الشهر (د.أ)')+kpi(acc.vaultClaimed?'0.00':fmt(row.vault_balance||0,2),'رصيد الـ vault'+(acc.vaultClaimed?' (سحبه)':''))+kpi(d?ACT_AR[d.act]+(d.act!=='stay'?' ← '+d.best:''):'خارج التحليل','قرار الوكيل الآن')+'</div></div>'+
+  var pf=custProfile(custRef),P=personaOf(custRef),conf=!!(S.consents[custRef]||{}).confirmed,plan=acc.plan||row.plan||'—';
+  var CI={analysis:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',location:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',marketing:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>'};
+  var actCls=d?(d.act==='upgrade'?'up':d.act==='downgrade'?'down':'stay'):'off';
+  return '<div class="card cp">'+
+    '<div class="cp-head"><span class="cp-av" aria-hidden="true">'+esc(pf.name.charAt(0))+'</span><div class="cp-id"><b>'+esc(pf.name)+'</b><span class="cp-meta"><span>حساب <span class="data ltr">'+pf.acctMasked+'</span></span><span class="sep" aria-hidden="true"></span><span>Rank '+(row.rank||'—')+'</span><span class="sep" aria-hidden="true"></span><span class="'+(conf?'cp-ok':'cp-wait')+'">'+(conf?'أكّد الموافقة':'لم يؤكد بعد')+'</span></span></div>'+
+      (P?'<div class="cp-pe"><a href="#persona" data-perref="'+custRef+'" class="cp-chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+P.primary.ic+'</svg>'+P.primary.ar+'</a>'+personaInfo(custRef,'pi-cust')+'</div>':'')+'</div>'+
+    '<h2 class="cp-h">موافقات العميل</h2><div class="cp-cons">'+[['analysis','تحليل الإنفاق'],['location','الموقع'],['marketing','العروض والتنبيهات']].map(function(x){var on=cs[x[0]];
+      return '<div class="cp-con'+(on?' on':'')+'"><span class="cp-ci" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24">'+CI[x[0]]+'</svg></span><span class="cp-cl"><b>'+x[1]+'</b><small>'+(on?'مفعّلة':'متوقفة')+'</small></span>'+
+        '<button type="button" class="sw" role="switch" aria-checked="'+on+'" data-act="consent" data-k="'+x[0]+'" aria-label="'+x[1]+' للعميل"'+dis()+'><i aria-hidden="true"></i></button></div>'}).join('')+'</div>'+
+    '<div class="cp-stats">'+
+      '<div class="cp-st"><span class="cp-si" aria-hidden="true">'+ico('services')+'</span><small>الباقة الحالية'+(acc.plan&&acc.plan!==row.plan?' · غيّرها العميل':'')+'</small><b class="ltr">'+esc(plan)+'</b></div>'+
+      '<div class="cp-st"><span class="cp-si" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.8-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.5-.6-3-1.6M12 6v2M12 16v2"/></svg></span><small>كاش باك الشهر</small><b><span class="data">'+(d?fmt(d.cashback,2):'—')+'</span> <em>د.أ</em></b></div>'+
+      '<div class="cp-st"><span class="cp-si" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg></span><small>رصيد الـ vault'+(acc.vaultClaimed?' · سحبه':'')+'</small><b><span class="data">'+(acc.vaultClaimed?'0.00':fmt(row.vault_balance||0,2))+'</span> <em>د.أ</em></b></div>'+
+      '<div class="cp-st"><span class="cp-si" aria-hidden="true">'+ico('decide')+'</span><small>قرار الوكيل الآن</small><b><span class="cp-act '+actCls+'">'+(d?ACT_AR[d.act]:'خارج التحليل')+'</span>'+(d&&d.act!=='stay'?'<span class="cp-to ltr">→ '+d.best+'</span>':'')+'</b></div>'+
+    '</div></div>'+
   agentCard()+
   '<div class="card"><h2>تنبيهات وصلت التطبيق</h2>'+
     (S.state.kill?'<div class="note bad">زر الإيقاف مفعّل: التطبيق يعرض «التنبيهات متوقفة من البنك».</div>':'')+
