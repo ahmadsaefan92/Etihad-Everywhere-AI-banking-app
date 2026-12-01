@@ -700,9 +700,21 @@ function applyState(s){
   if(s.open&&$('ee').hidden)openEE(s.open);
 }
 window.addEventListener('message',function(e){
-  if(e.source!==window.parent||!e.data||e.data.type!=='ee-state')return;
-  applyState(e.data);
+  if(e.source!==window.parent||!e.data)return;
+  if(e.data.type==='ee-state'){applyState(e.data);return}
+  if(e.data.type==='ee-cmd')onCmd(e.data);
 });
+/* commands from the bank's console: the Location Agent patrols this customer, or shows a sample notification */
+function onCmd(c){
+  if(c.cmd==='preview'&&c.alert){showPush({title:'Sample · '+c.alert.title,body:c.alert.body});return}
+  if(c.cmd==='patrol'){
+    if(!c.on){if(GEO.walk)walkToggle(false);return}
+    if(!CONFIRMED||!CONSENT.location){emit('walk',{on:false,blocked:!CONFIRMED?'not-confirmed':'location-off'});return}   /* the customer's choice wins */
+    if(LOC.status!=='ok')useSample();
+    if(!Object.keys(GEO.base).length)geoInit();
+    if(!GEO.walk)walkToggle(true);
+  }
+}
 renderHub();
 if(window.parent!==window){try{window.parent.postMessage({type:'ee-ready'},'*')}catch(e){}}
 if(location.hash==='#etihad-everywhere')openEE('you');
