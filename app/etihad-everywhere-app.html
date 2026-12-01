@@ -356,6 +356,11 @@ button,input{font:inherit;color:inherit}
 .push span{font-size:.82rem;color:var(--ink-2)}
 .walkbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .walkbar .st{font-size:.78rem;color:var(--muted)}
+.walkbar.on{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 10px;border-radius:14px;background:#FFF0E8;animation:drop .3s var(--ease) both}
+.walkbar.on .st{flex:1;color:var(--ink-2);font-size:.84rem}.walkbar.on .st b{color:var(--ink)}
+.wk-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--o2);color:#fff;animation:step 1s ease-in-out infinite alternate}.wk-ic .ico{width:18px;height:18px}
+.wk-stop{min-height:40px}
+@keyframes step{from{transform:translateY(0)}to{transform:translateY(-2px)}}
 .zone{position:absolute;z-index:1;border-radius:50%;border:1.5px dashed rgb(240 78 26 / .45);background:rgb(240 78 26 / .06);transform:translate(-50%,-50%);pointer-events:none}
 .zone.in{border-color:var(--o2);background:rgb(240 78 26 / .16)}
 .locating{display:grid;justify-items:center;gap:10px;padding:26px 10px;text-align:center;color:var(--ink-2)}
@@ -545,9 +550,13 @@ function consentStep2(){
    if it is blocked or slow, open the map at an approximate area at once (clearly labelled) and keep listening quietly:
    the moment the device allows it, the map switches to the real position. No error screen, no "Try again". */
 var LOCW={retry:null,watch:null};
+/* the customer starts walking by themselves 2–3 minutes after the map has a position (once per visit; Stop ends it for good) */
+var AUTOWALK={t:null,done:false};
+function scheduleWalk(){if(AUTOWALK.t||AUTOWALK.done||GEO.walk)return;AUTOWALK.t=setTimeout(function(){AUTOWALK.t=null;
+  if(AUTOWALK.done||GEO.walk||!CONSENT.location||LOC.status!=='ok'||!OFFERS.length)return;if(!Object.keys(GEO.base).length)geoInit();AUTOWALK.done=true;walkToggle(true)},120000+Math.floor(Math.random()*60000))}
 function goLive(p){var first=!LOC||LOC.sample||LOC.status!=='ok';LOC={status:'ok',lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy),sample:false};clearInterval(LOCW.retry);LOCW.retry=null;
-  if(first){emit('location',{status:'live',accuracy:LOC.acc});geoInit();watchLive();if(!$('ee').hidden)renderEE();sendNearby()}}
-function goApprox(why){if(LOC.status==='ok'&&!LOC.sample)return;LOC={status:'ok',lat:SAMPLE_LOC.lat,lng:SAMPLE_LOC.lng,acc:SAMPLE_LOC.acc,sample:true,approx:true,why:why};emit('location',{status:'approx'});geoInit();if(!$('ee').hidden)renderEE();sendNearby();
+  if(first){emit('location',{status:'live',accuracy:LOC.acc});geoInit();watchLive();if(!$('ee').hidden)renderEE();sendNearby();scheduleWalk()}}
+function goApprox(why){if(LOC.status==='ok'&&!LOC.sample)return;LOC={status:'ok',lat:SAMPLE_LOC.lat,lng:SAMPLE_LOC.lng,acc:SAMPLE_LOC.acc,sample:true,approx:true,why:why};emit('location',{status:'approx'});geoInit();if(!$('ee').hidden)renderEE();sendNearby();scheduleWalk();
   /* keep trying quietly: a device that allows location later switches the map to the real position */
   if(!LOCW.retry&&('geolocation' in navigator))LOCW.retry=setInterval(function(){if(!CONSENT.location){clearInterval(LOCW.retry);LOCW.retry=null;return}try{navigator.geolocation.getCurrentPosition(goLive,function(){},{enableHighAccuracy:true,timeout:8000,maximumAge:30000})}catch(e){}},20000)}
 function locate(){
@@ -671,15 +680,13 @@ function mapCard2(){
   var zone='<span class="zone'+(anyIn?' in':'')+'" style="left:50%;top:56%;width:'+(2*zr).toFixed(1)+'%;height:'+(2*zr*1.15).toFixed(1)+'%" aria-hidden="true"></span>';
   return '<div class="card" style="padding:12px;gap:10px">'+
     '<div class="row sb"><h3>Shops around you</h3><span class="pill p-w">'+(LOC.approx?'Approximate':LOC.sample?'Sample location':'Live')+'</span></div>'+
-    '<div class="walkbar"><button type="button" class="btn'+(GEO.walk?'':' primary')+'" data-act="walk-mode" aria-pressed="'+GEO.walk+'">'+ico('walk')+(GEO.walk?'Stop walking':'Walk around')+'</button>'+
-      '<span class="st" role="status">'+(GEO.walk&&nx?'Walking to '+esc(nx.name)+' · '+nx.dist+' m':anyIn?'You are near '+esc(OFFERS.filter(function(o){return GEO.inside[o.id]}).map(function(o){return o.name}).join(', ')):(SVC.locationAlerts===false?'Location alerts are paused by the bank':'Alerts come by themselves within '+GEO.r+' m of a shop'))+'</span></div>'+
+    (GEO.walk?'<div class="walkbar on" role="status"><span class="wk-ic" aria-hidden="true">'+ico('walk')+'</span><span class="st">'+(nx?'Walking to <b>'+esc(nx.name)+'</b> · '+nx.dist+' m':'Walking')+'</span><button type="button" class="btn ghost wk-stop" data-act="walk-mode">Stop</button></div>':'')+
     '<div class="chips" role="group" aria-label="Filter shops">'+[['all','All shops'],['discount','Card discounts'],['cashback','Cashback']].map(function(f){return '<button type="button" data-act="filter" data-f="'+f[0]+'" aria-pressed="'+(EE.filter===f[0])+'">'+f[1]+'</button>'}).join('')+'</div>'+
     '<div class="map2" role="group" aria-label="Map of shops around you">'+mapSvg().replace('<svg ','<svg class="base" style="transform:scale('+(0.9+EE.zoom*0.1).toFixed(2)+')" ')+
     zone+'<span class="accring" style="width:'+ring+'px;height:'+ring+'px" aria-hidden="true"></span>'+route+shops+youBalloon()+
     '<span class="count"><i aria-hidden="true"></i>'+inv+' shops in view</span>'+
     '<span class="ctrl"><button type="button" data-act="zoom" data-z="in" aria-label="Zoom in">+</button><button type="button" data-act="zoom" data-z="out" aria-label="Zoom out">−</button><button type="button" data-act="recenter" aria-label="Centre on me">'+ico('crosshair')+'</button></span>'+
     '<span class="maptag2">'+(LOC.approx?'Approximate area · Shmeisani, Amman':LOC.sample?esc(SAMPLE_LOC.label):'±'+LOC.acc+' m · on this device only')+'</span></div>'+
-    (LOC.approx?'<p class="approx-note" role="status">'+ico('pin')+'<span>'+esc(LOC.why||'')+' The map moves to your real position as soon as your device shares it.</span></p>':'')+
     (sel?'<div class="callout" role="region" aria-label="'+esc(sel.name)+'"><div class="row"><span class="lg" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;background:'+sel.color+'">'+ico('store')+'</span><span style="display:grid"><b>'+esc(sel.name)+'</b><span class="pill p-o" style="justify-self:start">'+(sel.type==='discount'?sel.rate+'% off with your card':sel.rate+'% cashback')+'</span></span><button type="button" class="x" data-act="shop-close" aria-label="Close '+esc(sel.name)+'">×</button></div>'+
       '<div class="meta"><span>'+ico('pin')+(sel.dist<1000?sel.dist+' m':(sel.dist/1000).toFixed(1)+' km')+'</span><span>'+ico('walk')+Math.max(1,Math.round(sel.dist/80))+' min walk</span><span>'+ico('tag')+'+ Rank '+ME.rank+' cashback</span></div>'+
       '<div class="row"><button type="button" class="btn primary" data-act="shop-offer" data-id="'+sel.id+'">See what you gain</button><button type="button" class="btn" data-act="walk" aria-pressed="'+EE.walk+'">'+(EE.walk?'Hide route':'Show route')+'</button></div></div>':'')+
@@ -830,7 +837,7 @@ document.addEventListener('click',function(e){
   if(a==='mute'){muteSheet();return}
   if(a==='mute-set'){setMute(b.getAttribute('data-m'));return}
   if(a==='mute-off'){setMute(null);return}
-  if(a==='walk-mode'){if(!GEO.base||!Object.keys(GEO.base).length)geoInit();walkToggle(!GEO.walk);focusAct('walk-mode');return}
+  if(a==='walk-mode'){if(GEO.walk){walkToggle(false);AUTOWALK.done=true}else{if(!Object.keys(GEO.base).length)geoInit();walkToggle(true)}return}
   if(a==='shop-offer'){a='pin'}
   if(a==='pin'){var pid=b.getAttribute('data-id');EE.openOffer=pid;var po=OFFERS.filter(function(o){return o.id===pid})[0];emit('offer-calc',{id:pid,name:po&&po.name});renderEE();var row=document.querySelector('[data-act="offer"][data-id="'+pid+'"]');if(row){row.scrollIntoView({block:'center'});row.focus({preventScroll:true})}return}
   if(a==='back')closeEE();
