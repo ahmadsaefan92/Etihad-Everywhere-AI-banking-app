@@ -735,6 +735,41 @@ pre.code{max-width:100%}
   .nav-btn{display:none!important}
 }
 @media (pointer:coarse){.nav-btn{display:none!important}}
+/* ---------- calm layer (impeccable + ui-ux-pro-max, 2026-12-01): chapters, previews, no side stripes, more air ---------- */
+:root{--ease-q:cubic-bezier(.22,1,.36,1)}
+.navlinks{justify-content:flex-start;gap:2px}
+.navlinks a{padding:6px 14px;border-radius:999px;transition:background-color .2s var(--ease-q),color .2s var(--ease-q)}
+.navlinks a b{font-family:var(--f-body);font-weight:500;font-size:.9rem}
+.subnav{border-top:1px solid var(--line)}
+.subnav .wrap{display:flex;flex-wrap:nowrap!important;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:6px!important}
+main [id]{scroll-margin-top:calc(var(--top-h,120px) + 8px)}
+.subnav .wrap::-webkit-scrollbar{display:none}
+.subnav a{flex:none;white-space:nowrap;text-decoration:none;color:var(--muted);font-size:.8rem;padding:4px 12px;border-radius:999px;border:1px solid transparent;transition:color .2s var(--ease-q),border-color .2s var(--ease-q)}
+.subnav a:hover{color:var(--ink)}
+.subnav a[aria-current="true"]{color:var(--ink);border-color:var(--line)}
+.subnav.swap a{animation:subin .3s var(--ease-q) both}
+@keyframes subin{from{transform:translateY(-4px)}to{transform:none}}
+section{padding-block:88px}
+.sec-head{margin-bottom:36px}
+.sec-head.rv{transform:translateY(18px);transition:transform .6s var(--ease-q)}
+.sec-head.rv.in{transform:none}
+.card{border-color:transparent}
+.quote,.gate,.hero-out{border-inline-start:0;padding:10px 14px;background:var(--surface-2);border-radius:10px}
+.pol{border-inline-start-width:1px}
+.s-vision{border-inline-start:0;border:1px solid var(--line)}
+/* technical sections: a preview and one button */
+.fold-sec .sec-body{position:relative;max-height:300px;overflow:hidden;transition:max-height .5s var(--ease-q)}
+.fold-sec .sec-body::after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--bg));pointer-events:none;transition:opacity .3s var(--ease-q)}
+section.band.fold-sec .sec-body::after{background:linear-gradient(transparent,var(--surface))}
+.fold-sec.open .sec-body{max-height:none;overflow:visible}
+.fold-sec.open .sec-body::after{opacity:0}
+.more-btn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.92rem;font-weight:500;cursor:pointer;transition:border-color .2s var(--ease-q),transform .12s var(--ease-q)}
+.more-btn:hover{border-color:var(--accent)}
+.more-btn:active{transform:scale(.97)}
+.more-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .25s var(--ease-q)}
+.more-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+@media (max-width:620px){section{padding-block:56px}.fold-sec .sec-body{max-height:240px}}
+@media (prefers-reduced-motion:reduce){.sec-head.rv{transform:none;transition:none}.subnav.swap a{animation:none}.fold-sec .sec-body{transition:none}}
 </style>
 
 <div dir="rtl" lang="ar">
@@ -2603,6 +2638,52 @@ Email_1 → shop@example.com</pre>
 (function(){
 /* page language and direction for screen readers (WCAG 3.1.1) */
 document.documentElement.lang='ar';document.documentElement.dir='rtl';
+
+/* ---------- calm reading (impeccable distill + ui-ux-pro-max, 2026-12-01) ----------
+   26 tabs became 6 chapters; a second row lists the current chapter's sections.
+   Technical sections open as a short preview with "Read the whole section", so the story stays short and nothing is removed. */
+var CHAPTERS=[
+  ['الفكرة','Idea',['identity','story','why','strategy']],
+  ['الخدمة','Product',['how','platform','savings','persona','demo']],
+  ['النتائج','Results',['dashboard','business']],
+  ['البيانات والذكاء','Data & AI',['data','dama','ai','asaki','context-eng']],
+  ['الأمان والامتثال','Trust',['security','ai-security','compliance','policies','cbj-ai','dimensions']],
+  ['التنفيذ','Delivery',['research','risks','delivery','plan']]];
+var FOLD=['strategy','platform','data','dama','ai','asaki','context-eng','security','ai-security','compliance','policies','cbj-ai','dimensions','research','risks','delivery'];
+(function(){
+  var nav=document.querySelector('.navlinks'),names={};
+  [].forEach.call(nav.querySelectorAll('a'),function(a){names[a.getAttribute('href').slice(1)]=a.textContent});
+  nav.innerHTML=CHAPTERS.map(function(c,i){return '<a href="#'+c[2][0]+'" data-ch="'+i+'"><b>'+c[0]+'</b></a>'}).join('');
+  var sub=document.createElement('nav');sub.className='subnav';sub.setAttribute('aria-label','أقسام الفصل');
+  document.querySelector('.top').appendChild(sub);
+  window.EE_CH={names:names,sub:sub,cur:-1,show:function(i,id){
+    if(i!==this.cur){this.cur=i;sub.innerHTML='<div class="wrap">'+CHAPTERS[i][2].map(function(s){return '<a href="#'+s+'" data-s="'+s+'">'+esc0(names[s]||s)+'</a>'}).join('')+'</div>';sub.classList.remove('swap');void sub.offsetWidth;sub.classList.add('swap')}
+    [].forEach.call(sub.querySelectorAll('a'),function(a){if(a.getAttribute('data-s')===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+    var cur=sub.querySelector('[aria-current]');if(cur&&cur.scrollIntoView)try{var w=sub.firstChild,r=cur.getBoundingClientRect(),n=w.getBoundingClientRect();if(r.left<n.left||r.right>n.right)w.scrollBy({left:r.left<n.left?r.left-n.left-24:r.right-n.right+24})}catch(e){}
+  }};
+  function esc0(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  window.EE_CH.show(0,'identity');
+  /* in-page links stop below the two-row header */
+  var topH=function(){document.documentElement.style.setProperty('--top-h',document.querySelector('.top').offsetHeight+'px')};topH();window.addEventListener('resize',topH);
+  /* fold the technical sections into previews */
+  FOLD.forEach(function(id){var s=document.getElementById(id);if(!s)return;var h=s.querySelector('.sec-head');if(!h)return;
+    var body=document.createElement('div');body.className='sec-body';body.id=id+'-body';
+    while(h.nextSibling)body.appendChild(h.nextSibling);h.parentNode.appendChild(body);
+    var b=document.createElement('button');b.type='button';b.className='more-btn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',body.id);
+    b.innerHTML='<span>اقرأ القسم كاملاً</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    h.parentNode.appendChild(b);s.classList.add('fold-sec');
+    b.addEventListener('click',function(){var open=!s.classList.contains('open');s.classList.toggle('open',open);b.setAttribute('aria-expanded',open);b.querySelector('span').textContent=open?'اطوِ القسم':'اقرأ القسم كاملاً';if(!open)s.scrollIntoView({block:'start'})});
+    /* keyboard and in-page links never land on hidden content */
+    body.addEventListener('focusin',function(){if(!s.classList.contains('open'))b.click()});
+  });
+  function openFor(hash){var t=hash&&document.getElementById(hash.slice(1));if(!t)return;var s=t.closest('.fold-sec');if(s&&t!==s&&!s.classList.contains('open')){s.classList.add('open');var mb=s.querySelector('.more-btn');mb.setAttribute('aria-expanded','true');mb.querySelector('span').textContent='اطوِ القسم';requestAnimationFrame(function(){t.scrollIntoView({block:'start'})})}}
+  window.addEventListener('hashchange',function(){openFor(location.hash)});openFor(location.hash);
+  /* sections slide up a little as they arrive (transform only: content is never invisible) */
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    [].forEach.call(document.querySelectorAll('main section .sec-head'),function(h){h.classList.add('rv');ro.observe(h)});
+  }
+})();
 /* section tabs: arrows, edge fades, and keep the current tab fully in view (works in RTL, where scrollLeft runs negative) */
 var NAV=document.querySelector('.navlinks');
 function navState(){
@@ -2620,9 +2701,10 @@ NAV.addEventListener('scroll',navState,{passive:true});window.addEventListener('
 /* highlight the tab of the section in view */
 (function(){
   if(!('IntersectionObserver' in window))return;
-  var links=[].slice.call(document.querySelectorAll('.navlinks a[href^="#"]')),map={};
-  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&map[e.target.id]){links.forEach(function(l){l.removeAttribute('aria-current')});map[e.target.id].setAttribute('aria-current','true');navReveal(map[e.target.id])}})},{rootMargin:'-35% 0px -60% 0px'});
+  /* every section maps to its chapter tab; the second row shows that chapter's sections */
+  var links=[].slice.call(document.querySelectorAll('.navlinks a[href^="#"]')),map={},chOf={};
+  CHAPTERS.forEach(function(c,i){c[2].forEach(function(id){map[id]=links[i];chOf[id]=i})});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&map[e.target.id]){links.forEach(function(l){l.removeAttribute('aria-current')});map[e.target.id].setAttribute('aria-current','true');navReveal(map[e.target.id]);window.EE_CH.show(chOf[e.target.id],e.target.id)}})},{rootMargin:'-35% 0px -60% 0px'});
   Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
 })();
 function $(id){return document.getElementById(id)}
