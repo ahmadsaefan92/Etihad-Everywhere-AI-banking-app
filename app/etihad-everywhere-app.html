@@ -200,6 +200,27 @@ button,input{font:inherit;color:inherit}
 .switchbtn::before{content:"";position:absolute;inset:-7px}
 .switchbtn i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0 / .25);transition:transform .22s var(--ease)}
 .switchbtn[aria-checked="true"]{background:var(--o2)}.switchbtn[aria-checked="true"] i{transform:translateX(22px)}
+.stat-b{display:grid;gap:2px;text-align:start;background:var(--ground);border:0;border-radius:14px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer;transition:background-color .2s var(--ease),transform .12s var(--ease)}
+.stat-b:hover{background:#ECE8EE}.stat-b:active{transform:scale(.98)}
+.stat-b b{font-size:1.1rem;font-weight:600}.stat-b small{color:var(--muted);font-size:.76rem}
+.stat-more{font-size:.74rem;font-weight:600;color:var(--o-text)}
+.hcb-btn{background:none;border:0;padding:4px 0;margin:-4px 0;text-align:start;font:inherit;color:inherit;cursor:pointer;border-radius:10px}
+.ms-total{display:grid;gap:4px;margin-top:4px}.ms-total b{font-size:1.8rem;font-weight:700;color:var(--o-text)}
+.ms-bar{display:flex;gap:2px;height:10px;border-radius:6px;overflow:hidden;margin:6px 0 2px}
+.ms-bar .d,.ms-parts i.d{background:var(--o2)}.ms-bar .p,.ms-parts i.p{background:#E0A526}
+.ms-parts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ms-parts li{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:start}
+.ms-parts i{width:10px;height:10px;border-radius:3px;margin-top:6px}
+.ms-parts span{display:grid;gap:2px}.ms-parts span b{font-size:.9rem}.ms-parts small{color:var(--muted);font-size:.78rem;line-height:1.45}
+.ms-parts>li>b{font-size:.95rem}
+.ms-h{margin:8px 0 0;font-size:.86rem;color:var(--ink-2)}
+.ms-shops{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ms-shop{width:100%;display:grid;grid-template-columns:36px 1fr auto 14px;gap:10px;align-items:center;min-height:52px;padding:6px 10px;border-radius:14px;border:1px solid var(--line);background:#fff;font:inherit;color:inherit;text-align:start;cursor:pointer;transition:background-color .2s var(--ease),transform .12s var(--ease)}
+.ms-shop:hover{background:#FBF8F6}.ms-shop:active{transform:scale(.98)}
+.ms-shop .lg{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700}
+.ms-sn{display:grid}.ms-sn b{font-size:.9rem}.ms-sn small{color:var(--muted);font-size:.74rem}
+.ms-shop .chev{color:var(--muted);font-size:1.2rem}
+.ms-note{font-size:.76rem;color:var(--muted);margin:2px 0 0}
 .reclist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .rec{width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;text-align:start;padding:10px;border-radius:14px;border:1px solid rgb(0 0 0 / .06);background:#fff;cursor:pointer;font:inherit;color:inherit;transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
 .rec:active{transform:scale(.98)}
@@ -433,7 +454,7 @@ function eeHomeCard(m){
     '<button type="button" class="eeh2-hide" data-act="home-ee-hide" aria-label="Hide Etihad Everywhere from Home">'+ico('eyeoff')+'Hide</button></div>';
   if(!CONSENT.analysis)return '<section class="hcb eeh2" aria-labelledby="eeh-t">'+head+'<div class="hcb-top one"><span class="hcb-v"><small>Spend analysis is off</small><b class="eeh2-off">Turn it on to see what you could save</b></span><button type="button" class="btn hw" data-act="home-ee" data-tab="privacy">Settings</button></div></section>';
   return '<section class="hcb eeh2" aria-labelledby="eeh-t">'+head+
-    '<div class="hcb-top one"><span class="hcb-v"><small>You could save this month</small><b class="num">'+j3(m.missed)+'</b></span><button type="button" class="btn hw" data-act="home-ee" data-tab="you">Open</button></div>'+
+    '<div class="hcb-top one"><button type="button" class="hcb-v hcb-btn" data-act="missed" aria-haspopup="dialog"><small>You could save this month</small><b class="num">'+j3(m.missed)+'</b><span class="stat-more">See what you missed ›</span></button><button type="button" class="btn hw" data-act="home-ee" data-tab="you">Open</button></div>'+
     '<div class="hcb-row"><div><small>Offers near you</small><b class="num">'+near+'</b></div><div><small>'+(nr?'Rank '+nr+' adds':'Top rank')+'</small><b class="num">'+(nr?'+'+j3(m.next):'—')+'</b></div><button type="button" class="btn hh" data-act="home-ee" data-tab="near">Near me</button></div>'+
     (unread?'<button type="button" class="eeh2-alert" data-act="home-ee" data-tab="alerts"><span class="dotn" aria-hidden="true"></span>'+unread+' new alert'+(unread>1?'s':'')+'<span aria-hidden="true" class="chev">›</span></button>':'')+'</section>';
 }
@@ -578,6 +599,20 @@ function setMute(code){var u=null,now=new Date();
   else if(code==='forever')u='forever';
   MUTE=u;try{if(u)localStorage.setItem('ee_mute',u);else localStorage.removeItem('ee_mute')}catch(e){}
   emit('mute',{until:u});closeOverlay();renderEE();var b=$('bell-dot');if(b&&u)b.hidden=true}
+/* "What you missed": the two parts of missed savings, their math, and where to get them next time */
+function missedSheet(){var m=model(),dp=A.avg_discount_pct,cr=A.cb_rate,dM=ME.discSpend*dp/100,pM=ME.cb5Spend*cr/100,tot=dM+pM||1;
+  var disc=OFFERS.filter(function(o){return o.type==='discount'}).sort(function(a,b){return b.rate-a.rate||a.dist-b.dist}).slice(0,4),cbs=OFFERS.filter(function(o){return o.type==='cashback'}).sort(function(a,b){return b.rate-a.rate||a.dist-b.dist}).slice(0,3);
+  var shop=function(o){return '<li><button type="button" class="ms-shop" data-act="missed-shop" data-id="'+o.id+'"><span class="lg" style="background:'+o.color+'" aria-hidden="true">'+esc(o.name[0])+'</span><span class="ms-sn"><b>'+esc(o.name)+'</b><small>'+(o.dist<1000?o.dist+' m':(o.dist/1000).toFixed(1)+' km')+' away</small></span><span class="pill p-o">'+(o.type==='discount'?o.rate+'% off':o.rate+'% back')+'</span><span class="chev" aria-hidden="true">›</span></button></li>'};
+  showSheet('<h3 id="ms-t">What you missed in October</h3>'+
+    '<div class="ms-total"><b class="num">'+jod(m.missed)+'</b><span class="sub">You could have kept this by paying with your Bank al Etihad card at the right shops.</span></div>'+
+    '<div class="ms-bar" role="img" aria-label="Card discounts '+Math.round(dM/tot*100)+'%, partner cashback '+Math.round(pM/tot*100)+'%"><span class="d" style="flex:'+dM.toFixed(2)+'"></span><span class="p" style="flex:'+pM.toFixed(2)+'"></span></div>'+
+    '<ul class="ms-parts"><li><i class="d" aria-hidden="true"></i><span><b>Card discounts you did not use</b><small>You spent '+jod(ME.discSpend)+' at shops that give an instant discount with our card. At about '+dp+'% off, that is '+jod(dM)+'.</small></span><b class="num">'+jod(dM)+'</b></li>'+
+      '<li><i class="p" aria-hidden="true"></i><span><b>Partner cashback you did not collect</b><small>You spent '+jod(ME.cb5Spend)+' at partner shops. Paying with our card gives '+cr+'% back: '+jod(pM)+'.</small></span><b class="num">'+jod(pM)+'</b></li></ul>'+
+    '<h4 class="ms-h">Get it next time: card discounts</h4><ul class="ms-shops">'+disc.map(shop).join('')+'</ul>'+
+    (cbs.length?'<h4 class="ms-h">Get it next time: partner cashback</h4><ul class="ms-shops">'+cbs.map(shop).join('')+'</ul>':'')+
+    '<p class="ms-note">Your Rank '+ME.rank+' cashback still applies on top. The '+dp+'% average discount is an estimate until the bank confirms it.</p>'+
+    '<div class="row"><button type="button" class="btn primary" data-act="missed-near">See shops near me</button><button type="button" class="btn ghost" data-act="scrim">Close</button></div>','What you missed in October');
+  emit('missed-open',{total:Math.round(m.missed*100)/100})}
 function muteSheet(){showSheet('<h3>Mute agent alerts</h3><span class="sub">You will not get location alerts while muted. Your cashback, discounts and monthly summary keep working.</span>'+
   '<div class="mopts">'+[['1','For 1 hour'],['tomorrow','Until tomorrow, 08:00'],['week','For 1 week'],['forever','Until I turn them back on']].map(function(o){return '<button type="button" class="btn mopt" data-act="mute-set" data-m="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>'+
   '<button type="button" class="btn ghost full" data-act="scrim">Cancel</button>','Mute agent alerts')}
@@ -662,7 +697,7 @@ function tabYou(m){
   if(SVC.savings===false)return paused('Monthly savings summary','Paused by the bank for now. Your cashback still reaches your vault as usual.');
   var r=ME.rank;
   return styleCard()+'<div class="card"><span class="sub">You got back in October</span><div class="big num">'+jod(m.cb)+'</div>'+
-    '<div class="stat"><div><small>You missed at partner stores</small><b class="num">'+jod(m.missed)+'</b></div><div><small>Extra if you reach Rank '+(r-1)+'</small><b class="num">+'+jod(m.next)+'</b></div></div>'+
+    '<div class="stat"><button type="button" class="stat-b" data-act="missed" aria-haspopup="dialog"><small>You missed at partner stores</small><b class="num">'+jod(m.missed)+'</b><span class="stat-more">See what you missed ›</span></button><div><small>Extra if you reach Rank '+(r-1)+'</small><b class="num">+'+jod(m.next)+'</b></div></div>'+
     '<button type="button" class="btn ghost" data-act="tab" data-tab="near">See where you can save '+ico('pin','width:18px;height:18px')+'</button></div>'+
     '<div class="card"><div class="row sb"><h3>Cashback rank</h3><span class="pill p-w">Rank '+r+'</span></div><div class="ranks">'+[4,3,2,1].map(function(k){return '<div class="'+(k===r?'on':'')+'"><b>Rank '+k+'</b>'+RANKS[k].c+'% / '+RANKS[k].d+'%</div>'}).join('')+'</div>'+
     '<span class="sub">Credit / debit cashback on every POS purchase in Jordan. Keep paying by card to move up.</span></div>'+
@@ -762,6 +797,9 @@ document.addEventListener('click',function(e){
   if(a==='shop'){var sid=b.getAttribute('data-id');EE.sel=EE.sel===sid?null:sid;EE.walk=!!EE.sel;if(EE.sel){var so2=OFFERS.filter(function(o){return o.id===sid})[0];emit('offer-view',{id:sid,name:so2&&so2.name,via:'map'})}renderEE();var cb=document.querySelector('.callout .btn.primary');if(cb)cb.focus({preventScroll:true});return}
   if(a==='shop-close'){var was=EE.sel;EE.sel=null;EE.walk=false;renderEE();focusAct('shop','data-id',was);return}
   if(a==='walk'){EE.walk=!EE.walk;renderEE();focusAct('walk');return}
+  if(a==='missed'){missedSheet();return}
+  if(a==='missed-near'){closeOverlay();if($('ee').hidden)openEE('near');else{EE.tab='near';renderEE()}return}
+  if(a==='missed-shop'){var mid=b.getAttribute('data-id');closeOverlay();EE.tab='near';EE.openOffer=mid;if($('ee').hidden)openEE('near');else renderEE();setTimeout(function(){var row=document.querySelector('[data-act="offer"][data-id="'+mid+'"]');if(row){row.scrollIntoView({block:'center'});row.focus({preventScroll:true})}},60);return}
   if(a==='home-show'){HOME.show=!HOME.show;renderHome();var hs=document.querySelector('.hshow');if(hs)hs.focus();return}
   if(a==='home-chip'){var t=b.getAttribute('data-t');if(t!=='Accounts'){toast(t+' is not part of this prototype.');return}return}
   if(a==='home-ee'){openEE(b.getAttribute('data-tab'),b);return}
