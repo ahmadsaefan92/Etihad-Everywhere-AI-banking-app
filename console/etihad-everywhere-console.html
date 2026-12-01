@@ -387,14 +387,14 @@ details.fold>.in{padding:0 var(--s5) var(--s5);animation:rise .24s var(--ease) b
 <a class="skip" href="#view">انتقل إلى المحتوى</a>
 <div class="app">
   <aside class="side" aria-label="التنقل">
-    <a class="brand" href="#overview" aria-label="Etihad Everywhere Console" translate="no"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1C6 1 1.5 5.5 1.5 11.3 1.5 19 12 29 12 29s10.5-10 10.5-17.7C22.5 5.5 18 1 12 1z" fill="#8A1030"/><circle cx="12" cy="11.3" r="5.6" fill="#FBEFE3"/><circle cx="12" cy="11.3" r="2.6" fill="#FF7B3F"/></svg><span><b><span>Etihad</span> <i>Everywhere</i></b><small>OPERATIONS CONSOLE</small></span></a>
+    <a class="brand" href="#services" aria-label="Etihad Everywhere Console" translate="no"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1C6 1 1.5 5.5 1.5 11.3 1.5 19 12 29 12 29s10.5-10 10.5-17.7C22.5 5.5 18 1 12 1z" fill="#8A1030"/><circle cx="12" cy="11.3" r="5.6" fill="#FBEFE3"/><circle cx="12" cy="11.3" r="2.6" fill="#FF7B3F"/></svg><span><b><span>Etihad</span> <i>Everywhere</i></b><small>OPERATIONS CONSOLE</small></span></a>
     <nav class="rail" id="rail" aria-label="وحدات النظام"></nav>
     <div class="side-foot" id="side-foot"></div>
   </aside>
   <div class="main">
     <header class="bar">
       <div class="bar-in">
-        <a class="brand mob-brand" href="#overview" aria-label="Etihad Everywhere Console" translate="no"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1C6 1 1.5 5.5 1.5 11.3 1.5 19 12 29 12 29s10.5-10 10.5-17.7C22.5 5.5 18 1 12 1z" fill="#8A1030"/><circle cx="12" cy="11.3" r="5.6" fill="#FBEFE3"/><circle cx="12" cy="11.3" r="2.6" fill="#FF7B3F"/></svg><b><span>Etihad</span> <i>Everywhere</i></b></a>
+        <a class="brand mob-brand" href="#services" aria-label="Etihad Everywhere Console" translate="no"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1C6 1 1.5 5.5 1.5 11.3 1.5 19 12 29 12 29s10.5-10 10.5-17.7C22.5 5.5 18 1 12 1z" fill="#8A1030"/><circle cx="12" cy="11.3" r="5.6" fill="#FBEFE3"/><circle cx="12" cy="11.3" r="2.6" fill="#FF7B3F"/></svg><b><span>Etihad</span> <i>Everywhere</i></b></a>
         <div class="status" id="status" aria-live="polite"></div>
         <button type="button" class="kbtn" id="pal-open" aria-label="بحث سريع: انتقل لأي وحدة أو عميل" aria-keyshortcuts="Control+K"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="t">بحث سريع</span><kbd>Ctrl K</kbd></button>
       </div>
@@ -691,14 +691,10 @@ function subscribe(){
 var POLICY_NAMES={1:'حماية البيانات والموافقة',2:'السرية المصرفية ومشاركة البيانات مع التجار',3:'التوصية العادلة والمسؤولة',4:'الاتصالات التسويقية والإشعارات',5:'حوكمة الذكاء الاصطناعي',6:'الأطراف الثالثة والسحابة',7:'الأمن السيبراني',8:'جودة البيانات وحوكمتها',9:'الشكاوى والتظلّم',10:'انضمام التجار ونزاهة العروض',11:'برنامج الكاش باك',12:'السجلات والتدقيق'};
 var ACT_AR={upgrade:'ترقية',stay:'بقاء',downgrade:'باقة أوفر'};
 var MODULES=[
-  /* the same six chapters as the presentation page */
-  ['grp','الفكرة'],['overview','Overview','الرئيسية'],['plan','Acceleration','خطة 90 يوماً'],
-  ['grp','الخدمة'],['services','Services','خدمات التطبيق'],['customer','Customer App','تطبيق العميل'],['merchants','Merchants','التجار والعروض'],['offers','Offers','قواعد العروض'],
-  ['grp','النتائج'],['decide','Decide','قرارات التوفير'],['messages','Perform','الرسائل'],['pilot','Pilot KPIs','مؤشرات التجربة'],
-  ['grp','البيانات والذكاء'],['data','Sense & Qualify','البيانات والجودة'],['agent','Location Agent','وكيل الموقع'],['eval','Evaluation','تقييم الكتابة'],['copilot','Ops Copilot','وكيل العمليات'],
-  ['grp','الأمان والامتثال'],['compliance','Compliance','الامتثال'],['monitor','Perfect','المراقبة'],['audit','Audit','سجل التدقيق'],
-  ['grp','التنفيذ'],['tests','Checks','فحوص النظام']];
-var current='overview';
+  /* main: the four screens that run the app's services (user's choice, 2026-12-01); everything else is the project's standards and policies */
+  ['grp','الرئيسية'],['services','Services','خدمات التطبيق'],['customer','Customer App','تطبيق العميل'],['merchants','Merchants','التجار والعروض'],['offers','Offers','قواعد العروض'],
+  ['grp','معايير المشروع والسياسات'],['overview','Overview','حالة النظام'],['agent','Location Agent','وكيل الموقع'],['messages','Perform','الرسائل'],['decide','Decide','قرارات التوفير'],['data','Sense & Qualify','البيانات والجودة'],['pilot','Pilot KPIs','مؤشرات التجربة'],['eval','Evaluation','تقييم الكتابة'],['copilot','Ops Copilot','وكيل العمليات'],['compliance','Compliance','الامتثال'],['monitor','Perfect','المراقبة'],['audit','Audit','سجل التدقيق'],['plan','Acceleration','خطة 90 يوماً'],['tests','Checks','فحوص النظام']];
+var current='services';
 
 /* ---------- rendering ---------- */
 /* SVG icons (Lucide-style strokes, 24×24) — no emoji icons */
@@ -731,8 +727,9 @@ function renderRail(){
   /* six chapters, each folds; the chapter you are in, and any you opened, stay open */
   var link=function(m){return '<a href="#'+m[0]+'" title="'+m[1]+'"'+(m[0]===current?' aria-current="page"':'')+'>'+ico(m[0])+'<span class="lbl"><b>'+m[2]+'</b></span></a>'};
   var groups=[];MODULES.forEach(function(m){if(m[0]==='grp')groups.push({t:m[1],items:[]});else groups[groups.length-1].items.push(m)});
-  renderRail.open=renderRail.open||{'الفكرة':1,'الخدمة':1};
+  renderRail.open=renderRail.open||{'الرئيسية':1};
   $('rail').innerHTML=groups.map(function(g,i){var here=g.items.some(function(m){return m[0]===current});
+    if(i===0)return '<div class="grp main-grp">'+g.t+'</div>'+g.items.map(link).join('');   /* the main group never folds */
     return '<details class="ch" data-g="'+i+'"'+(here||renderRail.open[g.t]?' open':'')+'><summary><span>'+g.t+'</span>'+ico('chev','chev')+'</summary>'+g.items.map(link).join('')+'</details>'}).join('');
   [].forEach.call($('rail').querySelectorAll('details.ch'),function(d){d.addEventListener('toggle',function(){renderRail.open[groups[+d.getAttribute('data-g')].t]=d.open?1:0})});
 }
@@ -1166,7 +1163,7 @@ function render(){
   if(focus&&$(focus)){try{$(focus).focus()}catch(e){}}
   var c=$('chat');if(c)c.scrollTop=c.scrollHeight;
 }
-function route(){var h=(location.hash||'#overview').slice(1);current=VIEWS[h]?h:'overview';renderRail();render.entering=true;render();window.scrollTo(0,0);if(route.started){var h1=$('page-title');try{(h1||$('view')).focus({preventScroll:true})}catch(e){}}route.started=true}
+function route(){var h=(location.hash||'#services').slice(1);current=VIEWS[h]?h:'services';renderRail();render.entering=true;render();window.scrollTo(0,0);if(route.started){var h1=$('page-title');try{(h1||$('view')).focus({preventScroll:true})}catch(e){}}route.started=true}
 
 /* ---------- actions ---------- */
 function savePolicies(n,status){var p=Object.assign({},S.policies);p['p'+n]={status:status,by:CAN.id||'',at:nowISO()};return save('sys/policies',p).then(function(){return audit(status==='approved'?'اعتماد سياسة':'سحب اعتماد سياسة','السياسة '+n+': '+POLICY_NAMES[n])})}
