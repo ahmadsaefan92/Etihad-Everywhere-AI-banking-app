@@ -130,6 +130,12 @@ button,input{font:inherit;color:inherit}
 .mute .mt{display:grid;flex:1;min-width:0}.mute .mt b{font-size:.92rem}.mute .mt small{color:var(--muted);font-size:.76rem}
 .mute.on{background:linear-gradient(160deg,#FFF4EC,#fff);box-shadow:inset 0 0 0 1px rgb(240 78 26 / .35)}.mute.on .mi{background:linear-gradient(150deg,var(--burg1),var(--o1));color:#fff}
 .mopts{display:grid;gap:8px;margin-block:6px}.mopt{justify-content:flex-start;width:100%}
+.style{background:linear-gradient(160deg,#FFF4EC,#fff);box-shadow:inset 0 0 0 1px rgb(240 78 26 / .25)}
+.st-h{display:grid}.st-h small{color:var(--muted);font-size:.74rem}.st-h b{font-size:1.1rem}
+.stips{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.stips li{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding-top:8px;border-top:1px dashed #E5DCD6}
+.stips li span{display:grid;gap:2px;min-width:0}.stips li span b{font-size:.88rem}.stips li span small{font-size:.76rem;color:var(--muted)}
+.stips li>b{color:#0F7A4A;white-space:nowrap;font-size:.9rem}
 .reclist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .rec{width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;text-align:start;padding:10px;border-radius:14px;border:1px solid rgb(0 0 0 / .06);background:#fff;cursor:pointer;font:inherit;color:inherit;transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
 .rec:active{transform:scale(.98)}
@@ -556,7 +562,7 @@ function tabYou(m){
   if(!CONSENT.analysis)return '<div class="card empty">'+ico('shield')+'<b>Spend analysis is off</b><span>Turn it on to see your monthly savings and plan advice.</span><button type="button" class="btn primary" data-act="consent-on" data-k="analysis">Turn on spend analysis</button></div>';
   if(SVC.savings===false)return paused('Monthly savings summary','Paused by the bank for now. Your cashback still reaches your vault as usual.');
   var r=ME.rank;
-  return '<div class="card"><span class="sub">You got back in October</span><div class="big num">'+jod(m.cb)+'</div>'+
+  return styleCard()+'<div class="card"><span class="sub">You got back in October</span><div class="big num">'+jod(m.cb)+'</div>'+
     '<div class="stat"><div><small>You missed at partner stores</small><b class="num">'+jod(m.missed)+'</b></div><div><small>Extra if you reach Rank '+(r-1)+'</small><b class="num">+'+jod(m.next)+'</b></div></div>'+
     '<button type="button" class="btn ghost" data-act="tab" data-tab="near">See where you can save '+ico('pin','width:18px;height:18px')+'</button></div>'+
     '<div class="card"><div class="row sb"><h3>Cashback rank</h3><span class="pill p-w">Rank '+r+'</span></div><div class="ranks">'+[4,3,2,1].map(function(k){return '<div class="'+(k===r?'on':'')+'"><b>Rank '+k+'</b>'+RANKS[k].c+'% / '+RANKS[k].d+'%</div>'}).join('')+'</div>'+
@@ -566,7 +572,11 @@ function tabYou(m){
     '<div class="card"><div class="row sb"><h3>Your plan fits you</h3><span class="pill p-ok">'+esc(ME.plan)+'</span></div><span class="sub">No other plan gives you at least 1 JOD more a month.</span><button type="button" class="btn" data-act="plans">Compare plans</button></div>');
 }
 /* Recommendation Agent: the console ranks nearby shops for this customer; on its own the app applies the same math */
-var RECS=null;
+var RECS=null,PERSONA=null;
+/* the bank's Persona Agent: the customer's spending style and the tips worth most to them */
+function styleCard(){if(!PERSONA||SVC.personaTips===false)return '';
+  return '<div class="card style"><div class="row sb"><span class="st-h"><small>Your spending style</small><b>'+esc(PERSONA.name)+'</b>'+(PERSONA.second?'<small>and '+esc(PERSONA.second)+'</small>':'')+'</span><span class="pill p-o">Bank agent</span></div>'+
+    (PERSONA.tips&&PERSONA.tips.length?'<ol class="stips">'+PERSONA.tips.map(function(t){return '<li><span><b>'+esc(t.title)+'</b><small>'+esc(t.body)+'</small></span><b class="num">+'+jod(t.value)+'</b></li>'}).join('')+'</ol>':'')+'</div>'}
 function recLocal(){var rr=(RANKS[ME.rank]||RANKS[4]).c;return OFFERS.map(function(o){var amt=100,disc=0,partner=0,pay=amt;if(o.type==='discount'){disc=amt*o.rate/100;pay=amt-disc}else partner=amt*o.rate/100;var rcb=Math.round(pay*rr)/100,total=Math.round((disc+partner+rcb)*100)/100;
   return {id:o.id,name:o.name,dist:o.dist,discPct:o.type==='discount'?o.rate:0,partnerPct:o.type==='cashback'?o.rate:0,rankPct:rr,pay:Math.round(pay*100)/100,back:Math.round((partner+rcb)*100)/100,total:total,amt:amt,score:Math.round(100*(.55*Math.min(1,total/45)+.45*(1-Math.min(o.dist,2000)/2000))),why:(o.dist<=300?'Close to you':'Worth the walk')+' · Rank '+ME.rank+' cashback on top'}}).sort(function(a,b){return b.score-a.score}).slice(0,3)}
 function recCard(){if(SVC.recommend===false||!CONSENT.analysis)return '';var list=HOST&&RECS?RECS:recLocal();if(!list.length)return '';
@@ -708,6 +718,7 @@ function applyState(s){
   if(s.assumptions)A=Object.assign(A,s.assumptions);
   KILL=!!s.kill;
   if('mute' in s){MUTE=s.mute||null;try{if(MUTE)localStorage.setItem('ee_mute',MUTE);else localStorage.removeItem('ee_mute')}catch(e){}}
+  if('persona' in s)PERSONA=s.persona||null;
   if(Array.isArray(s.recs)){var rs=JSON.stringify(s.recs),ch=rs!==applyState.recSig;applyState.recSig=rs;RECS=s.recs;if(ch&&EE.tab==='near'&&!$('ee').hidden){var rc=document.querySelector('.card.recs');if(rc){var t=document.createElement('div');t.innerHTML=recCard();if(t.firstChild)rc.replaceWith(t.firstChild)}}}
   if(s.services){SVC=Object.assign({},s.services);SVC.limits=Object.assign({radius:150,perDay:2,quietFrom:22,quietTo:8,minGain:1},s.services.limits||{});GEO.r=SVC.limits.radius;A.min_gain=SVC.limits.minGain}
   if(Array.isArray(s.offers)&&s.offers.length){OFFERS=s.offers.map(function(o){var h=hashN(o.id+o.name);var known={Fraij:120,'Ikura Jordan':340,'Souq Fann':450};

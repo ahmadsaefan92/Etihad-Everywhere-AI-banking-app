@@ -489,11 +489,16 @@ h1{font-size:1.75rem;font-weight:600}
 .cs-list li{display:flex;align-items:center;gap:var(--s3);min-height:48px;padding:6px 10px;border-radius:10px;cursor:pointer}
 .cs-list li[aria-selected="true"],.cs-list li:hover{background:var(--accent-soft)}
 .cs-list li.none{color:var(--muted);cursor:default}
-.cs-list li span:last-child,.cs-cur span:last-child{display:grid}
+.cs-list li>span:last-child,.cs-cur .cs-nm{display:grid}
 .cs-list small,.cs-cur small{color:var(--muted);font-size:.76rem}
 .cs .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#8A1030,#E8650A);color:#FBEFE3;font-weight:600;flex:none}
 .cs-cur{display:flex;align-items:center;gap:var(--s3);padding-top:var(--s1)}
-.cs-cur b{font-size:1rem}
+.cs-cur{flex-wrap:wrap}.cs-cur b{font-size:1rem}
+.cs-pe{margin-inline-start:auto;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 12px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line);max-width:100%}
+.pe-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(150deg,#8A1030,#E8650A);color:#FBEFE3;flex:none}
+.pe-ic .ico{width:20px;height:20px}
+.pe-tx{display:grid;min-width:0}.pe-tx b{font-size:.92rem}.pe-tx small{color:var(--muted);font-size:.76rem;max-width:340px}.pe-tx .pe-2{color:var(--ink-2);font-weight:400}
+@media (max-width:560px){.cs-pe{margin-inline-start:0;width:100%}}
 /* recommendation agent */
 .rc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:var(--s3)}
 .rc{display:grid;gap:var(--s3);padding:var(--s4) var(--s5);border-radius:18px;background:rgb(30 24 29 / .72);border:1px solid rgb(255 255 255 / .05);transition:transform var(--dur) var(--ease),border-color var(--dur) var(--ease)}
@@ -547,6 +552,57 @@ h1{font-size:1.75rem;font-weight:600}
 .act-d div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--s2);padding:3px 0;border-bottom:1px dashed var(--line)}
 .act-d div:last-child{border-bottom:0}
 .act-d dt{color:var(--muted)}.act-d dd{margin:0;overflow-wrap:anywhere}
+/* persona agent */
+.pa-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--s4)}
+.pa-hero{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)}
+.pa-ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(150deg,#8A1030,#E8650A);color:#FBEFE3;flex:none}
+.pa-ic .ico{width:28px;height:28px}
+.pa-hero>span:nth-child(2){display:grid}.pa-hero b{font-family:var(--f-display);font-size:1.45rem;line-height:1.2}
+.pa-sec{margin-inline-start:auto;font-size:.8rem;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--ink-2)}
+.pa-d{color:var(--ink-2);font-size:.9rem}
+.pa-scores{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pa-scores li{display:grid;grid-template-columns:130px minmax(0,1fr) 34px;grid-template-rows:auto auto;column-gap:var(--s2);align-items:center;font-size:.85rem}
+.pa-scores .trk{height:8px;border-radius:6px;background:var(--surface-3);overflow:hidden}
+.pa-scores .trk span{display:block;height:100%;border-radius:6px;background:#8E7F87;transform-origin:right;animation:grow .7s var(--ease) both}
+.pa-scores li.top .trk span{background:var(--accent)}.pa-scores li.top>span:first-child{font-weight:600}
+.pa-scores b{text-align:end}.pa-scores small{grid-column:1/-1;color:var(--muted);font-size:.74rem}
+.pa-tips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--s3)}
+.pa-tips>li{display:grid;gap:var(--s3);align-content:start;padding:var(--s4);border-radius:18px;background:rgb(30 24 29 / .72);border:1px solid rgb(255 255 255 / .05)}
+.pa-tips>li.best{border-color:rgb(255 123 63 / .45);background:linear-gradient(160deg,rgb(94 10 34 / .55),rgb(30 24 29 / .85))}
+.pa-th{display:flex;align-items:center;gap:var(--s2)}
+.pa-th .rk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--surface-3);font-size:.82rem}
+.pa-tips>li.best .rk{background:var(--accent-strong);color:#FBEFE3}
+.pa-tag{font-size:.76rem;padding:2px 9px;border-radius:999px;background:var(--surface-2);color:var(--ink-2)}
+.pa-v{margin-inline-start:auto;color:var(--ok);font-size:1.05rem}
+.pa-ar{font-size:.84rem;color:var(--ink-2)}
+@media (max-width:980px){.pa-grid{grid-template-columns:1fr}}
+/* persona info icon */
+.pinfo{display:inline-block;position:relative;vertical-align:middle}
+.pinfo>summary{list-style:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;cursor:pointer;color:var(--brand-soft);background:var(--surface-2);border:1px solid var(--line-2);transition:background-color .2s var(--ease),color .2s var(--ease),transform .12s var(--ease)}
+.pinfo>summary::-webkit-details-marker{display:none}
+.pinfo>summary::before{content:"";position:absolute;inset:-7px}
+.pinfo>summary:hover,.pinfo[open]>summary{background:var(--accent-soft);color:var(--accent)}
+.pinfo>summary:active{transform:scale(.94)}
+.pinfo>summary .ico{width:18px;height:18px}
+.pinfo .pop{position:absolute;z-index:40;top:38px;inset-inline-end:-8px;width:min(360px,86vw);display:grid;gap:10px;padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line-2);box-shadow:0 22px 50px rgb(0 0 0 / .55);font-family:var(--f-body);font-size:.84rem;font-weight:400;line-height:1.55;color:var(--ink);text-align:start;animation:rise .2s var(--ease) both}
+.pop-h{font-size:.8rem;color:var(--muted);font-weight:500}
+.split{display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden}
+.split .s1,.split-k .s1{background:var(--accent)}.split .s2,.split-k .s2{background:#F2B84B}.split .s3,.split-k .s3{background:#6E6168}
+.split-k{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.split-k li{display:flex;align-items:center;gap:6px}.split-k i{width:9px;height:9px;border-radius:3px;flex:none}
+.pop-s{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.pop-s li{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dashed var(--line);padding-bottom:3px}.pop-s span{color:var(--muted)}
+.pop-r{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.pop-r li{padding:6px 10px;border-radius:10px;background:var(--bg-2)}
+.pop-r li.win{background:var(--accent-soft);box-shadow:inset 0 0 0 1px rgb(255 123 63 / .4)}
+.pop-r span{display:grid}.pop-r small{color:var(--muted);font-size:.76rem}
+.pop-n{color:var(--muted);font-size:.76rem}
+.pinfo .pop::before{content:"";display:block;width:36px;height:4px;border-radius:4px;background:var(--line-2);justify-self:center;margin-top:-4px}
+@media (min-width:561px){.pinfo .pop::before{display:none}}
+@media (max-width:560px){.cs-pe,.cust-pe,.pa-hero b{flex-wrap:wrap}.pinfo[open]{display:block;flex-basis:100%;width:100%}.pinfo .pop{position:static;width:auto;margin-top:8px;box-shadow:none}.pinfo .pop::before{display:none}}
+.cust-pe{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px}
+.cust-pe a{font-size:.8rem;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--ink);text-decoration:none}
+.cust-id{flex-wrap:wrap}
 /* services dashboard */
 .dstat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--s2)}
 .dstat a{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s3);border-radius:var(--r);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color var(--dur) var(--ease),transform var(--dur) var(--ease)}
@@ -789,6 +845,7 @@ var AI_REGISTER=[
  ['حارس الامتثال','لا','يمنع فقط','منخفض','اعتمادات مسجّلة بالاسم'],
  ['وكيل المراقبة','نعم: تقرير مكتوب','لا؛ يوصي والإنسان يقرر','منخفض','زر إيقاف بيد المحرر'],
  ['وكيل العمليات (Copilot)','نعم: أسئلة وأجوبة','لا؛ أدوات قراءة فقط','منخفض','لا ينفّذ أي إجراء'],
+ ['وكيل الشخصيات','لا (حساب ثابت)','يرسل نصيحة بضغطة موظف فقط','منخفض','موافقة التحليل والتسويق + الكتم + ساعات الهدوء + نصيحة واحدة يومياً + خدمة قابلة للإيقاف'],
  ['وكيل التوصيات','لا (حساب ثابت)','لا؛ يعرض أفضل المتاجر فقط','منخفض','عروض معتمدة فقط + موافقة التحليل + خدمة قابلة للإيقاف + المسافة من الجهاز لا الإحداثيات'],
  ['وكيل الموقع الآلي','نعم: نص التنبيه فقط (عناصر نائبة)','نعم: يرسل تنبيهاً داخل التطبيق وحده ضمن قواعد ثابتة','متوسط','فحوص حتمية قبل وبعد الكتابة + فاحص النص + قالب احتياطي + إيقاف الوكيل + زر الإيقاف']];
 function orgGate(){
@@ -883,7 +940,7 @@ var POLICY_NAMES={1:'حماية البيانات والموافقة',2:'السر
 var ACT_AR={upgrade:'ترقية',stay:'بقاء',downgrade:'باقة أوفر'};
 var MODULES=[
   /* main: the four screens that run the app's services (user's choice, 2026-12-01); everything else is the project's standards and policies */
-  ['grp','الرئيسية'],['dash','Dashboard','لوحة الخدمات'],['services','Services','خدمات التطبيق'],['recs','Recommendation Agent','وكيل التوصيات'],['customer','Customer App','تطبيق العميل'],['merchants','Merchants','التجار والعروض'],['offers','Offers','قواعد العروض'],
+  ['grp','الرئيسية'],['dash','Dashboard','لوحة الخدمات'],['services','Services','خدمات التطبيق'],['recs','Recommendation Agent','وكيل التوصيات'],['persona','Persona Agent','وكيل الشخصيات'],['customer','Customer App','تطبيق العميل'],['merchants','Merchants','التجار والعروض'],['offers','Offers','قواعد العروض'],
   ['grp','معايير المشروع والسياسات'],['overview','Overview','حالة النظام'],['agent','Location Agent','وكيل الموقع'],['messages','Perform','الرسائل'],['decide','Decide','قرارات التوفير'],['data','Sense & Qualify','البيانات والجودة'],['pilot','Pilot KPIs','مؤشرات التجربة'],['eval','Evaluation','تقييم الكتابة'],['copilot','Ops Copilot','وكيل العمليات'],['compliance','Compliance','الامتثال'],['monitor','Perfect','المراقبة'],['audit','Audit','سجل التدقيق'],['plan','Acceleration','خطة 90 يوماً'],['tests','Checks','فحوص النظام']];
 var current='dash';
 
@@ -896,6 +953,7 @@ var ICONS={
  offers:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
  dash:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
  services:'<rect x="3" y="4" width="18" height="6" rx="3"/><circle cx="15" cy="7" r="1.6"/><rect x="3" y="14" width="18" height="6" rx="3"/><circle cx="9" cy="17" r="1.6"/>',
+ persona:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/>',
  recs:'<path d="M12 2l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 15.6 6.6 18.5l1.2-6L3.3 8.3l6.1-.7z"/>',
  agent:'<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/><path d="M4.9 19.1a10 10 0 0 1 0-14.2"/>',
  messages:'<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',
@@ -1181,13 +1239,16 @@ function custSearch(key,ref){var pf=custProfile(ref);
   return '<div class="cs" data-k="'+key+'"><label for="cs-'+key+'">ابحث عن عميل</label><div class="cs-box"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'+
     '<input id="cs-'+key+'" type="search" placeholder="اسم العميل، آخر 4 أرقام من الحساب، أو المعرّف" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cs-'+key+'-list"></div>'+
     '<ul class="cs-list" id="cs-'+key+'-list" role="listbox" aria-label="نتائج البحث" hidden></ul>'+
-    '<div class="cs-cur"><span class="av" aria-hidden="true">'+esc(pf.name.charAt(0))+'</span><span><b>'+esc(pf.name)+'</b><small>حساب <span class="data">'+pf.acctMasked+'</span> · '+esc(pf.nameEn)+'</small></span></div></div>'}
+    '<div class="cs-cur"><span class="av" aria-hidden="true">'+esc(pf.name.charAt(0))+'</span><span class="cs-nm"><b>'+esc(pf.name)+'</b><small>حساب <span class="data ltr">'+pf.acctMasked+'</span> · <span class="ltr">'+esc(pf.nameEn)+'</span></small></span>'+csPersona(ref,key)+'</div></div>'}
+/* brief spending persona next to the selected customer: icon, name, one line, and the info icon for the full pattern */
+function csPersona(ref,key){var P=personaOf(ref);if(!P)return '';
+  return '<span class="cs-pe"><span class="pe-ic" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24">'+P.primary.ic+'</svg></span><span class="pe-tx"><b>'+P.primary.ar+(P.secondary?' <small class="pe-2">+ '+P.secondary.ar+'</small>':'')+'</b><small>'+P.primary.d+'</small></span>'+personaInfo(ref,'pi-cs-'+key)+'</span>'}
 function custMatches(q){q=String(q||'').trim().toLowerCase();if(!q)return [];var dig=/^\d+$/.test(q);
   return S.q.clean.map(function(c){return c.customer_ref}).filter(function(r){var p=custProfile(r);return dig?p.acct.slice(-6,-2).indexOf(q)>=0||p.acct.indexOf(q)>=0:p.name.indexOf(q)>=0||p.nameEn.toLowerCase().indexOf(q)>=0||r.indexOf(q)>=0}).slice(0,8)}
 function csRender(inp){var key=inp.closest('.cs').getAttribute('data-k'),ul=$('cs-'+key+'-list'),res=custMatches(inp.value);
   ul.innerHTML=res.length?res.map(function(r,i){var p=custProfile(r),d=S.byRef[r];return '<li role="option" id="cs-'+key+'-o'+i+'" data-cs-pick="'+r+'" aria-selected="'+(i===0)+'"><span class="av" aria-hidden="true">'+esc(p.name.charAt(0))+'</span><span><b>'+esc(p.name)+'</b><small>حساب <span class="data">'+p.acctMasked+'</span>'+(d?' · Rank '+d.rank+' · '+esc(d.plan):'')+'</small></span></li>'}).join(''):(inp.value.trim()?'<li class="none" role="option" aria-disabled="true">لا عميل بهذا البحث</li>':'');
   ul.hidden=!ul.innerHTML;inp.setAttribute('aria-expanded',!ul.hidden);if(res.length)inp.setAttribute('aria-activedescendant','cs-'+key+'-o0');else inp.removeAttribute('aria-activedescendant')}
-function csPick(key,ref){if(key==='rec')recRef=ref;else custRef=ref;render();var i=$('cs-'+key);if(i)i.focus()}
+function csPick(key,ref){if(key==='rec')recRef=ref;else if(key==='per')perRef=ref;else custRef=ref;render();var i=$('cs-'+key);if(i)i.focus()}
 document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.cs')&&e.target.type==='search')csRender(e.target)});
 document.addEventListener('keydown',function(e){var inp=e.target;if(!(inp.closest&&inp.closest('.cs'))||inp.type!=='search')return;var key=inp.closest('.cs').getAttribute('data-k'),ul=$('cs-'+key+'-list'),items=[].slice.call(ul.querySelectorAll('[data-cs-pick]'));
   if(e.key==='Escape'){ul.hidden=true;inp.setAttribute('aria-expanded','false');return}if(!items.length)return;
@@ -1210,6 +1271,85 @@ VIEWS.recs=function(){
   '<div class="kpis">'+kpi(esc(pf.name),'حساب '+pf.acctMasked+' · Rank '+r.rank)+kpi(r.live?'موقع حقيقي':'تقديري',r.live?'من التطبيق '+esc(String(r.at).slice(11,16)):'لا موقع من التطبيق بعد')+kpi(top?esc(top.name):'—','أفضل توصية')+kpi(top?fmt(top.m.total,2)+' د.أ':'—','يربح على '+fmt(recAmt)+' د.أ')+'</div>'+
   (!svcOn('recommend')?'<div class="note warn">خدمة وكيل التوصيات موقوفة من «خدمات التطبيق»: لا تصل التوصيات للتطبيق.</div>':'')+(!cs.analysis?'<div class="note warn">العميل سحب موافقة تحليل الإنفاق: التوصيات لا تُرسل له.</div>':'')+(S.state.kill?'<div class="note bad">زر الإيقاف مفعّل: التوصيات متوقفة.</div>':'')+
   '<ol class="rc-list">'+r.items.map(row).join('')+'</ol>';
+};
+/* ---------- Persona Agent (2026-12-01) ----------
+   Reads each customer's October spending, scores six spending personas (0–100, with the signals behind each score),
+   and builds the notifications worth most to that customer, ranked by money saved × fit with the persona.
+   Every number is computed here; nothing goes to Claude. Sending goes through the customer's consent, mute, quiet hours,
+   the stop switch, the service switch and one persona notification a day. */
+var PERSONAS=[
+ {id:'deal',ar:'صائد الخصومات',en:'Deal Hunter',d:'يشتري كثيراً من المتاجر التي تعطي خصماً ببطاقة الاتحاد.',ic:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>'},
+ {id:'cash',ar:'جامع الكاش باك',en:'Cashback Collector',d:'ينفق عند الشركاء الذين يعيدون نسبة من المبلغ.',ic:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.8-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.5-.6-3-1.6M12 6v2M12 16v2"/>'},
+ {id:'move',ar:'كثير التنقل',en:'On the Move',d:'يسحب من صرافات بنوك أخرى ويدفع لـ Careem.',ic:'<path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5z"/><circle cx="8" cy="17.5" r="1.8"/><circle cx="16" cy="17.5" r="1.8"/>'},
+ {id:'invest',ar:'المستثمر',en:'Investor',d:'يدفع رسوم تداول أسهم كل شهر.',ic:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'},
+ {id:'card',ar:'معتمد على البطاقة',en:'Card-First Spender',d:'ينفق مبالغ كبيرة بالبطاقة، فكل Rank أعلى يعني كاش باك أكثر.',ic:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/>'},
+ {id:'saver',ar:'المدّخر الحذر',en:'Careful Saver',d:'ينفق قليلاً ورصيد الـ vault عنده لم يُسحب.',ic:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="m9 12 2 2 4-4"/>'}];
+function personaOf(ref){
+  var d=S.byRef[ref];if(!d)return null;var c=d.c,tot=(+c.credit_spend||0)+(+c.debit_spend||0),disc=+c.discount_store_spend||0,cb=+c.cb5_store_spend||0,atm=+c.atm_other_bank||0,car=+c.careem_paid||0,stk=+c.stock_fees||0,vb=+c.vault_balance||0;
+  var sc={deal:Math.min(100,Math.round(tot?disc/tot*400:0)),cash:Math.min(100,Math.round(tot?cb/tot*500:0)),move:Math.min(100,atm*15+(car>0?40:0)),invest:stk>0?Math.min(100,Math.round(40+stk*4)):0,card:Math.min(100,Math.round(tot/30)),saver:Math.min(100,Math.round(vb*1.2+(tot<300?35:0)))};
+  var sig={deal:tot?Math.round(disc/tot*100)+'% من إنفاقه في متاجر الخصم ('+fmt(disc,2)+' د.أ)':'—',cash:tot?Math.round(cb/tot*100)+'% عند شركاء الكاش باك ('+fmt(cb,2)+' د.أ)':'—',move:atm+' سحب من صرافات أخرى'+(car?' · Careem '+fmt(car,2)+' د.أ':''),invest:stk?'رسوم تداول '+fmt(stk,2)+' د.أ':'لا تداول',card:'إنفاق بالبطاقة '+fmt(tot,2)+' د.أ',saver:'رصيد vault '+fmt(vb,2)+' د.أ'+(tot<300?' · إنفاق منخفض':'')};
+  var order=PERSONAS.slice().sort(function(a,b){return sc[b.id]-sc[a.id]}),p1=order[0],p2=sc[order[1].id]>=50?order[1]:null;
+  return {ref:ref,primary:p1,secondary:p2,scores:sc,signals:sig,tot:tot};
+}
+function personaTips(ref){
+  var d=S.byRef[ref],P=personaOf(ref);if(!d||!P)return [];var c=d.c,m=d.m,A=REF.assumptions,out=[];
+  var fit=function(id){return P.primary.id===id?1:(P.secondary&&P.secondary.id===id?.75:.35)};
+  var bestDisc=recShops().filter(function(x){return x.type==='discount'}).sort(function(a,b){return b.rate-a.rate})[0],bestCb=recShops().filter(function(x){return x.type==='cashback'}).sort(function(a,b){return b.rate-a.rate})[0];
+  if(m.discMissed>0.5&&bestDisc)out.push({id:'disc',p:'deal',v:m.discMissed,ar:'فاته '+fmt(m.discMissed,2)+' د.أ من خصومات البطاقة؛ أعلى خصم الآن عند '+bestDisc.name+' '+bestDisc.rate+'%',
+    t:'Your card discounts are waiting',b:'You could have saved '+fmt(m.discMissed,2)+' JOD last month. '+bestDisc.name+' gives '+bestDisc.rate+'% off with your Bank al Etihad card.',w:'You shop a lot at stores with card discounts.'});
+  if(m.partnerCb>0.5&&bestCb)out.push({id:'partner',p:'cash',v:m.partnerCb,ar:'يكسب '+fmt(m.partnerCb,2)+' د.أ كاش باك من الشركاء بنسبة '+bestCb.rate+'%',
+    t:bestCb.rate+'% back at partner shops',b:'Paying at partners like '+bestCb.name+' gives you about '+fmt(m.partnerCb,2)+' JOD back a month, on top of your rank cashback.',w:'You often pay at cashback partners.'});
+  if(m.nextRank&&m.nextGain>0.5)out.push({id:'rank',p:'card',v:m.nextGain,ar:'لو وصل Rank '+m.nextRank+' يكسب '+fmt(m.nextGain,2)+' د.أ إضافية شهرياً',
+    t:'Rank '+m.nextRank+' pays you more',b:'At your spending, Rank '+m.nextRank+' adds '+fmt(m.nextGain,2)+' JOD of cashback a month. Keep paying by card to move up.',w:'You spend a lot by card.'});
+  var g=m.best.net-m.cur.net;if(d.best!==d.plan&&g>=(svcSet('planAdvice','minGain')||1))out.push({id:'plan',p:(+c.stock_fees>0?'invest':'move'),v:g,ar:'باقة '+d.best+' تزيد صافي قيمته '+fmt(g,2)+' د.أ شهرياً',
+    t:d.best+' fits how you bank',b:d.best+' gives you '+fmt(g,2)+' JOD more value a month after its fee ('+(PLANS[d.best].atm?PLANS[d.best].atm+' free ATM withdrawals':'')+(PLANS[d.best].careem?', Careem Plus':'')+(PLANS[d.best].stock?', '+Math.round(PLANS[d.best].stock*100)+'% off stock fees':'')+').',w:'Based on your ATM, Careem and trading use.'});
+  var atmFee=(+c.atm_other_bank||0)*A.atm_fee;if(atmFee>0)out.push({id:'atm',p:'move',v:atmFee,ar:'دفع '+fmt(atmFee,2)+' د.أ رسوم سحب من صرافات أخرى',
+    t:'Save on ATM fees',b:'You paid about '+fmt(atmFee,2)+' JOD in other banks\' ATM fees. Bank al Etihad ATMs are free for you.',w:'You withdrew cash at other banks\' ATMs.'});
+  if(+c.stock_fees>0){var sv=(+c.stock_fees)*PLANS.Plus.stock;out.push({id:'stock',p:'invest',v:sv,ar:'خصم رسوم التداول في Plus يوفّر '+fmt(sv,2)+' د.أ',
+    t:'Lower trading fees',b:'With Plus, 20% off stock fees would save you about '+fmt(sv,2)+' JOD a month.',w:'You pay stock trading fees every month.'})}
+  if(d.vault&&d.vaultBal>0&&!((S.accounts||{})[ref]||{}).vaultClaimed)out.push({id:'vault',p:'saver',v:d.vaultBal,ar:fmt(d.vaultBal,2)+' د.أ في الـ vault لم تُسحب',
+    t:fmt(d.vaultBal,2)+' JOD is waiting for you',b:'Your cashback vault has '+fmt(d.vaultBal,2)+' JOD. Move it to your account in one tap.',w:'You have unclaimed cashback.'});
+  out.forEach(function(x){x.fit=fit(x.p);x.rank=Math.round(x.v*x.fit*100)/100;x.persona=PERSONAS.filter(function(p){return p.id===x.p})[0]});
+  return out.sort(function(a,b){return b.rank-a.rank});
+}
+function personaGate(ref,now){now=now||new Date();var cs=consentOf(ref),h=now.getHours(),day=now.toISOString().slice(0,10),mu=muteOf(ref,now);
+  var c=[{ok:svcOn('personaTips'),t:'خدمة نصائح الشخصية مفعّلة'},{ok:!S.state.kill,t:'زر الإيقاف غير مفعّل'},{ok:cs.analysis,t:'موافقة تحليل الإنفاق'},{ok:cs.marketing,t:'موافقة العروض والتنبيهات'},{ok:!mu,t:mu?'العميل كتم التنبيهات '+muteAr(mu):'العميل لم يكتم التنبيهات'},
+    {ok:!(h>=22||h<8),t:'خارج ساعات الهدوء'},{ok:!alertsOf(ref).some(function(a){return a.kind==='persona'&&String(a.at).slice(0,10)===day}),t:'لم تصله نصيحة شخصية اليوم'}];
+  return {send:c.every(function(x){return x.ok}),checks:c}}
+function personaSend(ref,tipId){var tip=personaTips(ref).filter(function(x){return x.id===tipId})[0];if(!tip)return;var g=personaGate(ref);
+  if(!g.send){toast('لم تُرسل: '+g.checks.filter(function(x){return !x.ok})[0].t+'.');return}
+  var al={id:'p'+Date.now().toString(36),kind:'persona',offer:null,at:nowISO(),title:tip.t,body:tip.b,why:tip.w+' Your spending style: '+tip.persona.en+'.'};
+  var am=Object.assign({},S.appAlerts||{});am[ref]=alertsOf(ref).concat([al]).slice(-20);S.appAlerts=am;pushApp();rerender();
+  saveQuiet('ops/appAlerts',{map:am}).then(function(){if(db&&CAN.write)return audit('وكيل الشخصيات أرسل نصيحة',ref+' · '+tip.persona.ar+' · '+tip.id)});toast('وصلت النصيحة لهاتف العميل.')}
+function personaForApp(ref){if(!svcOn('personaTips')||!consentOf(ref).analysis)return null;var P=personaOf(ref);if(!P)return null;
+  return {name:P.primary.en,second:P.secondary?P.secondary.en:null,tips:personaTips(ref).slice(0,3).map(function(x){return {title:x.t,body:x.b,value:Math.round(x.v*100)/100}})}}
+var PERSONA_RULE={deal:'نسبة إنفاقه في متاجر خصم البطاقة × 4 (25% أو أكثر = 100)',cash:'نسبة إنفاقه عند شركاء الكاش باك × 5 (20% أو أكثر = 100)',move:'15 نقطة لكل سحب من صراف بنك آخر + 40 إن دفع لـ Careem',invest:'40 نقطة لأي رسوم تداول + 4 لكل دينار منها',card:'إجمالي إنفاقه بالبطاقة ÷ 30 (3,000 د.أ أو أكثر = 100)',saver:'1.2 نقطة لكل دينار في الـ vault + 35 إن كان إنفاقه أقل من 300 د.أ'};
+/* the info icon: explains the customer's persona pattern (spend split, the rule behind every score, why this persona won) */
+function personaInfo(ref,id){var P=personaOf(ref);if(!P)return '';var d=S.byRef[ref],c=d.c,tot=P.tot||1,disc=+c.discount_store_spend||0,cb=+c.cb5_store_spend||0,oth=Math.max(0,tot-disc-cb);
+  var seg=[['متاجر خصم',disc,'s1'],['شركاء كاش باك',cb,'s2'],['باقي الإنفاق',oth,'s3']];
+  var top=PERSONAS.slice().sort(function(a,b){return P.scores[b.id]-P.scores[a.id]}).slice(0,3);
+  return '<details class="pinfo" id="'+id+'"><summary aria-label="كيف حدّدنا شخصية العميل؟" title="كيف حدّدنا شخصية العميل؟"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".9" fill="currentColor"/></svg></summary>'+
+   '<div class="pop" role="note"><b class="pop-h">نمط إنفاق العميل · تشرين الأول</b>'+
+   '<div class="split" role="img" aria-label="'+seg.map(function(x){return x[0]+' '+Math.round(x[1]/tot*100)+'%'}).join('، ')+'">'+seg.map(function(x){return x[1]>0?'<span class="'+x[2]+'" style="flex:'+x[1].toFixed(2)+'"></span>':''}).join('')+'</div>'+
+   '<ul class="split-k">'+seg.map(function(x){return '<li><i class="'+x[2]+'"></i>'+x[0]+' <b class="data">'+Math.round(x[1]/tot*100)+'%</b> <span class="muted data">'+fmt(x[1],2)+' د.أ</span></li>'}).join('')+'</ul>'+
+   '<ul class="pop-s"><li><span>سحب من صرافات أخرى</span><b class="data">'+(+c.atm_other_bank||0)+'</b></li><li><span>Careem</span><b class="data">'+fmt(+c.careem_paid||0,2)+'</b></li><li><span>رسوم تداول</span><b class="data">'+fmt(+c.stock_fees||0,2)+'</b></li><li><span>رصيد vault</span><b class="data">'+fmt(+c.vault_balance||0,2)+'</b></li><li><span>Rank</span><b class="data">'+d.rank+'</b></li></ul>'+
+   '<b class="pop-h">كيف حُسبت الدرجات</b><ol class="pop-r">'+top.map(function(p){return '<li class="'+(p.id===P.primary.id?'win':'')+'"><span><b>'+p.ar+' · <span class="data">'+P.scores[p.id]+'</span></b><small>'+PERSONA_RULE[p.id]+'</small></span></li>'}).join('')+'</ol>'+
+   '<p class="pop-n">الشخصية الأساسية هي صاحبة أعلى درجة؛ وتظهر شخصية ثانية إذا تجاوزت درجتها 50. الدرجات تُحسب من بيانات الشهر فقط، ولا تُرسل لأي نموذج ذكاء اصطناعي.</p></div></details>'}
+var perRef=null;
+VIEWS.persona=function(){
+  var refs=S.dec.map(function(d){return d.ref});if(!perRef||refs.indexOf(perRef)<0)perRef=(custRef&&refs.indexOf(custRef)>=0)?custRef:refs[0];
+  var dist={};PERSONAS.forEach(function(p){dist[p.id]=0});S.dec.forEach(function(d){var P=personaOf(d.ref);if(P)dist[P.primary.id]++});
+  var P=personaOf(perRef),tips=personaTips(perRef),g=personaGate(perRef),pf=custProfile(perRef);
+  return head('Persona Agent','وكيل الشخصيات')+
+  '<div class="card">'+custSearch('per',perRef)+'</div>'+
+  '<div class="pa-grid"><section class="card pa-main"><div class="pa-hero"><span class="pa-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+P.primary.ic+'</svg></span><span><small class="muted">شخصية '+esc(pf.name)+'</small><b>'+P.primary.ar+' '+personaInfo(perRef,'pi-main')+'</b><span class="ltr muted sm">'+P.primary.en+'</span></span>'+(P.secondary?'<span class="pa-sec">وأيضاً: '+P.secondary.ar+'</span>':'')+'</div>'+
+    '<p class="pa-d">'+P.primary.d+'</p><ul class="pa-scores">'+PERSONAS.map(function(p){var v=P.scores[p.id];return '<li class="'+(p.id===P.primary.id?'top':'')+'"><span>'+p.ar+'</span><span class="trk"><span style="width:'+v+'%"></span></span><b class="data">'+v+'</b><small>'+esc(P.signals[p.id])+'</small></li>'}).join('')+'</ul></section>'+
+  '<section class="card"><h2>توزيع العملاء على الشخصيات</h2>'+bars(PERSONAS.map(function(p){return {l:p.ar,v:dist[p.id]}}))+'<p class="muted sm">'+fmt(S.dec.length)+' عميلاً بموافقة تحليل الإنفاق، بيانات تشرين الأول 2026 الاصطناعية.</p></section></div>'+
+  '<section class="dz-sec"><div class="dz-h"><h2>أفضل الإشعارات لهذا العميل</h2><span class="muted sm">مرتبة حسب ما يوفّره × ملاءمته للشخصية</span></div>'+
+  (g.send?'':'<div class="note warn">الإرسال متوقف الآن: '+esc(g.checks.filter(function(x){return !x.ok}).map(function(x){return x.t}).join(' · '))+'</div>')+
+  (tips.length?'<ol class="pa-tips">'+tips.map(function(x,i){return '<li class="'+(i===0?'best':'')+'"><div class="pa-th"><span class="rk data">'+(i+1)+'</span><span class="pa-tag">'+x.persona.ar+'</span><b class="data pa-v">'+fmt(x.v,2)+' د.أ</b></div>'+
+    '<div class="np"><span class="np-a"><i aria-hidden="true"></i><b>Etihad Everywhere</b><small>now</small></span><b class="np-t">'+esc(x.t)+'</b><span class="np-b">'+esc(x.b)+'</span><span class="np-w">'+esc(x.w)+'</span></div>'+
+    '<p class="pa-ar">'+esc(x.ar)+'</p><button type="button" class="btn'+(i===0?' primary':'')+'" data-act="persona-send" data-id="'+x.id+'"'+(g.send?'':' disabled')+'>أرسل لهاتف العميل</button></li>'}).join('')+'</ol>':'<p class="empty">لا نصيحة توفّر لهذا العميل مبلغاً يستحق الإرسال.</p>')+'</section>';
 };
 /* hover / focus tooltip for the dashboard bars */
 document.addEventListener('mouseover',dashTip);document.addEventListener('focusin',dashTip);
@@ -1364,7 +1504,7 @@ function customerSide(){
   var ev=(S.appEvents||[]).filter(function(x){return x.ref===custRef}).slice(-20).reverse();
   var alerts=((S.appAlerts||{})[custRef]||[]);
   var cat=activeCatalog();
-  var pf=custProfile(custRef);return '<div class="card"><div class="cust-id"><span class="av" aria-hidden="true">'+esc(pf.name.charAt(0))+'</span><span><b>'+esc(pf.name)+'</b><small>حساب <span class="data">'+pf.acctMasked+'</span> · Rank '+(row.rank||'—')+' · بيانات اصطناعية</small></span></div><h2>حالة العميل الآن</h2><ul class="checks">'+
+  var pf=custProfile(custRef);return '<div class="card"><div class="cust-id"><span class="av" aria-hidden="true">'+esc(pf.name.charAt(0))+'</span><span><b>'+esc(pf.name)+'</b><small>حساب <span class="data">'+pf.acctMasked+'</span> · Rank '+(row.rank||'—')+' · بيانات اصطناعية</small></span>'+(function(){var P=personaOf(custRef);return P?'<span class="cust-pe"><a href="#persona" data-perref="'+custRef+'">'+P.primary.ar+'</a>'+personaInfo(custRef,'pi-cust')+'</span>':''})()+'</div><h2>حالة العميل الآن</h2><ul class="checks">'+
     '<li>'+pillFor(!!(S.consents[custRef]||{}).confirmed,'أكّد','لم يؤكد')+'<span>شاشة الموافقة في التطبيق</span></li>'+
     [['analysis','تحليل الإنفاق'],['location','الموقع'],['marketing','العروض والتنبيهات']].map(function(x){return '<li>'+pillFor(cs[x[0]],'مفعّلة','متوقفة')+'<span>'+x[1]+' <button type="button" class="btn" data-act="consent" data-k="'+x[0]+'" aria-label="'+(cs[x[0]]?'أوقف':'فعّل')+' '+x[1]+' للعميل"'+dis()+'>'+(cs[x[0]]?'أوقف':'فعّل')+'</button></span></li>'}).join('')+'</ul>'+
     '<div class="kpis">'+kpi(esc(acc.plan||row.plan||'—'),'الباقة الحالية'+(acc.plan&&acc.plan!==row.plan?' (غيّرها العميل)':''))+kpi(d?fmt(d.cashback,2):'—','كاش باك الشهر (د.أ)')+kpi(acc.vaultClaimed?'0.00':fmt(row.vault_balance||0,2),'رصيد الـ vault'+(acc.vaultClaimed?' (سحبه)':''))+kpi(d?ACT_AR[d.act]+(d.act!=='stay'?' ← '+d.best:''):'خارج التحليل','قرار الوكيل الآن')+'</div></div>'+
@@ -1638,6 +1778,7 @@ function confirmThen(spec,fn){
 }
 document.addEventListener('click',onClick);
 function onClick(e){
+  var pr=e.target.closest('[data-perref]');if(pr){perRef=pr.getAttribute('data-perref')}
   var pk=e.target.closest('[data-pick]');if(pk){selRef=pk.getAttribute('data-pick');render();var dh=$('cust-h');if(dh){dh.focus({preventScroll:false})}return}
   var b=e.target.closest('[data-act]');if(!b||b.disabled)return;var a=b.getAttribute('data-act');
   var dk=a==='kill-toggle'&&!S.state.kill?'kill-on':a;
@@ -1703,6 +1844,7 @@ function onClick(e){
     save('ops/complaints',{items:S.complaints.concat([{at:nowISO(),ref:ref,type:ty.value,typeAr:ty.selectedOptions[0].textContent,note:pseudonymize($('c-note').value.trim()).text.slice(0,200)}]).slice(-500)}).then(function(){return audit('شكوى',ty.selectedOptions[0].textContent)}).then(function(){toast('سُجّلت الشكوى.')},function(){})}
   else if(a==='gate'){var pl=Object.assign({},S.plan);pl[b.getAttribute('data-k')]={decision:b.getAttribute('data-v'),by:CAN.id||'',at:nowISO()};save('sys/plan',pl).then(function(){return audit('قرار بوابة',b.getAttribute('data-k')+': '+b.getAttribute('data-v'))}).catch(function(){})}
   else if(a==='rec-run'){var ra=parseFloat($('rc-amt').value);if(!(ra>=1&&ra<=5000)){toast('قيمة الشراء بين 1 و5000 د.أ.');return}recAmt=ra;render()}
+  else if(a==='persona-send')personaSend(perRef,b.getAttribute('data-id'));
   else if(a==='agent-start')agentStart();
   else if(a==='agent-stop')agentStop();
   else if(a==='agent-preview'){var sm=sampleNotice(custRef);if(sm){appCmd({cmd:'preview',alert:{id:'sample',title:sm.title,body:sm.body,why:sm.why}});toast('ظهرت العينة على هاتف العميل (لا تُحفظ ولا تُحسب).')}}
@@ -1759,7 +1901,7 @@ function appCustomerState(ref){
   ref=ref||custRef;var row=S.q.clean.filter(function(c){return c.customer_ref===ref})[0];if(!row)return null;
   var acc=(S.accounts||{})[ref]||{},cs=consentOf(ref),cons=(S.consents||{})[ref]||{},alerts=[];
   S.outbox.forEach(function(b){(b.items||[]).forEach(function(it){if(it.ref===ref&&it.status==='sent')alerts.push({id:'o-'+b.id,title:it.title,body:it.body,why:it.why,offer:null})})});
-  ((S.appAlerts||{})[ref]||[]).forEach(function(a){alerts.push({id:a.id,title:a.title,body:a.body,why:a.why,offer:a.offer,dismissed:!!a.dismissed})});
+  ((S.appAlerts||{})[ref]||[]).forEach(function(a){alerts.push({id:a.id,kind:a.kind||'',title:a.title,body:a.body,why:a.why,offer:a.offer,dismissed:!!a.dismissed})});
   return {type:'ee-state',
     customer:{ref:ref,name:custProfile(ref).nameEn,acct:custProfile(ref).acctMasked,rank:row.rank,plan:acc.plan||row.plan,credit:row.credit_spend,debit:row.debit_spend,discSpend:row.discount_store_spend,cb5Spend:row.cb5_store_spend,atm:row.atm_other_bank,careem:row.careem_paid,stock:row.stock_fees,vault:acc.vaultClaimed?0:row.vault_balance,claimed:!!acc.vaultClaimed},
     consent:{analysis:cs.analysis,location:cs.location,marketing:cs.marketing},confirmed:!!cons.confirmed,confirmedAt:cons.confirmedAt||'',
@@ -1768,6 +1910,7 @@ function appCustomerState(ref){
     services:svcForApp(),
     mute:muteOf(ref),
     recs:recsForApp(ref),
+    persona:personaForApp(ref),
     offers:activeCatalog().filter(function(m){return m.type==='cashback'||(m.type==='discount'&&m.rate>0)}).map(function(m){return {id:m.id,name:m.name,type:m.type==='cashback'?'cashback':'discount',rate:m.rate}}),
     alerts:alerts};
 }
@@ -1831,6 +1974,7 @@ var SERVICES=[
  {id:'nearMe',ch:'الخدمة',name:'العروض القريبة والخريطة',en:'Near me',where:'التطبيق: Near me، الخريطة وحاسبة الربح'},
  {id:'easyPay',ch:'الخدمة',name:'حاسبة التقسيط 0%',en:'Easy Payment',where:'التطبيق: Near me، قسم 0% Easy Payment'},
  {id:'locationAlerts',ch:'البيانات والذكاء',name:'تنبيهات الموقع الآلية',en:'Location alerts',where:'وكيل الموقع + إشعار التطبيق',set:{radius:{l:'نصف القطر (م)',min:50,max:150,step:10,def:150},perDay:{l:'أقصى تنبيهات في اليوم',min:1,max:2,step:1,def:2},quietFrom:{l:'بداية الهدوء (ساعة)',min:18,max:22,step:1,def:22},quietTo:{l:'نهاية الهدوء (ساعة)',min:8,max:11,step:1,def:8},minScore:{l:'أقل درجة سلوك',min:40,max:90,step:5,def:40}}},
+ {id:'personaTips',ch:'البيانات والذكاء',name:'نصائح حسب شخصية الإنفاق',en:'Persona tips',where:'التطبيق: «Your spending style» في For you، ونصائح يرسلها وكيل الشخصيات'},
  {id:'recommend',ch:'البيانات والذكاء',name:'وكيل التوصيات',en:'Recommendation agent',where:'التطبيق: «Recommended for you» أعلى Near me، أفضل 3 متاجر حسب موقعك'},
  {id:'aiWriter',ch:'البيانات والذكاء',name:'الكتابة بالذكاء الاصطناعي',en:'AI writer (Claude)',where:'نص التنبيهات والرسائل؛ إيقافها = قوالب ثابتة فقط'},
  {id:'monthlyMsg',ch:'النتائج',name:'رسالة التوفير الشهرية',en:'Monthly savings message',where:'الرسائل: دفعات وكيل الكتابة وبوابة الإرسال'}];
@@ -2041,6 +2185,19 @@ function runTests(){
       S.consents[r.ref].muteUntil='forever';if(decideGeofence({ref:r.ref,shop:m.id,dist:60,now:noon}).send)out.push('أرسل والكتم دائم');
       S.consents[r.ref].muteUntil=new Date(noon.getTime()-60e3).toISOString();if(!decideGeofence({ref:r.ref,shop:m.id,dist:60,now:noon}).send)out.push('لم يعد يرسل بعد انتهاء الكتم');
       S.consents[r.ref].muteUntil='forever';var st=appCustomerState(r.ref);if(!st||st.mute!=='forever')out.push('حالة الكتم لا تصل للتطبيق');
+    }finally{S.consents=kc;S.state=ks;S.appAlerts=ka}
+    return out.length?out.join('؛ '):true});
+  t('C29','وكيل الشخصيات: شخصية لكل عميل، نصائح مرتبة بالقيمة، والإرسال يحترم الموافقة والكتم والحد اليومي',function(){
+    var out=[],noP=S.dec.filter(function(d){return !personaOf(d.ref)}).length;if(noP)out.push(noP+' عميل بلا شخصية');
+    var r=S.dec.filter(function(d){return personaTips(d.ref).length>=2})[0];if(!r)return 'لا عميل بنصيحتين';
+    var tp=personaTips(r.ref);for(var i=1;i<tp.length;i++)if(tp[i].rank>tp[i-1].rank)out.push('النصائح غير مرتبة');
+    if(tp.some(function(x){return /[٠-٩]/.test(x.t)}))out.push('أرقام عربية في نص التطبيق');
+    var kc=S.consents,ks=S.state,ka=S.appAlerts,day=new Date(),noon=new Date(day.getFullYear(),day.getMonth(),day.getDate(),13);
+    try{S.state=Object.assign({},ks,{kill:false});S.appAlerts={};S.consents=Object.assign({},kc);S.consents[r.ref]=Object.assign({},kc[r.ref]||{},{analysis:true,marketing:true,muteUntil:null});
+      if(!personaGate(r.ref,noon).send)out.push('لم يسمح بالإرسال في الحالة السليمة');
+      S.consents[r.ref].muteUntil='forever';if(personaGate(r.ref,noon).send)out.push('أرسل والعميل كاتم');S.consents[r.ref].muteUntil=null;
+      S.consents[r.ref].marketing=false;if(personaGate(r.ref,noon).send)out.push('أرسل بلا موافقة تسويق');S.consents[r.ref].marketing=true;
+      S.appAlerts[r.ref]=[{id:'z',kind:'persona',at:noon.toISOString()}];if(personaGate(r.ref,noon).send)out.push('أرسل نصيحتين في يوم');
     }finally{S.consents=kc;S.state=ks;S.appAlerts=ka}
     return out.length?out.join('؛ '):true});
   t('C24','تغيير الباقة من التطبيق يصل لقرارات الوكيل',function(){var r=S.q.clean.filter(function(c){return c.plan==='Standard'})[0].customer_ref,keep=S.accounts;S.accounts=Object.assign({},keep);S.accounts[r]={plan:'Pro'};runPipeline(S.raw);var p=S.byRef[r]&&S.byRef[r].plan;S.accounts=keep;runPipeline(S.raw);return p==='Pro'||('الباقة '+p)});
