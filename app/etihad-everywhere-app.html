@@ -229,6 +229,18 @@ button,input{font:inherit;color:inherit}
 .bp-star{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#7A0C27;color:#FBEFE3}.bp-star .ico{width:18px;height:18px}
 .bp-tx{display:grid;gap:1px;min-width:0}.bp-tx small{font-size:.7rem;font-weight:700;color:#7A0C27;letter-spacing:.02em;text-transform:uppercase}.bp-tx b{font-size:.92rem}.bp-tx span{font-size:.76rem;color:var(--muted)}
 .bp-val{display:grid;justify-items:end}.bp-val b{color:#0F7A4A;font-size:.92rem;white-space:nowrap}.bp-val small{font-size:.68rem;color:var(--muted)}
+.tc{display:grid;gap:10px}
+.tc-top{display:flex;align-items:center;justify-content:space-between}
+.tc-lang{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;color:#7A0C27;cursor:pointer}
+.tc-body{max-height:34vh;overflow:auto;padding:12px 14px;border-radius:14px;background:var(--ground);border:1px solid var(--line);display:grid;gap:10px;overscroll-behavior:contain}
+.tc-body h4{margin:0 0 2px;font-size:.86rem;color:#7A0C27}.tc-body p{margin:0;font-size:.8rem;line-height:1.55;color:var(--ink-2)}
+.tc-checks{display:grid;gap:6px}
+.tc-c{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:.82rem;line-height:1.45}
+.tc-c input{width:20px;height:20px;margin:1px 0 0;accent-color:#7A0C27}
+.tc-c:has(input:checked){border-color:rgb(122 12 39 / .35);background:#FBF1F3}
+.tc-c em{font-style:normal;font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap}.tc-c em.r{background:#7A0C27;color:#fff}.tc-c em.o{background:#EEE;color:var(--muted)}
+.tc-need{margin:0;min-height:1em;font-size:.78rem;color:#B4332A}
+.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
 .reclist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .rec{width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;text-align:start;padding:10px;border-radius:14px;border:1px solid rgb(0 0 0 / .06);background:#fff;cursor:pointer;font:inherit;color:inherit;transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
 .rec:active{transform:scale(.98)}
@@ -457,7 +469,7 @@ function mask(){return 'JOD <span class="dots">••••••.•••</spa
 function rankRing(r){var pct={4:.25,3:.5,2:.75,1:1}[r]||.25,C=2*Math.PI*20;return '<svg class="rring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" class="rt"/><circle cx="24" cy="24" r="20" class="rp" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-pct)).toFixed(1)+'"/><text x="24" y="25">'+r+'</text></svg>'}
 /* Etihad Everywhere on Home: same design as the cashback card; the customer can hide it completely (Undo, or Privacy → Show on Home) */
 var EE_HOME_HIDDEN=false;try{EE_HOME_HIDDEN=localStorage.getItem('ee_home_hidden')==='1'}catch(e){}
-var EE_UNDO=false;
+var EE_UNDO=false,EE_UNDO_T=null;
 function setHomeHidden(h){EE_HOME_HIDDEN=h;try{localStorage.setItem('ee_home_hidden',h?'1':'0')}catch(e){}emit('home-card',{hidden:h})}
 /* the bank's most recommended product for this customer (persona + how they use the app) */
 function bestProductRow(){var bp=PERSONA&&SVC.personaTips!==false&&PERSONA.product;if(!bp)return '';
@@ -541,6 +553,42 @@ var LOC={status:'idle',lat:null,lng:null,acc:null,sample:false,err:''};
 var SAMPLE_LOC={lat:31.9706,lng:35.8962,acc:60,label:'Sample location · Shmeisani, Amman'};
 var BEARING={fraij:35,ikura:140,souq:215,infinix:300,gerard:80,freddy:250};
 var DRAFT=null;
+/* ---------- Terms and Conditions: shown before Etihad Everywhere is activated for the first time ----------
+   Arabic and English, separate consents (PDPL 24/2023), acceptance recorded with version, time and language (Electronic Transactions Law). */
+var TERMS_V='EE-TC-1.0',TERMS=null,TC_LANG='en';try{TERMS=JSON.parse(localStorage.getItem('ee_terms')||'null')}catch(e){}
+function termsOk(){return !!(TERMS&&TERMS.v===TERMS_V)}
+var TC={en:{t:'Activate Etihad Everywhere',sub:'Please read and accept to start. Version '+TERMS_V+'.',req:'Required',opt:'Optional',btn:'Accept and activate',later:'Not now',need:'Tick the required boxes to activate.',
+  sec:[['About the service','Etihad Everywhere is an optional, free feature of the Bank al Etihad app. It shows the cashback you earned, what you could save, offers from partner shops near you, and the plan that fits how you bank.'],
+   ['Data you agree to share','With your consent, the bank uses your card spending patterns, your transaction details, your location while the app is open, and how you use Etihad Everywhere. Your exact location is processed on your phone; only the distance to partner shops is sent to the bank.'],
+   ['How the bank uses it','Only to give you this service: savings summary, plan advice, nearby offers and alerts. The bank does not sell your data. Merchants never receive your name, account or location; they only receive totals for groups of at least 20 customers (banking secrecy).'],
+   ['AI and automated decisions','Numbers and decisions come from the bank\'s rules. AI only writes the wording of messages and never receives your name, phone, account number or location. Nothing here affects your credit or your accounts. You can always ask "Why did I get this?".'],
+   ['Your rights','You can withdraw any consent at any time in Privacy, mute alerts, ask to see, correct or delete your data, and complain to the bank. If you are not satisfied, you can complain to the Central Bank of Jordan.'],
+   ['Keeping and protecting data','The bank protects your data under the Central Bank of Jordan\'s cybersecurity instructions and keeps records for the periods the law requires. Your route is not stored.'],
+   ['Offers, merchants and cashback','Offers are provided by partner merchants, who are responsible for their goods, services, prices and availability. Savings shown are estimates, not guarantees. Cashback follows the Cashback Ranks programme terms.'],
+   ['The bank\'s rights','The bank may change, suspend or stop Etihad Everywhere, an offer or an alert, including for security, compliance or suspected misuse, and will tell you in the app. The bank is not responsible for merchant disputes, for losses caused by an unprotected device, or for location errors of your device, except where the law makes it responsible. These terms complement your account terms; where they conflict, the account terms apply.'],
+   ['Changes, law and complaints','The bank will tell you about changes in the app; material changes need your acceptance again. These terms are governed by the laws of the Hashemite Kingdom of Jordan, including the Personal Data Protection Law No. 24 of 2023, the Banking Law and the Central Bank of Jordan\'s instructions. Your acceptance is recorded electronically with the date, time, version and language.']],
+  c:[['spend','I agree to share my spending patterns (categories, amounts, how often I spend)',1],['details','I agree to share the details of my card transactions (merchant, date, amount)',1],['location','I agree to share my location while the app is open (only the distance to partner shops leaves my phone)',0],['marketing','I agree to receive offers and alerts (at most 2 a day, never 22:00 to 08:00)',0],['terms','I have read and accept the Etihad Everywhere Terms and Conditions',1]]},
+ ar:{t:'تفعيل Etihad Everywhere',sub:'يرجى القراءة والموافقة للبدء. الإصدار '+TERMS_V+'.',req:'إلزامي',opt:'اختياري',btn:'أوافق وفعّل الخدمة',later:'ليس الآن',need:'ضع علامة على الخانات الإلزامية للتفعيل.',
+  sec:[['عن الخدمة','Etihad Everywhere خدمة اختيارية ومجانية ضمن تطبيق بنك الاتحاد، تعرض لك الكاش باك الذي ربحته وما يمكنك توفيره وعروض المتاجر الشريكة القريبة منك والباقة الأنسب لاستخدامك.'],
+   ['البيانات التي توافق على مشاركتها','بموافقتك يستخدم البنك أنماط إنفاقك بالبطاقة وتفاصيل معاملاتك وموقعك أثناء فتح التطبيق وطريقة استخدامك للخدمة. يُعالَج موقعك الدقيق على هاتفك، ولا يصل للبنك إلا بُعدك عن المتاجر الشريكة.'],
+   ['كيف يستخدمها البنك','فقط لتقديم هذه الخدمة: ملخص التوفير ونصيحة الباقة والعروض القريبة والتنبيهات. لا يبيع البنك بياناتك. لا يحصل التجار أبداً على اسمك أو حسابك أو موقعك، بل على مجاميع لمجموعات لا تقل عن 20 عميلاً (السرية المصرفية).'],
+   ['الذكاء الاصطناعي والقرارات الآلية','الأرقام والقرارات من قواعد البنك. الذكاء الاصطناعي يكتب صياغة الرسائل فقط ولا يتلقى اسمك أو هاتفك أو رقم حسابك أو موقعك. لا شيء هنا يؤثر على ائتمانك أو حساباتك، ويمكنك دائماً أن تسأل «لماذا وصلني هذا؟».'],
+   ['حقوقك','يمكنك سحب أي موافقة في أي وقت من الخصوصية، وكتم التنبيهات، وطلب الاطلاع على بياناتك أو تصحيحها أو حذفها، وتقديم شكوى للبنك، وإن لم تكن راضياً فلك أن تشتكي إلى البنك المركزي الأردني.'],
+   ['حفظ البيانات وحمايتها','يحمي البنك بياناتك وفق تعليمات الأمن السيبراني الصادرة عن البنك المركزي الأردني، ويحفظ السجلات للمدد التي يفرضها القانون. لا يُحفظ مسارك.'],
+   ['العروض والتجار والكاش باك','العروض يقدّمها التجار الشركاء، وهم المسؤولون عن سلعهم وخدماتهم وأسعارهم وتوفّرها. مبالغ التوفير المعروضة تقديرية وليست مضمونة. يخضع الكاش باك لشروط برنامج Cashback Ranks.'],
+   ['حقوق البنك','للبنك أن يعدّل الخدمة أو أي عرض أو تنبيه أو يوقفها مؤقتاً أو نهائياً، بما في ذلك لأسباب أمنية أو رقابية أو عند الاشتباه بإساءة الاستخدام، مع إعلامك في التطبيق. لا يتحمل البنك مسؤولية النزاعات مع التجار، ولا الخسائر الناتجة عن جهاز غير محمي، ولا أخطاء تحديد الموقع في جهازك، إلا حيث يفرض القانون مسؤوليته. تكمّل هذه الشروط شروط حسابك، وعند التعارض تُطبَّق شروط الحساب.'],
+   ['التعديلات والقانون والشكاوى','يُعلمك البنك بأي تعديل في التطبيق، والتعديلات الجوهرية تحتاج موافقتك من جديد. تخضع هذه الشروط لقوانين المملكة الأردنية الهاشمية، ومنها قانون حماية البيانات الشخصية رقم 24 لسنة 2023 وقانون البنوك وتعليمات البنك المركزي الأردني. تُسجَّل موافقتك إلكترونياً مع التاريخ والوقت والإصدار واللغة.']],
+  c:[['spend','أوافق على مشاركة أنماط إنفاقي (الفئات والمبالغ وتكرار الإنفاق)',1],['details','أوافق على مشاركة تفاصيل معاملات بطاقتي (التاجر والتاريخ والمبلغ)',1],['location','أوافق على مشاركة موقعي أثناء فتح التطبيق (لا يغادر هاتفي إلا بُعدي عن المتاجر الشريكة)',0],['marketing','أوافق على استلام العروض والتنبيهات (إشعاران يومياً كحد أقصى، ولا شيء بين 22:00 و08:00)',0],['terms','قرأت شروط وأحكام Etihad Everywhere وأوافق عليها',1]]}};
+var TC_TICK={spend:false,details:false,location:true,marketing:true,terms:false};
+function termsStep(){var L=TC[TC_LANG],rtl=TC_LANG==='ar',ok=L.c.every(function(x){return !x[2]||TC_TICK[x[0]]});
+  showSheet('<div class="tc" dir="'+(rtl?'rtl':'ltr')+'" lang="'+TC_LANG+'"><div class="steps" aria-hidden="true"><i class="on"></i><i></i></div>'+
+   '<div class="tc-top"><span class="hero-ico">'+ico('shield')+'</span><button type="button" class="tc-lang" data-act="tc-lang">'+(rtl?'English':'عربي')+'</button></div>'+
+   '<h3 id="tc-t">'+L.t+'</h3><p class="sub">'+L.sub+'</p>'+
+   '<div class="tc-body" tabindex="0" role="region" aria-label="'+L.t+'">'+L.sec.map(function(x,i){return '<section><h4>'+(i+1)+'. '+x[0]+'</h4><p>'+x[1]+'</p></section>'}).join('')+'</div>'+
+   '<div class="tc-checks" role="group" aria-label="Consents">'+L.c.map(function(x){return '<label class="tc-c" for="tc-'+x[0]+'"><input type="checkbox" id="tc-'+x[0]+'" data-tc="'+x[0]+'"'+(TC_TICK[x[0]]?' checked':'')+'><span>'+x[1]+'</span><em class="'+(x[2]?'r':'o')+'">'+(x[2]?L.req:L.opt)+'</em></label>'}).join('')+'</div>'+
+   '<p class="tc-need" role="status">'+(ok?'':L.need)+'</p>'+
+   '<button type="button" class="btn primary full" data-act="tc-accept"'+(ok?'':' aria-disabled="true"')+'>'+L.btn+'</button><button type="button" class="btn full" data-act="tc-later">'+L.later+'</button></div>',L.t);
+}
 function consentStep1(){
   DRAFT=DRAFT||{location:true,analysis:true,marketing:true};
   showSheet('<div class="consent"><div class="steps" aria-hidden="true"><i class="on"></i><i></i></div><span class="hero-ico">'+ico('pin')+'</span>'+
@@ -637,6 +685,7 @@ function setMute(code){var u=null,now=new Date();
   emit('mute',{until:u});closeOverlay();renderEE();var b=$('bell-dot');if(b&&u)b.hidden=true}
 /* "What you missed": the two parts of missed savings, their math, and where to get them next time */
 /* "Not interested": one optional question so the bank's agents learn what this customer wants */
+document.addEventListener('change',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-tc');if(!k)return;TC_TICK[k]=e.target.checked;var L=TC[TC_LANG],ok=L.c.every(function(x){return !x[2]||TC_TICK[x[0]]}),b=document.querySelector('[data-act=tc-accept]'),nd=document.querySelector('.tc-need');if(b){if(ok)b.removeAttribute('aria-disabled');else b.setAttribute('aria-disabled','true')}if(nd)nd.textContent=ok?'':L.need});
 function feedbackSheet(n,o){var kind=o?(o.type==='discount'?'card discounts':'cashback offers'):'offers like this';
   showSheet('<h3>Thanks. What was wrong with it?</h3><span class="sub">This helps us send you only what is useful. It is optional.</span><div class="mopts">'+
     [['shop','Not interested in '+(o?esc(o.name):'this shop')],['type','I do not want '+kind],['now','Not right now'],['many','Too many alerts']].map(function(x){return '<button type="button" class="btn mopt" data-act="fb" data-r="'+x[0]+'" data-id="'+n.id+'">'+x[1]+'</button>'}).join('')+'</div>'+
@@ -720,7 +769,7 @@ function mapSvg(){
 
 /* ---------- Etihad Everywhere screen ---------- */
 function openEE(tab,from){EE.tab=tab||EE.tab;EE.last=from||document.activeElement;$('ee').hidden=false;renderEE();var t=$('ee-title');if(t)t.focus();
-  if(!CONFIRMED){DRAFT=null;consentStep1()}
+  if(!termsOk()||!CONFIRMED){DRAFT=null;termsStep()}
   else if(CONSENT.location&&LOC.status==='idle'&&EE.tab==='near')locate()}
 function closeEE(){$('ee').hidden=true;closeOverlay();if(EE.last&&EE.last.isConnected)EE.last.focus()}
 function renderEE(){
@@ -824,7 +873,13 @@ document.addEventListener('click',function(e){
   var b=e.target.closest('[data-act]');if(!b)return;var a=b.getAttribute('data-act');
   if(a==='scrim'&&e.target===b){closeOverlay();return}
   if(a==='cs-next'){e.preventDefault();[].forEach.call(document.querySelectorAll('[data-draft]'),function(c){DRAFT[c.getAttribute('data-draft')]=c.checked});consentStep2();return}
-  if(a==='cs-back'){consentStep1();return}
+  if(a==='cs-back'){termsStep();return}
+  if(a==='tc-lang'){TC_LANG=TC_LANG==='en'?'ar':'en';termsStep();var tl=document.querySelector('[data-act=tc-lang]');if(tl)tl.focus();return}
+  if(a==='tc-accept'){var L=TC[TC_LANG],miss=L.c.filter(function(x){return x[2]&&!TC_TICK[x[0]]});if(miss.length){var fx=$('tc-'+miss[0][0]);if(fx)fx.focus();var nd=document.querySelector('.tc-need');if(nd)nd.textContent=L.need;return}
+    TERMS={v:TERMS_V,at:new Date().toISOString(),lang:TC_LANG};try{localStorage.setItem('ee_terms',JSON.stringify(TERMS))}catch(_){}
+    emit('terms',{version:TERMS_V,lang:TC_LANG,spend:true,details:true,location:TC_TICK.location,marketing:TC_TICK.marketing});
+    DRAFT={analysis:true,location:!!TC_TICK.location,marketing:!!TC_TICK.marketing};consentStep2();return}
+  if(a==='tc-later'){closeOverlay();closeEE();toast(TC_LANG==='ar'?'لم يُفعَّل شيء. يمكنك التفعيل لاحقاً.':'Nothing was activated. You can activate it later.');return}
   if(a==='cs-later'){closeOverlay();CONSENT={location:false,analysis:false,marketing:false};saveConsent();emit('consent',{consent:CONSENT,confirmed:false,source:'not now'});renderEE();toast('Nothing is shared. You can turn things on in Privacy.');return}
   if(a==='cs-confirm'){CONSENT=Object.assign({},DRAFT);saveConsent();CONFIRMED={at:new Date().toISOString(),choices:DRAFT};try{localStorage.setItem('ee_confirmed',JSON.stringify(CONFIRMED))}catch(_){}
     emit('consent',{consent:CONSENT,confirmed:true,source:'popup'});
@@ -847,7 +902,7 @@ document.addEventListener('click',function(e){
   if(a==='home-show'){HOME.show=!HOME.show;renderHome();var hs=document.querySelector('.hshow');if(hs)hs.focus();return}
   if(a==='home-chip'){var t=b.getAttribute('data-t');if(t!=='Accounts'){toast(t+' is not part of this prototype.');return}return}
   if(a==='home-ee'){openEE(b.getAttribute('data-tab'),b);return}
-  if(a==='home-ee-hide'){setHomeHidden(true);EE_UNDO=true;renderHome();var u=document.querySelector('[data-act=home-ee-undo]');if(u)u.focus();clearTimeout(EE_UNDO.t);EE_UNDO.t=setTimeout(function(){EE_UNDO=false;if(!$('home').hidden&&EE_HOME_HIDDEN)renderHome()},8000);return}
+  if(a==='home-ee-hide'){setHomeHidden(true);EE_UNDO=true;renderHome();var u=document.querySelector('[data-act=home-ee-undo]');if(u)u.focus();clearTimeout(EE_UNDO_T);EE_UNDO_T=setTimeout(function(){EE_UNDO=false;if(!$('home').hidden&&EE_HOME_HIDDEN)renderHome()},8000);return}
   if(a==='home-ee-undo'){setHomeHidden(false);EE_UNDO=false;renderHome();var hb=document.querySelector('[data-act=home-ee-hide]');if(hb)hb.focus();return}
   if(a==='home-ee-show'){setHomeHidden(!EE_HOME_HIDDEN);renderEE();toast(EE_HOME_HIDDEN?'Hidden from Home.':'Shown on Home again.');return}
   if(a==='home-withdraw'){openEE('you',b);return}
@@ -910,6 +965,7 @@ function applyState(s){
   if(refChanged){geoStop();GEO.base={};GEO.target=0;SEEN={};SEEN._init=false}
   if(s.consent)CONSENT=Object.assign({},s.consent);
   CONFIRMED=s.confirmed?{at:s.confirmedAt||'',choices:CONSENT}:null;
+  if('terms' in s)TERMS=s.terms&&s.terms.version?{v:s.terms.version,at:s.terms.at||'',lang:s.terms.lang||'en'}:null;
   if(s.assumptions)A=Object.assign(A,s.assumptions);
   KILL=!!s.kill;
   if('mute' in s){MUTE=s.mute||null;try{if(MUTE)localStorage.setItem('ee_mute',MUTE);else localStorage.removeItem('ee_mute')}catch(e){}}
