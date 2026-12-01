@@ -136,6 +136,50 @@ button,input{font:inherit;color:inherit}
 .stips li{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding-top:8px;border-top:1px dashed #E5DCD6}
 .stips li span{display:grid;gap:2px;min-width:0}.stips li span b{font-size:.88rem}.stips li span small{font-size:.76rem;color:var(--muted)}
 .stips li>b{color:#0F7A4A;white-space:nowrap;font-size:.9rem}
+.home{gap:12px;grid-auto-rows:max-content}
+.eeh-logo .t.mini .new,.eeh-logo .t.mini .star,.eeh-logo .t.mini .pulse{display:none}
+.eeh-acts .btn{white-space:nowrap;padding-inline:8px;font-size:.88rem}
+.on-home .plan-chip{visibility:hidden}
+.hchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-2px -14px 0;padding:0 14px 2px}
+.hchips::-webkit-scrollbar{display:none}
+.hchips button{flex:none;border:0;background:none;padding:10px 16px;border-radius:12px;font:inherit;font-size:.92rem;color:var(--ink-2);cursor:pointer;min-height:44px}
+.hchips button[aria-selected="true"]{background:#EAE8ED;color:var(--ink);font-weight:600}
+.num small{font-size:.72em}
+.hbal{display:grid;justify-items:center;gap:8px;padding:20px 16px 18px;border-radius:18px;color:#fff;background:linear-gradient(160deg,#FF7A3D 0%,#F25A1E 55%,#E8501A 100%);box-shadow:0 10px 24px rgb(240 78 26 / .25)}
+.hbal>span{font-size:.92rem;opacity:.95}.hbal b{font-size:1.75rem;font-weight:600;letter-spacing:.01em}
+.dots{letter-spacing:.08em}
+.hshow{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 16px;border-radius:10px;border:0;background:rgb(0 0 0 / .14);color:#fff;font:inherit;font-size:.88rem;cursor:pointer;transition:background-color .2s var(--ease),transform .12s var(--ease)}
+.hshow:active{transform:scale(.97)}.hshow .ico{width:18px;height:18px}
+.hflow{background:var(--card);border-radius:18px;padding:4px 14px;margin-top:-6px}
+.hflow div{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;min-height:50px}
+.hflow div+div{border-top:1px solid var(--line)}
+.fi{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--o2);color:var(--o2)}.fi .ico{width:14px;height:14px}
+.hflow b{font-size:.95rem;font-weight:500}
+.hcb{background:var(--card);border-radius:18px;padding:14px;display:grid;gap:12px}
+.hcb-top{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center}
+.rring{width:48px;height:48px}.rring .rt{fill:none;stroke:#EDEAEF;stroke-width:4}.rring .rp{fill:none;stroke:#3FB37A;stroke-width:4;stroke-linecap:round;transform:rotate(-90deg);transform-origin:24px 24px}
+.rring text{font-size:18px;font-weight:700;text-anchor:middle;dominant-baseline:middle;fill:var(--ink)}
+.hcb-v{display:grid}.hcb-v small{color:var(--muted);font-size:.82rem}.hcb-v b{font-size:1.4rem;font-weight:600}
+.hw,.hh{background:#FFF0E8;color:var(--o-text);border:0;font-weight:600}
+.hcb-row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center;padding-top:12px;border-top:1px solid var(--line)}
+.hcb-row div{display:grid}.hcb-row small{color:var(--muted);font-size:.78rem}.hcb-row b{font-size:.95rem;font-weight:600}
+.eeh{position:relative;overflow:hidden;border-radius:18px;padding:14px;color:#FBEFE3;background:linear-gradient(150deg,#5E0A22 0%,#8A1030 45%,#C2410C 100%);box-shadow:0 12px 26px rgb(94 10 34 / .3);display:grid;gap:10px}
+.eeh::after{content:"";position:absolute;width:220px;height:220px;right:-80px;top:-110px;border-radius:50%;background:radial-gradient(circle,rgb(255 154 46 / .45),transparent 65%);pointer-events:none}
+.eeh-top{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.eeh-logo .t.mini{width:46px;height:46px;border-radius:14px;transform:none}
+.eeh-tt{display:grid;flex:1;min-width:0}.eeh-tt b{font-family:Poppins,'Segoe UI',sans-serif;font-style:italic;font-weight:800;font-size:1.05rem}.eeh-tt b span{color:#FFB37A}.eeh-tt small{font-size:.78rem;opacity:.85}
+.eeh-badge{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#FBEFE3;color:#8A1030}
+.eeh-stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.eeh-stats div{display:grid;gap:2px;padding:8px 10px;border-radius:12px;background:rgb(0 0 0 / .18)}
+.eeh-stats small{font-size:.7rem;opacity:.85}.eeh-stats b{font-size:.9rem;font-weight:600}
+.eeh-tip,.eeh-off{position:relative;z-index:1;margin:0;font-size:.8rem;opacity:.95}
+.eeh-acts{position:relative;z-index:1;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+.eeh-p{background:#FBEFE3;color:#8A1030;border:0;font-weight:700}.eeh-g{background:rgb(255 255 255 / .14);color:#FBEFE3;border:1px solid rgb(255 255 255 / .25)}
+.hacc-h{display:flex;align-items:center;justify-content:space-between;margin-top:4px}.hacc-h h2{font-size:1.05rem;margin:0}
+.hadd{border:0;background:none;color:var(--o-text);font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.hacc{position:relative;background:var(--card);border-radius:18px;padding:16px;display:grid;gap:4px}
+.hacc b{font-size:1.55rem;font-weight:600}.hacc span{color:var(--muted);font-size:.9rem}
+.hacc-i{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#FFF0E8;color:var(--o2)}.hacc-i .ico{width:20px;height:20px}
 .reclist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .rec{width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;text-align:start;padding:10px;border-radius:14px;border:1px solid rgb(0 0 0 / .06);background:#fff;cursor:pointer;font:inherit;color:inherit;transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
 .rec:active{transform:scale(.98)}
@@ -286,11 +330,12 @@ button,input{font:inherit;color:inherit}
         <button type="button" class="icon-btn" id="bell" aria-label="Notifications, 1 new"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span class="dot" id="bell-dot"></span></button>
         <button type="button" class="icon-btn" aria-label="Search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       </header>
-      <main class="scroll" id="hub" aria-label="Hub"></main>
+      <main class="scroll home" id="home" aria-label="Home"></main>
+      <main class="scroll" id="hub" aria-label="Hub" hidden></main>
       <nav class="tabbar" aria-label="Main">
         <button type="button" data-tab="pay"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3"/><path d="M20 16H6l3 3"/></svg>Payment</button>
-        <button type="button" data-tab="home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c1.6 0 2.4 1.6 2.2 3 1.2-.8 3-.5 3.6.9.6 1.4-.4 2.9-1.7 3.3 1.3.6 1.9 2.3 1 3.5-.9 1.3-2.6 1.3-3.6.4.2 1.4-.8 2.9-2.4 2.9s-2.6-1.5-2.4-2.9c-1 .9-2.7.9-3.6-.4-.9-1.2-.3-2.9 1-3.5-1.3-.4-2.3-1.9-1.7-3.3.6-1.4 2.4-1.7 3.6-.9-.2-1.4.6-3 2.2-3z"/></svg>Home</button>
-        <button type="button" data-tab="hub" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="3.5"/><path d="M17 3.5 20.5 10h-7z"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"/></svg>Hub</button>
+        <button type="button" data-tab="home" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c1.6 0 2.4 1.6 2.2 3 1.2-.8 3-.5 3.6.9.6 1.4-.4 2.9-1.7 3.3 1.3.6 1.9 2.3 1 3.5-.9 1.3-2.6 1.3-3.6.4.2 1.4-.8 2.9-2.4 2.9s-2.6-1.5-2.4-2.9c-1 .9-2.7.9-3.6-.4-.9-1.2-.3-2.9 1-3.5-1.3-.4-2.3-1.9-1.7-3.3.6-1.4 2.4-1.7 3.6-.9-.2-1.4.6-3 2.2-3z"/></svg>Home</button>
+        <button type="button" data-tab="hub"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="3.5"/><path d="M17 3.5 20.5 10h-7z"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"/></svg>Hub</button>
       </nav>
       <section class="screen" id="ee" role="dialog" aria-modal="true" aria-labelledby="ee-title" hidden></section>
       <div id="overlay"></div>
@@ -351,6 +396,29 @@ function eeTile(){
   return '<span class="t t-ee"><span class="new">NEW</span>'+STAR+'<span class="pulse"></span><span class="pulse p2"></span>'+
     '<svg class="pin" viewBox="0 0 30 36" aria-hidden="true"><path d="M15 1C7.3 1 1.5 6.9 1.5 14.3 1.5 24 15 35 15 35s13.5-11 13.5-20.7C28.5 6.9 22.7 1 15 1z" fill="#FBEFE3"/><circle cx="15" cy="14.3" r="7" fill="#8A1030"/><path d="M15 9.5c.9 1.6 2.4 1.6 3.4 1.2-.3 1.7.6 2.9 1.6 3.6-1 .7-1.9 1.9-1.6 3.6-1-.4-2.5-.4-3.4 1.2-.9-1.6-2.4-1.6-3.4-1.2.3-1.7-.6-2.9-1.6-3.6 1-.7 1.9-1.9 1.6-3.6 1 .4 2.5.4 3.4-1.2z" fill="#FF7A3D"/></svg><span class="glint"></span></span>';
 }
+/* ---------- Home (mirrors the bank app's Home tab; every figure is synthetic) ---------- */
+var HOME={tab:'Accounts',show:false},ACCTS=[{name:'Saving - Regular',bal:1084.270},{name:'Current',bal:162.310}],FLOW={in:940.000,out:712.455};
+function j3(n){var s=Number(n).toLocaleString('en-US',{minimumFractionDigits:3,maximumFractionDigits:3}),i=s.lastIndexOf('.');return 'JOD '+s.slice(0,i)+'.<small>'+s.slice(i+1)+'</small>'}
+function mask(){return 'JOD <span class="dots">••••••.•••</span>'}
+function rankRing(r){var pct={4:.25,3:.5,2:.75,1:1}[r]||.25,C=2*Math.PI*20;return '<svg class="rring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" class="rt"/><circle cx="24" cy="24" r="20" class="rp" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-pct)).toFixed(1)+'"/><text x="24" y="25">'+r+'</text></svg>'}
+function eeHomeCard(m){var near=OFFERS.filter(function(o){return o.dist<=1000}).length,best=OFFERS.slice().sort(function(a,b){return b.rate-a.rate})[0];
+  var unread=INBOX.filter(function(n){return !n.dismissed}).length;
+  return '<section class="eeh" aria-labelledby="eeh-t"><div class="eeh-top"><span class="eeh-logo" aria-hidden="true">'+eeTile().replace('class="t t-ee"','class="t t-ee mini"')+'</span><span class="eeh-tt"><b id="eeh-t" translate="no">Etihad <span>Everywhere</span></b><small>'+(PERSONA&&SVC.personaTips!==false?'Your style: '+esc(PERSONA.name):'Savings, offers near you and plan advice')+'</small></span>'+(unread&&!KILL?'<span class="eeh-badge">'+unread+' new</span>':'')+'</div>'+
+    (CONSENT.analysis?'<div class="eeh-stats"><div><small>You missed</small><b class="num">'+j3(m.missed)+'</b></div><div><small>Offers near you</small><b class="num">'+near+'</b></div><div><small>Rank '+(ME.rank>1?ME.rank-1:1)+' adds</small><b class="num">+'+j3(m.next)+'</b></div></div>':'<p class="eeh-off">Spend analysis is off. Turn it on to see what you could save.</p>')+
+    (best?'<p class="eeh-tip">'+esc(best.name)+': '+(best.type==='discount'?best.rate+'% off with your card':best.rate+'% cashback')+', plus your Rank '+ME.rank+' cashback.</p>':'')+
+    '<div class="eeh-acts"><button type="button" class="btn eeh-p" data-act="home-ee" data-tab="you">Open</button><button type="button" class="btn eeh-g" data-act="home-ee" data-tab="near">Near me</button><button type="button" class="btn eeh-g" data-act="home-ee" data-tab="alerts">Alerts</button></div></section>'}
+function renderHome(){var m=model(),tot=ACCTS.reduce(function(a,x){return a+x.bal},0),vault=ME.claimed?0:ME.vault;
+  $('home').innerHTML='<div class="hchips" role="tablist" aria-label="Home sections">'+['Accounts','Cards','Stocks','Rewards','Bills'].map(function(t){return '<button type="button" role="tab" aria-selected="'+(HOME.tab===t)+'" data-act="home-chip" data-t="'+t+'">'+t+'</button>'}).join('')+'</div>'+
+  '<section class="hbal"><span>Total balance</span><b class="num">'+(HOME.show?j3(tot):mask())+'</b><button type="button" class="hshow" data-act="home-show" aria-pressed="'+HOME.show+'">'+ico(HOME.show?'eyeoff':'eye')+(HOME.show?'Hide balance':'Show balance')+'</button></section>'+
+  '<section class="hflow"><div><span class="fi in" aria-hidden="true">'+ico('down')+'</span><span>Money in</span><b class="num">'+(HOME.show?j3(FLOW.in):mask())+'</b></div><div><span class="fi out" aria-hidden="true">'+ico('up')+'</span><span>Money out</span><b class="num">'+(HOME.show?j3(FLOW.out):mask())+'</b></div></section>'+
+  '<section class="hcb"><div class="hcb-top">'+rankRing(ME.rank)+'<span class="hcb-v"><small>Cashback in vault</small><b class="num">'+j3(vault)+'</b></span><button type="button" class="btn hw" data-act="home-withdraw"'+(vault>0?'':' disabled')+'>Withdraw</button></div>'+
+    '<div class="hcb-row"><div><small>This month</small><b class="num">'+j3(m.cb)+'</b></div><div><small>Total earnings</small><b class="num">'+j3(m.cb+vault)+'</b></div><button type="button" class="btn hh" data-act="home-history">History</button></div></section>'+
+  eeHomeCard(m)+
+  '<div class="hacc-h"><h2>Accounts</h2><button type="button" class="hadd" data-act="home-add">Add new +</button></div>'+
+  ACCTS.map(function(a){return '<section class="hacc"><b class="num">'+(HOME.show?j3(a.bal):mask())+'</b><span>'+a.name+'</span><span class="hacc-i" aria-hidden="true">'+ico('bank')+'</span></section>'}).join('');
+}
+function showTab(t){$('home').hidden=t!=='home';$('hub').hidden=t!=='hub';[].forEach.call(document.querySelectorAll('.tabbar [data-tab]'),function(b){if(b.getAttribute('data-tab')===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  $('phone').classList.toggle('on-home',t==='home');if(t==='home')renderHome()}
 function renderHub(){
   $('hub').innerHTML=SECTIONS.map(function(s){
     return '<section class="sect" aria-labelledby="h-'+s[0].replace(/\s/g,'')+'"><h2 id="h-'+s[0].replace(/\s/g,'')+'">'+s[0]+'</h2><ul class="tiles">'+s[2].map(function(t){
@@ -361,6 +429,7 @@ function renderHub(){
 }
 
 /* ---------- the customer's numbers (same model as the project page) ---------- */
+I.eye='<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';I.eyeoff='<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.6 9.6 0 0 0 4.4-1"/>';I.down='<path d="M12 5v14M6 13l6 6 6-6"/>';I.up='<path d="M12 19V5M6 11l6-6 6 6"/>';I.bank='<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>';
 var PLANS={Standard:{fee:0,pts:0,atm:0,careem:false,stock:0,perks:'Free'},Essential:{fee:3.99,pts:100,atm:2,careem:true,stock:.10,perks:'+100 pts · Careem Plus · 2 free ATM · 10% stock fees'},Plus:{fee:7.99,pts:200,atm:3,careem:true,stock:.20,perks:'+200 pts · Careem Plus · 3 free ATM · 20% stock fees'},Pro:{fee:17.99,pts:500,atm:5,careem:true,stock:.30,perks:'+500 pts · Careem Plus · 5 free ATM · 30% stock fees'}};
 var RANKS={4:{c:.5,d:0},3:{c:1,d:.5},2:{c:2,d:1.5},1:{c:3,d:2}};
 var A={atm_fee:.5,point_value:.01,avg_discount_pct:10,min_gain:1,cb_rate:5};
@@ -643,7 +712,7 @@ var undoFn=null;
 document.addEventListener('click',function(e){
   var tile=e.target.closest('[data-tile]');
   if(tile){if(tile.getAttribute('data-tile')==='ee')openEE('you',tile);else toast(tile.textContent.trim()+' is not part of this prototype.');return}
-  var tb=e.target.closest('[data-tab]:not([data-act])');if(tb){if(tb.getAttribute('data-tab')!=='hub')toast('Only the Hub tab is part of this prototype.');return}
+  var tb=e.target.closest('.tabbar [data-tab]');if(tb){var tt=tb.getAttribute('data-tab');if(tt==='pay'){toast('Payment is not part of this prototype.');return}showTab(tt);return}
   if(e.target.closest('#bell')){openEE('alerts',e.target.closest('#bell'));$('bell-dot').hidden=true;return}
   if(e.target.closest('#plan-chip')){openEE('you',e.target.closest('#plan-chip'));plansSheet();return}
   var b=e.target.closest('[data-act]');if(!b)return;var a=b.getAttribute('data-act');
@@ -662,6 +731,11 @@ document.addEventListener('click',function(e){
   if(a==='shop'){var sid=b.getAttribute('data-id');EE.sel=EE.sel===sid?null:sid;EE.walk=!!EE.sel;if(EE.sel){var so2=OFFERS.filter(function(o){return o.id===sid})[0];emit('offer-view',{id:sid,name:so2&&so2.name,via:'map'})}renderEE();var cb=document.querySelector('.callout .btn.primary');if(cb)cb.focus({preventScroll:true});return}
   if(a==='shop-close'){var was=EE.sel;EE.sel=null;EE.walk=false;renderEE();focusAct('shop','data-id',was);return}
   if(a==='walk'){EE.walk=!EE.walk;renderEE();focusAct('walk');return}
+  if(a==='home-show'){HOME.show=!HOME.show;renderHome();var hs=document.querySelector('.hshow');if(hs)hs.focus();return}
+  if(a==='home-chip'){var t=b.getAttribute('data-t');if(t!=='Accounts'){toast(t+' is not part of this prototype.');return}return}
+  if(a==='home-ee'){openEE(b.getAttribute('data-tab'),b);return}
+  if(a==='home-withdraw'){openEE('you',b);return}
+  if(a==='home-history'||a==='home-add'){toast('Not part of this prototype.');return}
   if(a==='mute'){muteSheet();return}
   if(a==='mute-set'){setMute(b.getAttribute('data-m'));return}
   if(a==='mute-off'){setMute(null);return}
@@ -732,6 +806,7 @@ function applyState(s){
   var pr=document.querySelector('.proto');if(pr)pr.textContent='Connected to the Etihad Everywhere Console · '+(ME.ref||'')+' · synthetic data';
   $('bell-dot').hidden=!INBOX.some(function(n){return !n.dismissed});
   if(!$('ee').hidden)renderEE();
+  if(!$('home').hidden)renderHome();
   if(s.open&&$('ee').hidden)openEE(s.open);
 }
 window.addEventListener('message',function(e){
@@ -752,7 +827,7 @@ function onCmd(c){
     if(!GEO.walk)walkToggle(true);
   }
 }
-renderHub();
+renderHub();showTab('home');
 if(window.parent!==window){try{window.parent.postMessage({type:'ee-ready'},'*')}catch(e){}}
 if(location.hash==='#etihad-everywhere')openEE('you');
 </script>
