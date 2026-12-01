@@ -775,6 +775,42 @@ h1{font-size:1.75rem;font-weight:600}
 .dz-tile:hover .ic{transform:translateY(-2px) rotate(-6deg)}.dz-tile .ic{transition:transform .25s var(--ease)}
 .dz-kpi:hover{box-shadow:0 12px 28px rgb(0 0 0 / .3)}
 @media (prefers-reduced-motion:reduce){.dz-hero,.dz-hero .orb,.dz-hero .shine,.dz-ring .tk,.dz-ring .tip circle:last-child,.dz-hero-g::before{animation:none!important}}
+/* animated logo in the dashboard hero */
+.hl-logo{width:min(380px,100%);margin:-6px 0 2px}
+.hl-logo svg{width:100%;height:auto;display:block;overflow:visible;direction:ltr}
+.hl-logo svg text[direction="rtl"]{direction:rtl;font-family:Cairo,Tahoma,Arial,sans-serif}
+.hl-logo svg text{font-family:Poppins,"Segoe UI",Arial,sans-serif}
+.hl-logo svg *{transform-box:fill-box;transform-origin:center}
+.hl-logo .pin{animation:ee-bob 3s ease-in-out infinite}
+.hl-logo .ros{animation:ee-glow 2.4s ease-in-out infinite}
+.hl-logo .r{animation:ee-rip 3s ease-out infinite}.hl-logo .r2{animation-delay:.5s}.hl-logo .r3{animation-delay:1s}
+.hl-logo .ray{animation:ee-ping 2s ease-in-out infinite}.hl-logo .d1{animation-delay:.15s}.hl-logo .d2{animation-delay:.3s}.hl-logo .d3{animation-delay:.45s}.hl-logo .d4{animation-delay:.6s}
+.hl-logo .gs{animation:ee-gs 3s ease-in-out infinite}
+.hl-logo .st{animation:ee-pop 4s ease-out infinite}
+.hl-logo .ring{animation:ee-rg 4s ease-out infinite;opacity:0}
+.hl-logo .ev{animation:ee-evg 4s ease-in-out infinite}
+@keyframes ee-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes ee-glow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,140,30,0))}50%{filter:drop-shadow(0 0 14px rgba(255,140,30,.95)) brightness(1.12)}}
+@keyframes ee-rip{0%{transform:scale(.4);opacity:0}30%{opacity:.9}100%{transform:scale(1.15);opacity:0}}
+@keyframes ee-ping{0%,100%{opacity:.2;transform:scale(.7)}40%{opacity:1;transform:scale(1.15)}}
+@keyframes ee-gs{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(.7);opacity:.25}}
+@keyframes ee-pop{0%{transform:scale(1)}6%{transform:scale(1.9)}18%,100%{transform:scale(1)}}
+@keyframes ee-rg{0%{transform:scale(1);opacity:0}4%{opacity:.9}22%,100%{transform:scale(3.4);opacity:0}}
+@keyframes ee-evg{0%,100%{filter:drop-shadow(0 5px 4px rgba(74,6,24,.28))}50%{filter:drop-shadow(0 5px 4px rgba(74,6,24,.28)) brightness(1.1)}}
+@media (prefers-reduced-motion:reduce){.hl-logo svg *{animation:none!important}.hl-logo .trav{display:none}}
+/* forecast summary band */
+.fcb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+.fcb-k{position:relative;overflow:hidden;display:grid;gap:4px;align-content:start;padding:var(--s4) var(--s5);border-radius:18px;border:1px solid rgb(255 255 255 / .06);background:rgb(30 24 29 / .72);animation:rise .5s var(--ease) both}
+.fcb-k:nth-child(2){animation-delay:.06s}.fcb-k:nth-child(3){animation-delay:.12s}.fcb-k:nth-child(4){animation-delay:.18s}
+.fcb-k small{font-size:.8rem;color:var(--muted)}.fcb-k>b{font-size:2rem;line-height:1.1;direction:ltr;text-align:start}.fcb-k>span{font-size:.76rem;color:var(--ink-2)}
+.fcb-k.p>b{color:var(--accent)}.fcb-k.s{background:linear-gradient(160deg,rgb(94 10 34 / .6),rgb(30 24 29 / .9));border-color:rgb(255 123 63 / .4)}.fcb-k.s>b{color:#FFB37A}.fcb-k.k>b{color:var(--ok)}
+.fcb-bar{height:8px;border-radius:6px;background:rgb(255 255 255 / .1);overflow:hidden;margin-top:4px}.fcb-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#E8650A,#FF9A2E);transform-origin:right;animation:grow .9s var(--ease) both}
+.fc-link{display:flex;align-items:center;gap:var(--s3);padding:var(--s4) var(--s5);border-radius:18px;text-decoration:none;color:var(--ink);background:linear-gradient(120deg,rgb(94 10 34 / .5),rgb(30 24 29 / .8));border:1px solid rgb(255 123 63 / .3);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.fc-link:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgb(0 0 0 / .3)}
+.fc-li{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--accent-strong);color:#FBEFE3;flex:none}.fc-li .ico{width:22px;height:22px}
+.fc-lt{display:grid;flex:1;min-width:0}.fc-lt b{font-family:var(--f-display);font-size:1.02rem}.fc-lt small{color:var(--ink-2);font-size:.82rem}
+.fc-link .chev{font-size:1.5rem;color:var(--accent)}
+@media (max-width:1100px){.fcb{grid-template-columns:1fr 1fr}}@media (max-width:560px){.fcb{grid-template-columns:1fr}}
 /* services dashboard */
 .dstat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--s2)}
 .dstat a{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s3);border-radius:var(--r);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color var(--dur) var(--ease),transform var(--dur) var(--ease)}
@@ -1324,6 +1360,8 @@ function dashChart(days){
         (d.held?'<rect class="s-held" x="'+x.toFixed(1)+'" y="'+yh.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+Math.max(0,ys-yh-(d.sent?2:0)).toFixed(1)+'" rx="3"/>':'')+
         '<text class="ax" x="'+(x+w/2).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle">'+d.short+'</text></g>'}).join('')+'</svg>';
 }
+/* the animated Etihad Everywhere logo (same as the presentation page; ids prefixed hl-) */
+var HERO_LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1780 860" role="img" aria-label="Etihad Everywhere"><defs><linearGradient id="hl-o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A2E"/><stop offset="1" stop-color="#E8650A"/></linearGradient><linearGradient id="hl-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A1030"/><stop offset="1" stop-color="#5E0A22"/></linearGradient><filter id="hl-sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="16" stdDeviation="12" flood-color="#3d0414" flood-opacity=".4"/></filter><filter id="hl-ts" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#4a0618" flood-opacity=".28"/></filter><filter id="hl-bl"><feGaussianBlur stdDeviation="7"/></filter><linearGradient id="hl-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g transform="translate(0,-20)"><ellipse class="r r1" cx="430" cy="735" rx="95" ry="20" fill="none" stroke="url(#hl-o)" stroke-width="9"/><ellipse class="r r2" cx="430" cy="735" rx="170" ry="36" fill="none" stroke="url(#hl-o)" stroke-width="7" opacity=".7"/><ellipse class="r r3" cx="430" cy="735" rx="250" ry="52" fill="none" stroke="url(#hl-o)" stroke-width="5" opacity=".4"/><g fill="none" stroke="url(#hl-o)" stroke-linecap="round"><path class="ray d0" d="M226.5 282.5 L186.6 259.5" stroke-width="14"/><path class="ray d1" d="M312.5 196.5 L289.5 156.6" stroke-width="14"/><path class="ray d2" d="M430.0 165.0 L430.0 103.0" stroke-width="14"/><path class="ray d3" d="M547.5 196.5 L570.5 156.6" stroke-width="14"/><path class="ray d4" d="M633.5 282.5 L673.4 259.5" stroke-width="14"/></g><ellipse class="gs" cx="430" cy="735" rx="62" ry="13" fill="#3d0414" opacity=".5" filter="url(#hl-bl)"/><g class="pin"><path d="M430 735 C350 640 225 530 225 400 A205 205 0 1 1 635 400 C635 530 510 640 430 735 Z" fill="url(#hl-b)" filter="url(#hl-sh)"/><path d="M430 735 C350 640 225 530 225 400 A205 205 0 1 1 635 400 C635 530 510 640 430 735 Z" fill="url(#hl-g)"/><circle cx="430" cy="400" r="150" fill="#FBEFE3"/><image class="ros" href="rosette.png" preserveAspectRatio="xMidYMid meet" x="342" y="308" width="176" height="184"/></g></g><text x="840" y="400" font-family="Poppins,Montserrat,\'Segoe UI\',Arial,sans-serif" font-weight="800" font-style="italic" font-size="190" filter="url(#hl-ts)" fill="#E8607F">Etihad</text><text x="840" y="580" font-family="Poppins,Montserrat,\'Segoe UI\',Arial,sans-serif" font-weight="800" font-style="italic" font-size="150" filter="url(#hl-ts)" fill="url(#hl-o)" class="ev">Everywhere</text><path id="hl-sw" d="M850 620 C1100 585 1300 660 1600 600" fill="none" stroke="url(#hl-o)" stroke-width="10" stroke-linecap="round"/><circle class="ring" cx="1015.0" cy="610.3" r="9" fill="none" stroke="#FF9A2E" stroke-width="4" style="animation-delay:0.83s"/><circle class="st" cx="1015.0" cy="610.3" r="9" fill="#E8607F" filter="url(#hl-ts)" style="animation-delay:0.83s"/><circle class="ring" cx="1203.0" cy="619.2" r="9" fill="none" stroke="#FF9A2E" stroke-width="4" style="animation-delay:1.83s"/><circle class="st" cx="1203.0" cy="619.2" r="9" fill="#E8607F" filter="url(#hl-ts)" style="animation-delay:1.83s"/><circle class="ring" cx="1391.0" cy="623.5" r="9" fill="none" stroke="#FF9A2E" stroke-width="4" style="animation-delay:2.83s"/><circle class="st" cx="1391.0" cy="623.5" r="9" fill="#E8607F" filter="url(#hl-ts)" style="animation-delay:2.83s"/><circle class="ring" cx="1600.0" cy="600.0" r="13" fill="none" stroke="#FF9A2E" stroke-width="4" style="animation-delay:3.95s"/><circle class="st" cx="1600.0" cy="600.0" r="13" fill="#E8607F" filter="url(#hl-ts)" style="animation-delay:3.95s"/><circle cx="1600.0" cy="600.0" r="5" fill="#FBEFE3"/><g class="trav" filter="url(#hl-ts)"><circle r="15" fill="url(#hl-o)"/><circle r="6" fill="#FBEFE3"/><animateMotion dur="4s" repeatCount="indefinite" rotate="0"><mpath href="#hl-sw"/></animateMotion></g><text x="1600" y="715" text-anchor="start" font-family="Cairo,Tahoma,Arial,sans-serif" font-weight="800" font-size="62" fill="#E8607F" direction="rtl">مش بس بنكك،</text><text x="1600" y="795" text-anchor="start" font-family="Cairo,Tahoma,Arial,sans-serif" font-weight="800" font-size="62" fill="#E8650A" direction="rtl">إحنا معك بكل مكان</text><text x="850" y="715" font-family="Arial,sans-serif" font-size="28" letter-spacing="6" fill="#E8650A">BANK AL ETIHAD</text></svg>';
 /* ---------- Services dashboard v2 (2026-12-01): health ring, KPI sparklines, service tiles with switches,
    7-day alerts chart, top shops, customer funnel and a live activity feed. Everything is read from the live state. */
 var SVC_ICON={savings:'<path d="M3 12a7 6 0 0 1 14-1h2v4h-2a7 6 0 0 1-3 3v2h-3v-1.5a8 8 0 0 1-2 0V20H6v-2.5A6 6 0 0 1 3 12z"/><circle cx="14" cy="10" r=".8"/>',
@@ -1380,7 +1418,7 @@ VIEWS.dash=function(){autoMonthly();
   var feed=lg.map(function(x){return {at:x.at,k:x.decision==='sent'?'ok':'warn',t:(x.decision==='sent'?'أرسل الوكيل تنبيه ':'أوقف الوكيل تنبيه ')+x.name,s:custLabel(x.ref)+' · '+x.dist+' م'}})
     .concat(ev.filter(function(x){return x.kind!=='geofence'}).map(function(x){return {at:x.at,k:'n',t:eventText(x),s:x.ref?custLabel(x.ref):''}})).sort(function(a,b){return String(b.at).localeCompare(String(a.at))}).slice(0,7);
   return '<div class="dz">'+
-  '<section class="dz-hero lv-'+lv+'" aria-labelledby="page-title"><span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span><span class="shine" aria-hidden="true"></span><div class="dz-hero-t"><span class="eyebrow">Services Dashboard · Live</span><h1 id="page-title" tabindex="-1">'+title+'</h1>'+
+  '<section class="dz-hero lv-'+lv+'" aria-labelledby="page-title"><span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span><span class="shine" aria-hidden="true"></span><div class="dz-hero-t"><div class="hl-logo">'+HERO_LOGO+'</div><span class="eyebrow">Services Dashboard · Live</span><h1 id="page-title" tabindex="-1">'+title+'</h1>'+
     '<div class="dz-chips">'+[[!S.state.kill,'زر الإيقاف '+(S.state.kill?'مفعّل':'غير مفعّل')],[autopilotOn(),'وكيل الموقع '+(autopilotOn()?'يعمل':'متوقف')],[S.state.mode==='live','الإرسال '+(S.state.mode==='live'?'مفتوح':'تحليل داخلي')],[g.pass,'بوابة الإرسال '+gOk+'/'+g.checks.length]].map(function(c,i){return '<span class="dz-chip '+(c[0]?'on':'off')+'" style="--d:'+(i*70)+'ms"><i></i>'+c[1]+'</span>'}).join('')+'</div>'+
     '<div class="row"><a class="btn primary" href="#services">'+ico('services')+'أدر الخدمات</a><button type="button" class="btn" data-act="agent-sim"'+dis()+'>'+ico('agent')+'حاكِ دخول متجر</button></div></div>'+
     '<div class="dz-hero-g">'+healthRing(score,lv)+'<span class="muted sm">صحة الخدمات الآن</span></div></section>'+
@@ -1390,6 +1428,7 @@ VIEWS.dash=function(){autoMonthly();
   '<section class="dz-sec" aria-labelledby="dz-s"><div class="dz-h"><h2 id="dz-s">الخدمات</h2><span class="muted sm">'+act.length+' من '+SERVICES.length+' تعمل · '+attn.length+' تحتاج انتباهاً</span></div><div class="dz-tiles">'+hs.map(function(x){var o=svcOn(x.s.id);
     return '<article class="dz-tile lv-'+x.h.lv+'"><div class="top"><span class="ic">'+svIco(x.s.id)+'</span><button type="button" class="sw" role="switch" aria-checked="'+o+'" data-act="svc-toggle" data-id="'+x.s.id+'" aria-label="'+(o?'أوقف':'شغّل')+' '+x.s.name+'"'+dis()+'><i aria-hidden="true"></i></button></div>'+
       '<b>'+x.s.name+'</b><span class="st"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+DASH_ICON[x.h.lv]+'</svg>'+x.h.t+'</span></article>'}).join('')+'</div></section>'+
+  (function(){var F=fcSummary();return '<a class="fc-link" href="#forecast"><span class="fc-li" aria-hidden="true">'+ico('forecast')+'</span><span class="fc-lt"><b>وكيل توقّع الإنفاق</b><small>متوقَّع <span class="data">'+fmt(F.pred,0)+'</span> · فعلي <span class="data">'+fmt(F.act,0)+'</span> · دعمه Etihad Everywhere <span class="data">'+fmt(F.sup,0)+'</span> د.أ ('+fmt(F.share*100,1)+'%)</small></span><span class="chev" aria-hidden="true">‹</span></a>'})()+
   svcMatrix()+
   '<div class="dz-grid"><section class="dz-sec card" aria-labelledby="dh-c"><div class="dz-h"><h2 id="dh-c">تنبيهات الموقع · 7 أيام</h2><div class="legend"><span><i class="k-sent"></i>أُرسل <b class="data">'+sent7+'</b></span><span><i class="k-held"></i>أوقف <b class="data">'+held7+'</b></span></div></div>'+
     '<div class="dwrap">'+dashChart(days.map(function(d,i){return {label:d.iso.slice(5),short:d.short,sent:sentD[i],held:heldD[i]}}))+'<div class="dtip" id="dtip" role="status" hidden></div></div>'+
@@ -1694,6 +1733,21 @@ function eeImpact(){var M=spendModel(),mon=todayISO().slice(0,7),cb=0,missed=0,p
   (S.appEvents||[]).forEach(function(x){if(String(x.at).slice(0,7)!==mon)return;if(x.kind==='offer-view'||x.kind==='offer-calc'){opens++;if(x.kind==='offer-calc'&&x.data&&avgGain[x.data.id])estSaved+=avgGain[x.data.id]*.4}});
   var perPlan=PLAN_ORDER.map(function(p){var eA=0,eB=0,b=0;M.rows.forEach(function(r){if(r.plan!==p)return;M.ids.forEach(function(id){eA+=Math.abs(r.p[id]-r.v[id]);eB+=Math.abs(r.p2[id]-r.v[id]);b+=r.v[id]})});return {p:p,a:b?100-eA/b*100:0,b:b?100-eB/b*100:0}});
   return {accA:M.accA,accB:M.accB,gain:M.accB-M.accA,perPlan:perPlan,cb:cb,missed:missed,alerts:alerts,opens:opens,estSaved:estSaved,planSave:planSave,nPlan:nPlan,personas:M.rows.filter(function(r){return r.pe!=='none'}).length,events:(S.appEvents||[]).length}}
+/* the forecast in three numbers: predicted spending, actual spending, and spending Etihad Everywhere supports
+   (spending at Etihad card-discount shops and cashback partners, where the service steers customers) */
+function fcSummary(){var M=spendModel(),pred=0,act=0,sup=0,per={};PLAN_ORDER.forEach(function(p){per[p]={pred:0,act:0,sup:0,n:0}});
+  M.rows.forEach(function(r){var P=per[r.plan];if(!P)return;P.n++;M.ids.forEach(function(id){P.pred+=r.p2[id];P.act+=r.v[id];if(id==='disc'||id==='partner')P.sup+=r.v[id]})});
+  PLAN_ORDER.forEach(function(p){pred+=per[p].pred;act+=per[p].act;sup+=per[p].sup});
+  var kept=0;S.dec.forEach(function(d){kept+=(+d.c.discount_store_spend||0)*REF.assumptions.avg_discount_pct/(100-REF.assumptions.avg_discount_pct)+(+d.c.cb5_store_spend||0)*REF.merchants.cb_rate/100+d.cashback});
+  return {pred:pred,act:act,sup:sup,share:act?sup/act:0,kept:kept,per:per}}
+function fcBand(){var F=fcSummary(),d=F.act?(F.pred-F.act)/F.act*100:0;
+  return '<section class="fcb" aria-label="ملخص التوقّع"><div class="fcb-k p"><small>الإنفاق المتوقَّع</small><b class="data">'+fmt(F.pred,0)+'</b><span>د.أ · بنموذج يستخدم بيانات Etihad Everywhere</span></div>'+
+    '<div class="fcb-k a"><small>الإنفاق الفعلي</small><b class="data">'+fmt(F.act,0)+'</b><span>د.أ · تشرين الأول · فرق التوقّع <b dir="ltr">'+(d>0?'+':'')+fmt(d,1)+'%</b></span></div>'+
+    '<div class="fcb-k s"><small>إنفاق دعمه Etihad Everywhere</small><b class="data">'+fmt(F.sup,0)+'</b><span>د.أ · <b>'+fmt(F.share*100,1)+'%</b> من الإنفاق عند متاجر خصم الاتحاد وشركاء الكاش باك</span><div class="fcb-bar" aria-hidden="true"><i style="width:'+(F.share*100).toFixed(1)+'%"></i></div></div>'+
+    '<div class="fcb-k k"><small>ما احتفظ به العملاء</small><b class="data">'+fmt(F.kept,0)+'</b><span>د.أ · خصومات + كاش باك الشركاء + كاش باك الـ Rank</span></div></section>'+
+    '<section class="card"><div class="dz-h"><h2>لكل باقة</h2><span class="muted sm">متوقَّع · فعلي · مدعوم من Etihad Everywhere</span></div><div class="tbl"><table class="fcp"><thead><tr><th scope="col">الباقة</th><th scope="col">العملاء</th><th scope="col">متوقَّع (د.أ)</th><th scope="col">فعلي (د.أ)</th><th scope="col">الفرق</th><th scope="col">دعمه Etihad Everywhere</th></tr></thead><tbody>'+
+    PLAN_ORDER.map(function(p){var x=F.per[p],dd=x.act?(x.pred-x.act)/x.act*100:0,sh=x.act?x.sup/x.act*100:0;
+      return '<tr><th scope="row" class="ltr">'+p+'</th><td class="n">'+x.n+'</td><td class="n">'+fmt(x.pred,0)+'</td><td class="n">'+fmt(x.act,0)+'</td><td class="n" dir="ltr">'+(dd>0?'+':'')+fmt(dd,1)+'%</td><td><div class="mx-on"><span class="trk"><span style="width:'+Math.min(100,sh).toFixed(0)+'%"></span></span><b class="data">'+fmt(x.sup,0)+'</b><small class="data">'+fmt(sh,1)+'%</small></div></td></tr>'}).join('')+'</tbody></table></div></section>'}
 function impactSection(){var I=eeImpact(),mx=100;
   return '<section class="card ei" aria-labelledby="ei-h"><div class="dz-h"><h2 id="ei-h">ما أضافه Etihad Everywhere</h2><span class="muted sm">لوكيل التوقّع وللعملاء</span></div>'+
    '<div class="ei-grid"><div class="ei-acc"><small>دقة توقّع الإنفاق لكل عميل وفئة</small><div class="ei-ab"><span><b class="data">'+fmt(I.accA,1)+'%</b><em>بدون بيانات Etihad Everywhere</em></span><span class="ar" aria-hidden="true">←</span><span class="on"><b class="data">'+fmt(I.accB,1)+'%</b><em>مع شخصية الإنفاق من التطبيق</em></span></div>'+
@@ -1708,8 +1762,8 @@ VIEWS.forecast=function(){
   var planBars=PLAN_ORDER.map(function(p){var a=0,f=0;ids.forEach(function(id){a+=T[p].a[id]||0;f+=T[p].f[id]||0});return {p:p,a:a,f:f,n:T[p].n}}),mx=Math.max.apply(null,planBars.map(function(x){return Math.max(x.a,x.f)}).concat([1]));
   var cell=function(a,f){var d=a?(f-a)/a*100:0,cls=Math.abs(d)<10?'ok':Math.abs(d)<25?'mid':'far';return '<td class="fc-c '+cls+'"><b class="data">'+fmt(f,0)+'</b><small class="data" dir="ltr">'+fmt(a,0)+' · '+(d>0?'+':'')+fmt(d,0)+'%</small></td>'};
   return head('Spending Forecast Agent','وكيل توقّع الإنفاق')+
-  '<div class="kpis">'+kpi(fmt(act,0),'إنفاق فعلي (د.أ، تشرين الأول)')+kpi(fmt(fc,0),'إنفاق متوقَّع (د.أ)')+kpi(fmt(acc,0)+'%','دقة التوقّع (100 − الخطأ الموزون)')+kpi(fmt(S.dec.length),'عميلاً')+'</div>'+
-  impactSection()+
+  '<div class="kpis">'+kpi(fmt(acc,0)+'%','دقة التوقّع (100 − الخطأ الموزون)')+kpi(fmt(S.dec.length),'عميلاً')+'</div>'+
+  fcBand()+impactSection()+
   '<p class="note">التوقّع لكل عميل = متوسط إنفاق عملاء نفس الـ Rank من دونه، موزّعاً على الفئات بنسب إنفاق كل عملاء البنك، ثم يُقارَن بالإنفاق الفعلي لكل باقة (اختبار رجعي). تقسيم «الإنفاق الآخر» على الفئات اصطناعي حتى تتوفر رموز MCC من البنك.</p>'+
   '<div class="g2"><section class="card"><div class="dz-h"><h2>المتوقَّع مقابل الفعلي لكل باقة</h2><div class="legend"><span><i class="k-sent"></i>متوقَّع</span><span><i class="k-held"></i>فعلي</span></div></div><ul class="fc-bars">'+planBars.map(function(x){var d=x.a?(x.f-x.a)/x.a*100:0;
       return '<li><span class="nm ltr">'+x.p+'<small>'+x.n+' عميل</small></span><span class="tr2"><span class="f" style="width:'+(x.f/mx*100).toFixed(1)+'%"></span><span class="a" style="width:'+(x.a/mx*100).toFixed(1)+'%"></span></span><b class="data" dir="ltr">'+(d>0?'+':'')+fmt(d,1)+'%</b></li>'}).join('')+'</ul>'+
@@ -2089,6 +2143,7 @@ function render(){
   if(render.entering){render.entering=false;v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');[].forEach.call(v.children,function(c,i){c.style.setProperty('--i',Math.min(i,8))})}
   animateNumbers();
   if(current==='customer')mountApp();
+  if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))[].forEach.call(document.querySelectorAll('.hl-logo image.ros'),function(im){im.setAttribute('href','../assets/rosette-264.png')});
   Object.keys(keep).forEach(function(id){var e=$(id);if(e)e.value=keep[id]});
   if($('f-act'))$('f-act').value=decFilter.act;
   if(focus&&$(focus)){try{$(focus).focus()}catch(e){}}
