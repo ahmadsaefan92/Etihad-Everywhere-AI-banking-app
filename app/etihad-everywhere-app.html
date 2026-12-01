@@ -180,6 +180,26 @@ button,input{font:inherit;color:inherit}
 .hacc{position:relative;background:var(--card);border-radius:18px;padding:16px;display:grid;gap:4px}
 .hacc b{font-size:1.55rem;font-weight:600}.hacc span{color:var(--muted);font-size:.9rem}
 .hacc-i{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#FFF0E8;color:var(--o2)}.hacc-i .ico{width:20px;height:20px}
+/* Etihad Everywhere card on Home: same design as the cashback card */
+.eeh2{gap:12px}
+.eeh2-h{display:flex;align-items:center;gap:10px}
+.eeh2-logo{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(150deg,#8A1030,#FF7A3D);flex:none}
+.eeh2-logo svg{width:22px;height:26px}
+.eeh2-t{display:grid;flex:1;min-width:0}
+.eeh2-t b{font-family:Poppins,'Segoe UI',sans-serif;font-style:italic;font-weight:800;font-size:1.02rem;color:#7A0C27}.eeh2-t b span{color:#C2410C}
+.eeh2-t small{color:var(--muted);font-size:.8rem}
+.eeh2-hide{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;transition:background-color .2s var(--ease),transform .12s var(--ease)}
+.eeh2-hide .ico{width:18px;height:18px}.eeh2-hide:hover{background:#F6F3F1}.eeh2-hide:active{transform:scale(.97)}
+.hcb-top.one{grid-template-columns:1fr auto;padding-top:12px;border-top:1px solid var(--line)}
+.eeh2-off{font-size:1rem!important;font-weight:500!important}
+.eeh2-alert{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:0 12px;border-radius:12px;border:0;background:#FFF0E8;color:var(--o-text);font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;text-align:start}
+.eeh2-alert .dotn{width:8px;height:8px;border-radius:50%;background:var(--o2)}.eeh2-alert .chev{margin-left:auto;font-size:1.2rem}
+.hundo{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:#2A2328;color:#FBEFE3;font-size:.86rem;animation:drop .3s var(--ease) both}
+.hundo span{flex:1}.hundo .btn{flex:none}
+.switchbtn{position:relative;width:52px;height:30px;flex:none;border-radius:999px;border:0;background:#D8D3DB;cursor:pointer;padding:0;transition:background-color .2s var(--ease)}
+.switchbtn::before{content:"";position:absolute;inset:-7px}
+.switchbtn i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0 / .25);transition:transform .22s var(--ease)}
+.switchbtn[aria-checked="true"]{background:var(--o2)}.switchbtn[aria-checked="true"] i{transform:translateX(22px)}
 .reclist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .rec{width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;text-align:start;padding:10px;border-radius:14px;border:1px solid rgb(0 0 0 / .06);background:#fff;cursor:pointer;font:inherit;color:inherit;transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
 .rec:active{transform:scale(.98)}
@@ -401,12 +421,22 @@ var HOME={tab:'Accounts',show:false},ACCTS=[{name:'Saving - Regular',bal:1084.27
 function j3(n){var s=Number(n).toLocaleString('en-US',{minimumFractionDigits:3,maximumFractionDigits:3}),i=s.lastIndexOf('.');return 'JOD '+s.slice(0,i)+'.<small>'+s.slice(i+1)+'</small>'}
 function mask(){return 'JOD <span class="dots">••••••.•••</span>'}
 function rankRing(r){var pct={4:.25,3:.5,2:.75,1:1}[r]||.25,C=2*Math.PI*20;return '<svg class="rring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" class="rt"/><circle cx="24" cy="24" r="20" class="rp" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-pct)).toFixed(1)+'"/><text x="24" y="25">'+r+'</text></svg>'}
-function eeHomeCard(m){var near=OFFERS.filter(function(o){return o.dist<=1000}).length,best=OFFERS.slice().sort(function(a,b){return b.rate-a.rate})[0];
-  var unread=INBOX.filter(function(n){return !n.dismissed}).length;
-  return '<section class="eeh" aria-labelledby="eeh-t"><div class="eeh-top"><span class="eeh-logo" aria-hidden="true">'+eeTile().replace('class="t t-ee"','class="t t-ee mini"')+'</span><span class="eeh-tt"><b id="eeh-t" translate="no">Etihad <span>Everywhere</span></b><small>'+(PERSONA&&SVC.personaTips!==false?'Your style: '+esc(PERSONA.name):'Savings, offers near you and plan advice')+'</small></span>'+(unread&&!KILL?'<span class="eeh-badge">'+unread+' new</span>':'')+'</div>'+
-    (CONSENT.analysis?'<div class="eeh-stats"><div><small>You missed</small><b class="num">'+j3(m.missed)+'</b></div><div><small>Offers near you</small><b class="num">'+near+'</b></div><div><small>Rank '+(ME.rank>1?ME.rank-1:1)+' adds</small><b class="num">+'+j3(m.next)+'</b></div></div>':'<p class="eeh-off">Spend analysis is off. Turn it on to see what you could save.</p>')+
-    (best?'<p class="eeh-tip">'+esc(best.name)+': '+(best.type==='discount'?best.rate+'% off with your card':best.rate+'% cashback')+', plus your Rank '+ME.rank+' cashback.</p>':'')+
-    '<div class="eeh-acts"><button type="button" class="btn eeh-p" data-act="home-ee" data-tab="you">Open</button><button type="button" class="btn eeh-g" data-act="home-ee" data-tab="near">Near me</button><button type="button" class="btn eeh-g" data-act="home-ee" data-tab="alerts">Alerts</button></div></section>'}
+/* Etihad Everywhere on Home: same design as the cashback card; the customer can hide it completely (Undo, or Privacy → Show on Home) */
+var EE_HOME_HIDDEN=false;try{EE_HOME_HIDDEN=localStorage.getItem('ee_home_hidden')==='1'}catch(e){}
+var EE_UNDO=false;
+function setHomeHidden(h){EE_HOME_HIDDEN=h;try{localStorage.setItem('ee_home_hidden',h?'1':'0')}catch(e){}emit('home-card',{hidden:h})}
+function eeHomeCard(m){
+  if(EE_HOME_HIDDEN)return EE_UNDO?'<div class="hundo" role="status"><span>Etihad Everywhere is hidden from Home. You can still open it from Hub.</span><button type="button" class="btn hw" data-act="home-ee-undo">Undo</button></div>':'';
+  var near=OFFERS.filter(function(o){return o.dist<=1000}).length,unread=KILL?0:INBOX.filter(function(n){return !n.dismissed}).length,nr=ME.rank>1?ME.rank-1:null;
+  var head='<div class="eeh2-h"><span class="eeh2-logo" aria-hidden="true"><svg viewBox="0 0 30 36"><path d="M15 1C7.3 1 1.5 6.9 1.5 14.3 1.5 24 15 35 15 35s13.5-11 13.5-20.7C28.5 6.9 22.7 1 15 1z" fill="#FBEFE3"/><circle cx="15" cy="14.3" r="7" fill="#8A1030"/><circle cx="15" cy="14.3" r="3" fill="#FF7A3D"/></svg></span>'+
+    '<span class="eeh2-t"><b id="eeh-t" translate="no">Etihad <span>Everywhere</span></b>'+(PERSONA&&SVC.personaTips!==false?'<small>Your style: '+esc(PERSONA.name)+'</small>':'<small>Savings and offers near you</small>')+'</span>'+
+    '<button type="button" class="eeh2-hide" data-act="home-ee-hide" aria-label="Hide Etihad Everywhere from Home">'+ico('eyeoff')+'Hide</button></div>';
+  if(!CONSENT.analysis)return '<section class="hcb eeh2" aria-labelledby="eeh-t">'+head+'<div class="hcb-top one"><span class="hcb-v"><small>Spend analysis is off</small><b class="eeh2-off">Turn it on to see what you could save</b></span><button type="button" class="btn hw" data-act="home-ee" data-tab="privacy">Settings</button></div></section>';
+  return '<section class="hcb eeh2" aria-labelledby="eeh-t">'+head+
+    '<div class="hcb-top one"><span class="hcb-v"><small>You could save this month</small><b class="num">'+j3(m.missed)+'</b></span><button type="button" class="btn hw" data-act="home-ee" data-tab="you">Open</button></div>'+
+    '<div class="hcb-row"><div><small>Offers near you</small><b class="num">'+near+'</b></div><div><small>'+(nr?'Rank '+nr+' adds':'Top rank')+'</small><b class="num">'+(nr?'+'+j3(m.next):'—')+'</b></div><button type="button" class="btn hh" data-act="home-ee" data-tab="near">Near me</button></div>'+
+    (unread?'<button type="button" class="eeh2-alert" data-act="home-ee" data-tab="alerts"><span class="dotn" aria-hidden="true"></span>'+unread+' new alert'+(unread>1?'s':'')+'<span aria-hidden="true" class="chev">›</span></button>':'')+'</section>';
+}
 function renderHome(){var m=model(),tot=ACCTS.reduce(function(a,x){return a+x.bal},0),vault=ME.claimed?0:ME.vault;
   $('home').innerHTML='<div class="hchips" role="tablist" aria-label="Home sections">'+['Accounts','Cards','Stocks','Rewards','Bills'].map(function(t){return '<button type="button" role="tab" aria-selected="'+(HOME.tab===t)+'" data-act="home-chip" data-t="'+t+'">'+t+'</button>'}).join('')+'</div>'+
   '<section class="hbal"><span>Total balance</span><b class="num">'+(HOME.show?j3(tot):mask())+'</b><button type="button" class="hshow" data-act="home-show" aria-pressed="'+HOME.show+'">'+ico(HOME.show?'eyeoff':'eye')+(HOME.show?'Hide balance':'Show balance')+'</button></section>'+
@@ -691,6 +721,7 @@ function tabAlerts(){
 function tabPrivacy(){
   var t=[['location','Use my location','Alerts when you are near a partner. Your route is never stored.'],['analysis','Analyse my card spend','Monthly savings summary and plan advice.'],['marketing','Offers and alerts','At most 2 a day, never 22:00–08:00.']];
   return '<div class="card"><h3>Your choices</h3>'+t.map(function(x){return '<label class="toggle" for="c-'+x[0]+'"><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span><input class="switch" type="checkbox" role="switch" id="c-'+x[0]+'" data-consent="'+x[0]+'"'+(CONSENT[x[0]]?' checked':'')+'></label>'}).join('')+'</div>'+
+  '<div class="card"><h3>Home screen</h3><div class="row sb"><span class="sub">Show the Etihad Everywhere card on Home</span><button type="button" class="switchbtn" role="switch" aria-checked="'+!EE_HOME_HIDDEN+'" data-act="home-ee-show" aria-label="Show Etihad Everywhere on Home"><i aria-hidden="true"></i></button></div></div>'+
   '<div class="card"><h3>Your data</h3><span class="sub">AI writes the wording of alerts; the numbers come from the bank. No name, phone or account number is sent to the AI.</span><button type="button" class="btn" data-act="all-off">Turn everything off</button></div>';
 }
 
@@ -734,6 +765,9 @@ document.addEventListener('click',function(e){
   if(a==='home-show'){HOME.show=!HOME.show;renderHome();var hs=document.querySelector('.hshow');if(hs)hs.focus();return}
   if(a==='home-chip'){var t=b.getAttribute('data-t');if(t!=='Accounts'){toast(t+' is not part of this prototype.');return}return}
   if(a==='home-ee'){openEE(b.getAttribute('data-tab'),b);return}
+  if(a==='home-ee-hide'){setHomeHidden(true);EE_UNDO=true;renderHome();var u=document.querySelector('[data-act=home-ee-undo]');if(u)u.focus();clearTimeout(EE_UNDO.t);EE_UNDO.t=setTimeout(function(){EE_UNDO=false;if(!$('home').hidden&&EE_HOME_HIDDEN)renderHome()},8000);return}
+  if(a==='home-ee-undo'){setHomeHidden(false);EE_UNDO=false;renderHome();var hb=document.querySelector('[data-act=home-ee-hide]');if(hb)hb.focus();return}
+  if(a==='home-ee-show'){setHomeHidden(!EE_HOME_HIDDEN);renderEE();toast(EE_HOME_HIDDEN?'Hidden from Home.':'Shown on Home again.');return}
   if(a==='home-withdraw'){openEE('you',b);return}
   if(a==='home-history'||a==='home-add'){toast('Not part of this prototype.');return}
   if(a==='mute'){muteSheet();return}
