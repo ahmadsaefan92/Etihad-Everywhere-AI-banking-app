@@ -224,6 +224,11 @@ button,input{font:inherit;color:inherit}
 .approx-note{display:flex;gap:8px;align-items:flex-start;margin:0;padding:8px 10px;border-radius:12px;background:#FFF6EE;color:var(--ink-2);font-size:.78rem;line-height:1.45}.approx-note .ico{width:16px;height:16px;flex:none;color:var(--o2);margin-top:1px}
 .eel{display:block;flex:1;min-width:0}.eel svg{display:block;width:172px;height:54px;direction:ltr}
 .eeh2-sub{margin:-6px 0 0;color:var(--muted);font-size:.82rem}.eeh2-sub b{color:#7A0C27;font-weight:600}
+.bprow{width:100%;display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;text-align:start;padding:10px 12px;border-radius:14px;border:1px solid rgb(122 12 39 / .18);background:linear-gradient(160deg,#FBF1F3,#fff);font:inherit;color:inherit;cursor:pointer;transition:transform .12s var(--ease),box-shadow .2s var(--ease)}
+.bprow:hover{box-shadow:0 6px 16px rgb(122 12 39 / .1)}.bprow:active{transform:scale(.98)}
+.bp-star{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#7A0C27;color:#FBEFE3}.bp-star .ico{width:18px;height:18px}
+.bp-tx{display:grid;gap:1px;min-width:0}.bp-tx small{font-size:.7rem;font-weight:700;color:#7A0C27;letter-spacing:.02em;text-transform:uppercase}.bp-tx b{font-size:.92rem}.bp-tx span{font-size:.76rem;color:var(--muted)}
+.bp-val{display:grid;justify-items:end}.bp-val b{color:#0F7A4A;font-size:.92rem;white-space:nowrap}.bp-val small{font-size:.68rem;color:var(--muted)}
 .reclist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .rec{width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;text-align:start;padding:10px;border-radius:14px;border:1px solid rgb(0 0 0 / .06);background:#fff;cursor:pointer;font:inherit;color:inherit;transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
 .rec:active{transform:scale(.98)}
@@ -454,6 +459,10 @@ function rankRing(r){var pct={4:.25,3:.5,2:.75,1:1}[r]||.25,C=2*Math.PI*20;retur
 var EE_HOME_HIDDEN=false;try{EE_HOME_HIDDEN=localStorage.getItem('ee_home_hidden')==='1'}catch(e){}
 var EE_UNDO=false;
 function setHomeHidden(h){EE_HOME_HIDDEN=h;try{localStorage.setItem('ee_home_hidden',h?'1':'0')}catch(e){}emit('home-card',{hidden:h})}
+/* the bank's most recommended product for this customer (persona + how they use the app) */
+function bestProductRow(){var bp=PERSONA&&SVC.personaTips!==false&&PERSONA.product;if(!bp)return '';
+  return '<button type="button" class="bprow" data-act="best-product" data-a="'+esc(bp.act||'you')+'" data-id="'+esc(bp.id||'')+'"><span class="bp-star" aria-hidden="true">'+ico('star2')+'</span><span class="bp-tx"><small>Best for you</small><b>'+esc(bp.title)+'</b><span>'+esc(bp.why)+'</span></span>'+
+    (bp.value?'<span class="bp-val"><b class="num">+'+jod(bp.value)+'</b><small>'+(bp.unit==='month'?'a month':'once')+'</small></span>':'')+'</button>'}
 function eeHomeCard(m){
   if(EE_HOME_HIDDEN)return EE_UNDO?'<div class="hundo" role="status"><span>Etihad Everywhere is hidden from Home. You can still open it from Hub.</span><button type="button" class="btn hw" data-act="home-ee-undo">Undo</button></div>':'';
   var near=OFFERS.filter(function(o){return o.dist<=1000}).length,unread=KILL?0:INBOX.filter(function(n){return !n.dismissed}).length,nr=ME.rank>1?ME.rank-1:null;
@@ -465,7 +474,7 @@ function eeHomeCard(m){
       '<text x="44" y="23" font-family="Poppins,Montserrat,\'Segoe UI\',Arial,sans-serif" font-weight="800" font-style="italic" font-size="22" fill="#7A0C27">Etihad</text>'+
       '<text x="45" y="45" font-family="Poppins,Montserrat,\'Segoe UI\',Arial,sans-serif" font-weight="800" font-style="italic" font-size="17.5" fill="#7A0C27" letter-spacing=".2">Everywhere</text></svg></span>'+
     '<button type="button" class="eeh2-hide" data-act="home-ee-hide" aria-label="Hide Etihad Everywhere from Home">'+ico('eyeoff')+'Hide</button></div>'+
-    '<p class="eeh2-sub">'+(PERSONA&&SVC.personaTips!==false?'Your style: <b>'+esc(PERSONA.name)+'</b>':'Savings and offers near you')+'</p>';
+    '<p class="eeh2-sub">'+(PERSONA&&SVC.personaTips!==false?'Your style: <b>'+esc(PERSONA.name)+'</b>'+(PERSONA.type?' · '+esc(PERSONA.type):''):'Savings and offers near you')+'</p>'+bestProductRow();
   if(!CONSENT.analysis)return '<section class="hcb eeh2" aria-labelledby="eeh-t">'+head+'<div class="hcb-top one"><span class="hcb-v"><small>Spend analysis is off</small><b class="eeh2-off">Turn it on to see what you could save</b></span><button type="button" class="btn hw" data-act="home-ee" data-tab="privacy">Settings</button></div></section>';
   return '<section class="hcb eeh2" aria-labelledby="eeh-t">'+head+
     '<div class="hcb-top one"><button type="button" class="hcb-v hcb-btn" data-act="missed" aria-haspopup="dialog"><small>You could save this month</small><b class="num">'+j3(m.missed)+'</b><span class="stat-more">See what you missed ›</span></button><button type="button" class="btn hw" data-act="home-ee" data-tab="you">Open</button></div>'+
@@ -494,7 +503,7 @@ function renderHub(){
 }
 
 /* ---------- the customer's numbers (same model as the project page) ---------- */
-I.eye='<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';I.eyeoff='<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.6 9.6 0 0 0 4.4-1"/>';I.down='<path d="M12 5v14M6 13l6 6 6-6"/>';I.up='<path d="M12 19V5M6 11l6-6 6 6"/>';I.bank='<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>';
+I.star2='<path d="M12 2l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 15.6 6.6 18.5l1.2-6L3.3 8.3l6.1-.7z"/>';I.eye='<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';I.eyeoff='<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.6 9.6 0 0 0 4.4-1"/>';I.down='<path d="M12 5v14M6 13l6 6 6-6"/>';I.up='<path d="M12 19V5M6 11l6-6 6 6"/>';I.bank='<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>';
 var PLANS={Standard:{fee:0,pts:0,atm:0,careem:false,stock:0,perks:'Free'},Essential:{fee:3.99,pts:100,atm:2,careem:true,stock:.10,perks:'+100 pts · Careem Plus · 2 free ATM · 10% stock fees'},Plus:{fee:7.99,pts:200,atm:3,careem:true,stock:.20,perks:'+200 pts · Careem Plus · 3 free ATM · 20% stock fees'},Pro:{fee:17.99,pts:500,atm:5,careem:true,stock:.30,perks:'+500 pts · Careem Plus · 5 free ATM · 30% stock fees'}};
 var RANKS={4:{c:.5,d:0},3:{c:1,d:.5},2:{c:2,d:1.5},1:{c:3,d:2}};
 var A={atm_fee:.5,point_value:.01,avg_discount_pct:10,min_gain:1,cb_rate:5};
@@ -627,6 +636,11 @@ function setMute(code){var u=null,now=new Date();
   MUTE=u;try{if(u)localStorage.setItem('ee_mute',u);else localStorage.removeItem('ee_mute')}catch(e){}
   emit('mute',{until:u});closeOverlay();renderEE();var b=$('bell-dot');if(b&&u)b.hidden=true}
 /* "What you missed": the two parts of missed savings, their math, and where to get them next time */
+/* "Not interested": one optional question so the bank's agents learn what this customer wants */
+function feedbackSheet(n,o){var kind=o?(o.type==='discount'?'card discounts':'cashback offers'):'offers like this';
+  showSheet('<h3>Thanks. What was wrong with it?</h3><span class="sub">This helps us send you only what is useful. It is optional.</span><div class="mopts">'+
+    [['shop','Not interested in '+(o?esc(o.name):'this shop')],['type','I do not want '+kind],['now','Not right now'],['many','Too many alerts']].map(function(x){return '<button type="button" class="btn mopt" data-act="fb" data-r="'+x[0]+'" data-id="'+n.id+'">'+x[1]+'</button>'}).join('')+'</div>'+
+    '<button type="button" class="btn ghost full" data-act="fb-skip" data-id="'+n.id+'">Skip</button>','Why not interested')}
 function missedSheet(){var m=model(),dp=A.avg_discount_pct,cr=A.cb_rate,dM=ME.discSpend*dp/100,pM=ME.cb5Spend*cr/100,tot=dM+pM||1;
   var disc=OFFERS.filter(function(o){return o.type==='discount'}).sort(function(a,b){return b.rate-a.rate||a.dist-b.dist}).slice(0,4),cbs=OFFERS.filter(function(o){return o.type==='cashback'}).sort(function(a,b){return b.rate-a.rate||a.dist-b.dist}).slice(0,3);
   var shop=function(o){return '<li><button type="button" class="ms-shop" data-act="missed-shop" data-id="'+o.id+'"><span class="lg" style="background:'+o.color+'" aria-hidden="true">'+esc(o.name[0])+'</span><span class="ms-sn"><b>'+esc(o.name)+'</b><small>'+(o.dist<1000?o.dist+' m':(o.dist/1000).toFixed(1)+' km')+' away</small></span><span class="pill p-o">'+(o.type==='discount'?o.rate+'% off':o.rate+'% back')+'</span><span class="chev" aria-hidden="true">›</span></button></li>'};
@@ -735,8 +749,8 @@ function tabYou(m){
 var RECS=null,PERSONA=null;
 /* the bank's Persona Agent: the customer's spending style and the tips worth most to them */
 function styleCard(){if(!PERSONA||SVC.personaTips===false)return '';
-  return '<div class="card style"><div class="row sb"><span class="st-h"><small>Your spending style</small><b>'+esc(PERSONA.name)+'</b>'+(PERSONA.second?'<small>and '+esc(PERSONA.second)+'</small>':'')+'</span><span class="pill p-o">Bank agent</span></div>'+
-    (PERSONA.tips&&PERSONA.tips.length?'<ol class="stips">'+PERSONA.tips.map(function(t){return '<li><span><b>'+esc(t.title)+'</b><small>'+esc(t.body)+'</small></span><b class="num">+'+jod(t.value)+'</b></li>'}).join('')+'</ol>':'')+'</div>'}
+  return '<div class="card style"><div class="row sb"><span class="st-h"><small>Your spending style</small><b>'+esc(PERSONA.name)+'</b><small>'+(PERSONA.type?esc(PERSONA.type):'')+(PERSONA.second?' · and '+esc(PERSONA.second):'')+'</small></span><span class="pill p-o">Bank agent</span></div>'+
+    bestProductRow()+(PERSONA.tips&&PERSONA.tips.length?'<ol class="stips">'+PERSONA.tips.map(function(t){return '<li><span><b>'+esc(t.title)+'</b><small>'+esc(t.body)+'</small></span><b class="num">+'+jod(t.value)+'</b></li>'}).join('')+'</ol>':'')+'</div>'}
 function recLocal(){var rr=(RANKS[ME.rank]||RANKS[4]).c;return OFFERS.map(function(o){var amt=100,disc=0,partner=0,pay=amt;if(o.type==='discount'){disc=amt*o.rate/100;pay=amt-disc}else partner=amt*o.rate/100;var rcb=Math.round(pay*rr)/100,total=Math.round((disc+partner+rcb)*100)/100;
   return {id:o.id,name:o.name,dist:o.dist,discPct:o.type==='discount'?o.rate:0,partnerPct:o.type==='cashback'?o.rate:0,rankPct:rr,pay:Math.round(pay*100)/100,back:Math.round((partner+rcb)*100)/100,total:total,amt:amt,score:Math.round(100*(.55*Math.min(1,total/45)+.45*(1-Math.min(o.dist,2000)/2000))),why:(o.dist<=300?'Close to you':'Worth the walk')+' · Rank '+ME.rank+' cashback on top'}}).sort(function(a,b){return b.score-a.score}).slice(0,3)}
 function recCard(){if(SVC.recommend===false||!CONSENT.analysis)return '';var list=HOST&&RECS?RECS:recLocal();if(!list.length)return '';
@@ -823,6 +837,10 @@ document.addEventListener('click',function(e){
   if(a==='shop'){var sid=b.getAttribute('data-id');EE.sel=EE.sel===sid?null:sid;EE.walk=!!EE.sel;if(EE.sel){var so2=OFFERS.filter(function(o){return o.id===sid})[0];emit('offer-view',{id:sid,name:so2&&so2.name,via:'map'})}renderEE();var cb=document.querySelector('.callout .btn.primary');if(cb)cb.focus({preventScroll:true});return}
   if(a==='shop-close'){var was=EE.sel;EE.sel=null;EE.walk=false;renderEE();focusAct('shop','data-id',was);return}
   if(a==='walk'){EE.walk=!EE.walk;renderEE();focusAct('walk');return}
+  if(a==='best-product'){var ba=b.getAttribute('data-a'),bid=b.getAttribute('data-id');emit('best-product-open',{act:ba,id:bid});
+    if(ba==='plans'){if($('ee').hidden)openEE('you');plansSheet();return}
+    if(ba==='shop'&&bid){EE.tab='near';EE.openOffer=bid;if($('ee').hidden)openEE('near');else renderEE();return}
+    openEE(ba==='near'?'near':'you');return}
   if(a==='missed'){missedSheet();return}
   if(a==='missed-near'){closeOverlay();if($('ee').hidden)openEE('near');else{EE.tab='near';renderEE()}return}
   if(a==='missed-shop'){var mid=b.getAttribute('data-id');closeOverlay();EE.tab='near';EE.openOffer=mid;if($('ee').hidden)openEE('near');else renderEE();setTimeout(function(){var row=document.querySelector('[data-act="offer"][data-id="'+mid+'"]');if(row){row.scrollIntoView({block:'center'});row.focus({preventScroll:true})}},60);return}
@@ -845,7 +863,12 @@ document.addEventListener('click',function(e){
   else if(a==='offer'){var id=b.getAttribute('data-id');EE.openOffer=EE.openOffer===id?null:id;renderEE();var ob=document.querySelector('[data-act="offer"][data-id="'+id+'"]');if(ob)ob.focus()}
   else if(a==='see-offer'){EE.tab='near';EE.openOffer=b.getAttribute('data-id');renderEE()}
   else if(a==='why'){var n=INBOX.filter(function(x){return x.id===b.getAttribute('data-id')})[0];n.showWhy=!n.showWhy;if(n.showWhy)emit('alert-why',{id:n.id,title:n.title});renderEE()}
-  else if(a==='dismiss'){var n2=INBOX.filter(function(x){return x.id===b.getAttribute('data-id')})[0];n2.dismissed=true;emit('alert-dismiss',{id:n2.id,title:n2.title});renderEE();toast('You will see fewer alerts like this.',function(){n2.dismissed=false;emit('alert-undismiss',{id:n2.id,title:n2.title});renderEE()})}
+  else if(a==='dismiss'){var n2=INBOX.filter(function(x){return x.id===b.getAttribute('data-id')})[0],o2=n2.offer&&OFFERS.filter(function(x){return x.id===n2.offer})[0];n2.dismissed=true;
+    emit('alert-dismiss',{id:n2.id,title:n2.title,shop:n2.offer||'',name:o2?o2.name:'',type:o2?o2.type:(n2.kind||'')});renderEE();feedbackSheet(n2,o2)}
+  else if(a==='fb'){var fid=b.getAttribute('data-id'),n3=INBOX.filter(function(x){return x.id===fid})[0],o3=n3&&n3.offer&&OFFERS.filter(function(x){return x.id===n3.offer})[0];closeOverlay();
+    if(n3)emit('alert-feedback',{id:fid,reason:b.getAttribute('data-r'),shop:n3.offer||'',name:o3?o3.name:'',type:o3?o3.type:(n3.kind||'')});
+    toast({shop:'We will not suggest '+(o3?o3.name:'this shop')+' again.',type:'You will see fewer offers like this.',now:'Got it. We will not show it again today.',many:'We will send you at most one alert a day.'}[b.getAttribute('data-r')]||'Thanks for telling us.',function(){if(n3){n3.dismissed=false;emit('alert-undismiss',{id:fid,title:n3.title});renderEE()}})}
+  else if(a==='fb-skip'){var n4=INBOX.filter(function(x){return x.id===b.getAttribute('data-id')})[0];closeOverlay();toast('You will see fewer alerts like this.',function(){if(n4){n4.dismissed=false;emit('alert-undismiss',{id:n4.id,title:n4.title});renderEE()}})}
   else if(a==='claim')confirmSheet('Move '+jod(ME.vault)+' to your account?','Your vault balance goes to your current account today.','Move to my account','claim-ok');
   else if(a==='claim-ok'){var amt=ME.vault;ME.claimed=true;ME.vault=0;emit('vault-claim',{amount:amt});closeOverlay();renderEE();toast('Moved to your account.')}
   else if(a==='plans')plansSheet();
