@@ -126,6 +126,17 @@ button,input{font:inherit;color:inherit}
 .p-ok{background:var(--ok-soft);color:var(--ok)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-o{background:var(--o-soft);color:var(--o-text)}.p-w{background:#F6E6EA;color:var(--wine)}
 .reco{border:1.5px solid var(--o2);background:linear-gradient(160deg,#FFF6F1,#fff)}
 .list{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.reclist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rec{width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;text-align:start;padding:10px;border-radius:14px;border:1px solid rgb(0 0 0 / .06);background:#fff;cursor:pointer;font:inherit;color:inherit;transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.rec:active{transform:scale(.98)}
+.rec:hover{box-shadow:0 6px 16px rgb(0 0 0 / .08)}
+.reclist li:first-child .rec{border-color:rgb(240 78 26 / .45);background:linear-gradient(160deg,#FFF4EC,#fff)}
+.rn{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#F1ECE8;font-weight:700;font-size:.8rem}
+.reclist li:first-child .rn{background:linear-gradient(150deg,var(--burg1),var(--o1));color:#fff}
+.rb{display:grid;gap:3px;min-width:0}.rb b{font-size:.92rem}.rb small{color:var(--muted);font-size:.74rem}
+.rchips{display:flex;flex-wrap:wrap;gap:4px}.rchips i{font-style:normal;font-size:.7rem;font-weight:600;padding:2px 7px;border-radius:999px}
+.c-d{background:#FDE3D6;color:#B23C0F}.c-p{background:#FBF0D3;color:#8A5A00}.c-r{background:#F6DDE3;color:#8A1030}
+.rg{display:grid;justify-items:end;gap:1px}.rg b{font-size:1rem;color:#0F7A4A}.rg small{font-size:.66rem;color:var(--muted)}
 .offer{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:10px;border-radius:14px;background:var(--ground);border:1px solid transparent;cursor:pointer;width:100%;text-align:start;transition:border-color .2s var(--ease),background-color .2s var(--ease)}
 .offer:hover,.offer[aria-expanded="true"]{border-color:var(--o2);background:#fff}
 .offer .lg{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:600;color:#fff;font-size:1.05rem}
@@ -396,13 +407,13 @@ function locate(){
   LOC={status:'locating',sample:false};renderEE();
   if(!('geolocation' in navigator)){LOC={status:'denied',err:'This device does not share location.'};renderEE();return}
   /* the console only learns whether location worked and how accurate it was, never the coordinates */
-  try{navigator.geolocation.getCurrentPosition(function(p){LOC={status:'ok',lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy),sample:false};emit('location',{status:'live',accuracy:LOC.acc});geoInit();watchLive();renderEE()},
+  try{navigator.geolocation.getCurrentPosition(function(p){LOC={status:'ok',lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy),sample:false};emit('location',{status:'live',accuracy:LOC.acc});geoInit();watchLive();renderEE();sendNearby()},
     function(err){LOC={status:'denied',err:err&&err.code===1?'Location permission was refused by your device or this viewer.':'Your location could not be found right now.'};emit('location',{status:'refused'});renderEE()},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}
   catch(e){LOC={status:'denied',err:'Location is blocked in this viewer.'};renderEE()}
 }
 /* keep keyboard focus on the control that was used after a re-render */
 function focusAct(act,attr,val){var sel='[data-act="'+act+'"]'+(attr?'['+attr+'="'+val+'"]':''),el=document.querySelector(sel);if(el)el.focus({preventScroll:true})}
-function useSample(){LOC={status:'ok',lat:SAMPLE_LOC.lat,lng:SAMPLE_LOC.lng,acc:SAMPLE_LOC.acc,sample:true};emit('location',{status:'sample'});geoInit();renderEE()}
+function useSample(){LOC={status:'ok',lat:SAMPLE_LOC.lat,lng:SAMPLE_LOC.lng,acc:SAMPLE_LOC.acc,sample:true};emit('location',{status:'sample'});geoInit();renderEE();sendNearby()}
 function mapCard(){
   if(!CONSENT.location)return '';
   if(LOC.status==='locating')return '<div class="card"><div class="locating" role="status"><span class="spin" aria-hidden="true"></span><b>Finding your location…</b><span class="sub">Allow location if your device asks.</span></div></div>';
@@ -429,11 +440,12 @@ function localGeoAlert(o){
   INBOX.unshift(a);SEEN[a.id]=1;$('bell-dot').hidden=false;showPush(a);
 }
 function refreshMap(){var m=document.querySelector('.map2');if(!m)return;var card=m.closest('.card');if(card){var t=document.createElement('div');t.innerHTML=mapCard2();card.replaceWith(t.firstChild)}}
+function walkTickNear(){sendNearby()}
 function walkTick(){
   var tg=nextShop();if(!tg)return;
   var b=GEO.base[tg.id],dx=b.x-GEO.ux,dy=b.y-GEO.uy,d=Math.sqrt(dx*dx+dy*dy),step=45;
   if(d<=30){GEO.target++;return}
-  GEO.ux+=dx/d*Math.min(step,d);GEO.uy+=dy/d*Math.min(step,d);geoUpdate(false);refreshMap();
+  GEO.ux+=dx/d*Math.min(step,d);GEO.uy+=dy/d*Math.min(step,d);geoUpdate(false);refreshMap();sendNearby();
 }
 function walkToggle(on){GEO.walk=on;clearInterval(GEO.timer);if(on){GEO.timer=setInterval(walkTick,1200);emit('walk',{on:true})}else emit('walk',{on:false});refreshMap()}
 function geoStop(){if(GEO.walk){clearInterval(GEO.timer);GEO.walk=false}if(GEO.watch!=null){try{navigator.geolocation.clearWatch(GEO.watch)}catch(e){}GEO.watch=null}GEO.origin=null;GEO.ux=0;GEO.uy=0;GEO.inside={}}
@@ -535,13 +547,25 @@ function tabYou(m){
     (SVC.planAdvice===false?'':m.best.plan!==ME.plan?'<div class="card reco"><div class="row sb"><h3>'+m.best.plan+' fits how you bank</h3><span class="pill p-o">Advice</span></div><span>It gives you <b class="num">'+jod(m.best.value)+'</b> in value for a <b class="num">'+jod(PLANS[m.best.plan].fee)+'</b> fee: <b class="num">+'+jod(m.gain)+'</b> a month for you.</span><span class="sub">Because you use other banks\' ATMs and pay for Careem Plus.</span><div class="row"><button type="button" class="btn primary" data-act="plans">Compare plans</button><button type="button" class="btn ghost" data-act="keep">Keep '+esc(ME.plan)+'</button></div></div>':
     '<div class="card"><div class="row sb"><h3>Your plan fits you</h3><span class="pill p-ok">'+esc(ME.plan)+'</span></div><span class="sub">No other plan gives you at least 1 JOD more a month.</span><button type="button" class="btn" data-act="plans">Compare plans</button></div>');
 }
+/* Recommendation Agent: the console ranks nearby shops for this customer; on its own the app applies the same math */
+var RECS=null;
+function recLocal(){var rr=(RANKS[ME.rank]||RANKS[4]).c;return OFFERS.map(function(o){var amt=100,disc=0,partner=0,pay=amt;if(o.type==='discount'){disc=amt*o.rate/100;pay=amt-disc}else partner=amt*o.rate/100;var rcb=Math.round(pay*rr)/100,total=Math.round((disc+partner+rcb)*100)/100;
+  return {id:o.id,name:o.name,dist:o.dist,discPct:o.type==='discount'?o.rate:0,partnerPct:o.type==='cashback'?o.rate:0,rankPct:rr,pay:Math.round(pay*100)/100,back:Math.round((partner+rcb)*100)/100,total:total,amt:amt,score:Math.round(100*(.55*Math.min(1,total/45)+.45*(1-Math.min(o.dist,2000)/2000))),why:(o.dist<=300?'Close to you':'Worth the walk')+' · Rank '+ME.rank+' cashback on top'}}).sort(function(a,b){return b.score-a.score}).slice(0,3)}
+function recCard(){if(SVC.recommend===false||!CONSENT.analysis)return '';var list=HOST&&RECS?RECS:recLocal();if(!list.length)return '';
+  return '<div class="card recs"><div class="row sb"><h3>Recommended for you</h3><span class="pill p-o">'+(HOST?'Bank agent':'On this phone')+'</span></div><ol class="reclist">'+list.map(function(r,i){
+    return '<li><button type="button" class="rec" data-act="shop-offer" data-id="'+r.id+'"><span class="rn">'+(i+1)+'</span><span class="rb"><b>'+esc(r.name)+'</b><small>'+(r.dist<1000?r.dist+' m':(r.dist/1000).toFixed(1)+' km')+' · '+esc(r.why)+'</small>'+
+      '<span class="rchips">'+(r.discPct?'<i class="c-d">'+r.discPct+'% off</i>':'')+(r.partnerPct?'<i class="c-p">'+r.partnerPct+'% partner cashback</i>':'')+'<i class="c-r">+'+r.rankPct+'% Rank cashback</i></span></span>'+
+      '<span class="rg"><b class="num">'+jod(r.total)+'</b><small>gain on '+r.amt+' JOD</small></span></button></li>'}).join('')+'</ol></div>'}
+var NEAR_SIG='';
+function sendNearby(){if(!HOST||LOC.status!=='ok'||!OFFERS.length)return;var sh=OFFERS.map(function(o){return {id:o.id,dist:Math.round(o.dist/10)*10}}),sig=JSON.stringify(sh);if(sig===NEAR_SIG)return;
+  var now=Date.now();if(now-(sendNearby.t||0)<3000&&NEAR_SIG){clearTimeout(sendNearby.k);sendNearby.k=setTimeout(sendNearby,3000);return}sendNearby.t=now;NEAR_SIG=sig;emit('nearby',{shops:sh})}   /* distances only, never coordinates */
 /* services the bank switches from the console */
 var SVC={limits:{radius:150,perDay:2,quietFrom:22,quietTo:8,minGain:1}};
 function paused(t,s){return '<div class="card empty">'+ico('shield')+'<b>'+t+' is paused</b><span>'+s+'</span></div>'}
 function tabNear(){
   if(SVC.nearMe===false)return paused('Near me','The bank paused shop offers for now. Your card discounts still apply when you pay.')+easyCard();
   var list=OFFERS.slice().sort(function(a,b){return a.dist-b.dist});
-  return mapCard()+(CONSENT.location?'':'<div class="card"><div class="row sb"><b>Location is off</b><button type="button" class="btn" data-act="consent-on" data-k="location">Turn on</button></div><span class="sub">You will not get alerts. Offers still apply when you pay by card.</span></div>')+
+  return mapCard()+recCard()+(CONSENT.location?'':'<div class="card"><div class="row sb"><b>Location is off</b><button type="button" class="btn" data-act="consent-on" data-k="location">Turn on</button></div><span class="sub">You will not get alerts. Offers still apply when you pay by card.</span></div>')+
   '<div class="card"><div class="row sb"><h3>Near you</h3><span class="pill p-o">'+list.length+' offers</span></div><ul class="list">'+list.map(function(o){var open=EE.openOffer===o.id;
     return '<li><button type="button" class="offer" data-act="offer" data-id="'+o.id+'" aria-expanded="'+open+'"><span class="lg" style="background:'+o.color+'" aria-hidden="true">'+esc(o.name[0])+'</span><span><b>'+esc(o.name)+'</b><small>'+o.cat+' · '+(o.dist<1000?o.dist+' m':(o.dist/1000).toFixed(1)+' km')+'</small></span><span class="v">'+(o.type==='discount'?o.rate+'% off':o.rate+'% back')+'</span></button>'+(open?calc(o):'')+'</li>'}).join('')+'</ul></div>'+easyCard();
 }
@@ -660,6 +684,7 @@ function applyState(s){
   CONFIRMED=s.confirmed?{at:s.confirmedAt||'',choices:CONSENT}:null;
   if(s.assumptions)A=Object.assign(A,s.assumptions);
   KILL=!!s.kill;
+  if(Array.isArray(s.recs)){var rs=JSON.stringify(s.recs),ch=rs!==applyState.recSig;applyState.recSig=rs;RECS=s.recs;if(ch&&EE.tab==='near'&&!$('ee').hidden){var rc=document.querySelector('.card.recs');if(rc){var t=document.createElement('div');t.innerHTML=recCard();if(t.firstChild)rc.replaceWith(t.firstChild)}}}
   if(s.services){SVC=Object.assign({},s.services);SVC.limits=Object.assign({radius:150,perDay:2,quietFrom:22,quietTo:8,minGain:1},s.services.limits||{});GEO.r=SVC.limits.radius;A.min_gain=SVC.limits.minGain}
   if(Array.isArray(s.offers)&&s.offers.length){OFFERS=s.offers.map(function(o){var h=hashN(o.id+o.name);var known={Fraij:120,'Ikura Jordan':340,'Souq Fann':450};
     return {id:o.id,name:o.name,type:o.type==='cashback'?'cashback':'discount',rate:o.rate||0,dist:known[o.name]||(150+h%1650),color:PALETTE[h%PALETTE.length],cat:o.type==='cashback'?'Partner cashback':'Card discount'}});
