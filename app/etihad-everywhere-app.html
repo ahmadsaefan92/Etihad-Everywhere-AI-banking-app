@@ -417,7 +417,7 @@ function geoInit(){GEO.base={};OFFERS.forEach(function(o){var a=(BEARING[o.id]||
 function geoUpdate(silent){
   OFFERS.forEach(function(o){var b=GEO.base[o.id];if(!b){var a=(BEARING[o.id]||0)*Math.PI/180;b=GEO.base[o.id]={x:o.dist*Math.sin(a),y:o.dist*Math.cos(a),d0:o.dist}}
     var vx=b.x-GEO.ux,vy=b.y-GEO.uy;o.dist=Math.max(5,Math.round(Math.sqrt(vx*vx+vy*vy)));BEARING[o.id]=(Math.atan2(vx,vy)*180/Math.PI+360)%360;
-    var inNow=o.dist<=GEO.r;if(inNow&&!GEO.inside[o.id]&&!silent){if(HOST)emit('geofence',{id:o.id,name:o.name,dist:o.dist,type:o.type,rate:o.rate});else localGeoAlert(o)}GEO.inside[o.id]=inNow});
+    var inNow=o.dist<=GEO.r;if(inNow&&!GEO.inside[o.id]&&!silent){if(HOST&&SVC.locationAlerts!==false)emit('geofence',{id:o.id,name:o.name,dist:o.dist,type:o.type,rate:o.rate});else localGeoAlert(o)}GEO.inside[o.id]=inNow});
 }
 /* standalone link (no console): the same rules, applied on the device, so the demo still works on its own */
 var LOCAL_SENT={};
@@ -484,7 +484,7 @@ function mapCard2(){
   return '<div class="card" style="padding:12px;gap:10px">'+
     '<div class="row sb"><h3>Shops around you</h3><span class="pill p-w">'+(LOC.sample?'Sample location':'Live')+'</span></div>'+
     '<div class="walkbar"><button type="button" class="btn'+(GEO.walk?'':' primary')+'" data-act="walk-mode" aria-pressed="'+GEO.walk+'">'+ico('walk')+(GEO.walk?'Stop walking':'Walk around')+'</button>'+
-      '<span class="st" role="status">'+(GEO.walk&&nx?'Walking to '+esc(nx.name)+' · '+nx.dist+' m':anyIn?'You are near '+esc(OFFERS.filter(function(o){return GEO.inside[o.id]}).map(function(o){return o.name}).join(', ')):'Alerts come by themselves within '+GEO.r+' m of a shop')+'</span></div>'+
+      '<span class="st" role="status">'+(GEO.walk&&nx?'Walking to '+esc(nx.name)+' · '+nx.dist+' m':anyIn?'You are near '+esc(OFFERS.filter(function(o){return GEO.inside[o.id]}).map(function(o){return o.name}).join(', ')):(SVC.locationAlerts===false?'Location alerts are paused by the bank':'Alerts come by themselves within '+GEO.r+' m of a shop'))+'</span></div>'+
     '<div class="chips" role="group" aria-label="Filter shops">'+[['all','All shops'],['discount','Card discounts'],['cashback','Cashback']].map(function(f){return '<button type="button" data-act="filter" data-f="'+f[0]+'" aria-pressed="'+(EE.filter===f[0])+'">'+f[1]+'</button>'}).join('')+'</div>'+
     '<div class="map2" role="group" aria-label="Map of shops around you">'+mapSvg().replace('<svg ','<svg class="base" style="transform:scale('+(0.9+EE.zoom*0.1).toFixed(2)+')" ')+
     zone+'<span class="accring" style="width:'+ring+'px;height:'+ring+'px" aria-hidden="true"></span>'+route+shops+youBalloon()+
@@ -524,22 +524,29 @@ function renderEE(){
 }
 function tabYou(m){
   if(!CONSENT.analysis)return '<div class="card empty">'+ico('shield')+'<b>Spend analysis is off</b><span>Turn it on to see your monthly savings and plan advice.</span><button type="button" class="btn primary" data-act="consent-on" data-k="analysis">Turn on spend analysis</button></div>';
+  if(SVC.savings===false)return paused('Monthly savings summary','Paused by the bank for now. Your cashback still reaches your vault as usual.');
   var r=ME.rank;
   return '<div class="card"><span class="sub">You got back in October</span><div class="big num">'+jod(m.cb)+'</div>'+
     '<div class="stat"><div><small>You missed at partner stores</small><b class="num">'+jod(m.missed)+'</b></div><div><small>Extra if you reach Rank '+(r-1)+'</small><b class="num">+'+jod(m.next)+'</b></div></div>'+
     '<button type="button" class="btn ghost" data-act="tab" data-tab="near">See where you can save '+ico('pin','width:18px;height:18px')+'</button></div>'+
     '<div class="card"><div class="row sb"><h3>Cashback rank</h3><span class="pill p-w">Rank '+r+'</span></div><div class="ranks">'+[4,3,2,1].map(function(k){return '<div class="'+(k===r?'on':'')+'"><b>Rank '+k+'</b>'+RANKS[k].c+'% / '+RANKS[k].d+'%</div>'}).join('')+'</div>'+
     '<span class="sub">Credit / debit cashback on every POS purchase in Jordan. Keep paying by card to move up.</span></div>'+
-    '<div class="card"><div class="row sb"><h3>Cashback vault</h3>'+ico('vault')+'</div>'+(ME.claimed?'<div class="row"><span class="pill p-ok">Moved to your account</span><span class="sub num">'+jod(18.40)+'</span></div>':'<div class="big num" style="font-size:1.5rem">'+jod(ME.vault)+'</div><button type="button" class="btn primary full" data-act="claim">Move to my account</button>')+'</div>'+
-    (m.best.plan!==ME.plan?'<div class="card reco"><div class="row sb"><h3>'+m.best.plan+' fits how you bank</h3><span class="pill p-o">Advice</span></div><span>It gives you <b class="num">'+jod(m.best.value)+'</b> in value for a <b class="num">'+jod(PLANS[m.best.plan].fee)+'</b> fee: <b class="num">+'+jod(m.gain)+'</b> a month for you.</span><span class="sub">Because you use other banks\' ATMs and pay for Careem Plus.</span><div class="row"><button type="button" class="btn primary" data-act="plans">Compare plans</button><button type="button" class="btn ghost" data-act="keep">Keep '+esc(ME.plan)+'</button></div></div>':
+    (SVC.vault===false?'':'<div class="card"><div class="row sb"><h3>Cashback vault</h3>'+ico('vault')+'</div>'+(ME.claimed?'<div class="row"><span class="pill p-ok">Moved to your account</span><span class="sub num">'+jod(18.40)+'</span></div>':'<div class="big num" style="font-size:1.5rem">'+jod(ME.vault)+'</div><button type="button" class="btn primary full" data-act="claim">Move to my account</button>')+'</div>')+
+    (SVC.planAdvice===false?'':m.best.plan!==ME.plan?'<div class="card reco"><div class="row sb"><h3>'+m.best.plan+' fits how you bank</h3><span class="pill p-o">Advice</span></div><span>It gives you <b class="num">'+jod(m.best.value)+'</b> in value for a <b class="num">'+jod(PLANS[m.best.plan].fee)+'</b> fee: <b class="num">+'+jod(m.gain)+'</b> a month for you.</span><span class="sub">Because you use other banks\' ATMs and pay for Careem Plus.</span><div class="row"><button type="button" class="btn primary" data-act="plans">Compare plans</button><button type="button" class="btn ghost" data-act="keep">Keep '+esc(ME.plan)+'</button></div></div>':
     '<div class="card"><div class="row sb"><h3>Your plan fits you</h3><span class="pill p-ok">'+esc(ME.plan)+'</span></div><span class="sub">No other plan gives you at least 1 JOD more a month.</span><button type="button" class="btn" data-act="plans">Compare plans</button></div>');
 }
+/* services the bank switches from the console */
+var SVC={limits:{radius:150,perDay:2,quietFrom:22,quietTo:8,minGain:1}};
+function paused(t,s){return '<div class="card empty">'+ico('shield')+'<b>'+t+' is paused</b><span>'+s+'</span></div>'}
 function tabNear(){
+  if(SVC.nearMe===false)return paused('Near me','The bank paused shop offers for now. Your card discounts still apply when you pay.')+easyCard();
   var list=OFFERS.slice().sort(function(a,b){return a.dist-b.dist});
   return mapCard()+(CONSENT.location?'':'<div class="card"><div class="row sb"><b>Location is off</b><button type="button" class="btn" data-act="consent-on" data-k="location">Turn on</button></div><span class="sub">You will not get alerts. Offers still apply when you pay by card.</span></div>')+
   '<div class="card"><div class="row sb"><h3>Near you</h3><span class="pill p-o">'+list.length+' offers</span></div><ul class="list">'+list.map(function(o){var open=EE.openOffer===o.id;
-    return '<li><button type="button" class="offer" data-act="offer" data-id="'+o.id+'" aria-expanded="'+open+'"><span class="lg" style="background:'+o.color+'" aria-hidden="true">'+esc(o.name[0])+'</span><span><b>'+esc(o.name)+'</b><small>'+o.cat+' · '+(o.dist<1000?o.dist+' m':(o.dist/1000).toFixed(1)+' km')+'</small></span><span class="v">'+(o.type==='discount'?o.rate+'% off':o.rate+'% back')+'</span></button>'+(open?calc(o):'')+'</li>'}).join('')+'</ul></div>'+
-  '<div class="card"><h3>0% Easy Payment</h3><span class="sub">Instalments at authorised dealers, no interest.</span><ul class="list">'+EASY.map(function(e){return '<li class="row sb"><span>'+esc(e[0])+'</span><span class="pill p-o">'+e[1]+' months</span></li>'}).join('')+'</ul>'+
+    return '<li><button type="button" class="offer" data-act="offer" data-id="'+o.id+'" aria-expanded="'+open+'"><span class="lg" style="background:'+o.color+'" aria-hidden="true">'+esc(o.name[0])+'</span><span><b>'+esc(o.name)+'</b><small>'+o.cat+' · '+(o.dist<1000?o.dist+' m':(o.dist/1000).toFixed(1)+' km')+'</small></span><span class="v">'+(o.type==='discount'?o.rate+'% off':o.rate+'% back')+'</span></button>'+(open?calc(o):'')+'</li>'}).join('')+'</ul></div>'+easyCard();
+}
+function easyCard(){if(SVC.easyPay===false)return '';
+  return '<div class="card"><h3>0% Easy Payment</h3><span class="sub">Instalments at authorised dealers, no interest.</span><ul class="list">'+EASY.map(function(e){return '<li class="row sb"><span>'+esc(e[0])+'</span><span class="pill p-o">'+e[1]+' months</span></li>'}).join('')+'</ul>'+
   '<form class="calc" data-form="easy"><label class="field" for="easy-amt">Price (JOD)<input id="easy-amt" type="number" inputmode="decimal" min="1" value="650"></label><label class="field" for="easy-m">Months<input id="easy-m" type="number" inputmode="numeric" min="3" max="36" value="12"></label><div class="line total" id="easy-out"></div></form></div>';
 }
 function calc(o){
@@ -554,7 +561,7 @@ function tabAlerts(){
   if(KILL)return '<div class="card empty">'+ico('shield')+'<b>Alerts are paused by the bank</b><span>Your cashback and card discounts still work when you pay.</span></div>';
   var items=INBOX.filter(function(n){return !n.dismissed});
   if(!CONSENT.marketing&&!CONSENT.location)return '<div class="card empty">'+ico('bell')+'<b>Alerts are off</b><span>You turned off location and offers. Your monthly summary is still in For you.</span></div>';
-  return '<div class="card"><div class="row sb"><h3>Alerts</h3><span class="sub">Max 2 a day · quiet 22:00–08:00</span></div>'+(items.length?items.map(function(n){var o=n.offer&&OFFERS.filter(function(x){return x.id===n.offer})[0];
+  return '<div class="card"><div class="row sb"><h3>Alerts</h3><span class="sub">Max '+SVC.limits.perDay+' a day · quiet '+SVC.limits.quietFrom+':00–'+String(SVC.limits.quietTo).padStart(2,'0')+':00</span></div>'+(items.length?items.map(function(n){var o=n.offer&&OFFERS.filter(function(x){return x.id===n.offer})[0];
     return '<article class="notif" aria-labelledby="nt-'+n.id+'"><span class="app"><i aria-hidden="true"></i>Etihad Everywhere · now</span><b id="nt-'+n.id+'">'+esc(n.title)+'</b><span>'+esc(n.body)+'</span>'+(n.showWhy?'<span class="why">'+esc(n.why)+'</span>':'')+
     '<div class="row"><button type="button" class="btn primary" data-act="'+(o?'see-offer':'tab')+'" data-tab="you" data-id="'+(o?o.id:'')+'">'+(o?'Show offer':'Open summary')+'</button><button type="button" class="btn ghost" data-act="why" data-id="'+n.id+'" aria-expanded="'+!!n.showWhy+'">Why did I get this?</button><button type="button" class="btn ghost" data-act="dismiss" data-id="'+n.id+'" aria-label="Not interested in: '+esc(n.title)+'">Not interested</button></div></article>'}).join(''):'<div class="empty">'+ico('bell')+'<b>All caught up</b><span>New alerts appear here when you are near a partner.</span></div>')+'</div>';
 }
@@ -653,6 +660,7 @@ function applyState(s){
   CONFIRMED=s.confirmed?{at:s.confirmedAt||'',choices:CONSENT}:null;
   if(s.assumptions)A=Object.assign(A,s.assumptions);
   KILL=!!s.kill;
+  if(s.services){SVC=Object.assign({},s.services);SVC.limits=Object.assign({radius:150,perDay:2,quietFrom:22,quietTo:8,minGain:1},s.services.limits||{});GEO.r=SVC.limits.radius;A.min_gain=SVC.limits.minGain}
   if(Array.isArray(s.offers)&&s.offers.length){OFFERS=s.offers.map(function(o){var h=hashN(o.id+o.name);var known={Fraij:120,'Ikura Jordan':340,'Souq Fann':450};
     return {id:o.id,name:o.name,type:o.type==='cashback'?'cashback':'discount',rate:o.rate||0,dist:known[o.name]||(150+h%1650),color:PALETTE[h%PALETTE.length],cat:o.type==='cashback'?'Partner cashback':'Card discount'}});
     OFFERS.forEach(function(o){if(BEARING[o.id]==null)BEARING[o.id]=hashN(o.id)%360});
