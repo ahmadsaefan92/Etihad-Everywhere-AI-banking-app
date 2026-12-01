@@ -1655,7 +1655,7 @@ function eventText(x){var d=x.data||{},t=EV_AR[x.kind]||x.kind;
   if(x.kind==='geofence')return t+': '+(d.name||d.id)+' · '+d.dist+' م';
   if(x.kind==='walk')return t+': '+(d.on?'بدأ':'توقف');
   if(x.kind==='vault-claim')return t+': '+fmt(d.amount,2)+' د.أ';
-  if(x.kind==='location')return t+': '+({live:'موقع حقيقي ±'+d.accuracy+' م',sample:'موقع تجريبي',refused:'رفض الجهاز'}[d.status]||d.status);
+  if(x.kind==='location')return t+': '+({live:'موقع حقيقي ±'+d.accuracy+' م',sample:'موقع تجريبي',approx:'موقع تقريبي (الجهاز لم يشارك الموقع بعد)',refused:'رفض الجهاز'}[d.status]||d.status);
   if(d.name||d.title)return t+': '+(d.name||d.title);
   return t;
 }

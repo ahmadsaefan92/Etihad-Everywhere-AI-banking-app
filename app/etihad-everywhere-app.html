@@ -221,6 +221,7 @@ button,input{font:inherit;color:inherit}
 .ms-sn{display:grid}.ms-sn b{font-size:.9rem}.ms-sn small{color:var(--muted);font-size:.74rem}
 .ms-shop .chev{color:var(--muted);font-size:1.2rem}
 .ms-note{font-size:.76rem;color:var(--muted);margin:2px 0 0}
+.approx-note{display:flex;gap:8px;align-items:flex-start;margin:0;padding:8px 10px;border-radius:12px;background:#FFF6EE;color:var(--ink-2);font-size:.78rem;line-height:1.45}.approx-note .ico{width:16px;height:16px;flex:none;color:var(--o2);margin-top:1px}
 .reclist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .rec{width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;text-align:start;padding:10px;border-radius:14px;border:1px solid rgb(0 0 0 / .06);background:#fff;cursor:pointer;font:inherit;color:inherit;transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
 .rec:active{transform:scale(.98)}
@@ -532,14 +533,23 @@ function consentStep2(){
    '<p>No name, phone or account number is sent to the AI. Your location stays on this device and is not sent to any map provider.</p>'+
    '<button type="button" class="btn primary full" data-act="cs-confirm">Confirm</button><button type="button" class="btn full" data-act="cs-back">Back</button></div>','Confirm your choices');
 }
+/* Location: always show the map. Ask the device for its real position (on Android/Chrome this is Google's location service);
+   if it is blocked or slow, open the map at an approximate area at once (clearly labelled) and keep listening quietly:
+   the moment the device allows it, the map switches to the real position. No error screen, no "Try again". */
+var LOCW={retry:null,watch:null};
+function goLive(p){var first=!LOC||LOC.sample||LOC.status!=='ok';LOC={status:'ok',lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy),sample:false};clearInterval(LOCW.retry);LOCW.retry=null;
+  if(first){emit('location',{status:'live',accuracy:LOC.acc});geoInit();watchLive();if(!$('ee').hidden)renderEE();sendNearby()}}
+function goApprox(why){if(LOC.status==='ok'&&!LOC.sample)return;LOC={status:'ok',lat:SAMPLE_LOC.lat,lng:SAMPLE_LOC.lng,acc:SAMPLE_LOC.acc,sample:true,approx:true,why:why};emit('location',{status:'approx'});geoInit();if(!$('ee').hidden)renderEE();sendNearby();
+  /* keep trying quietly: a device that allows location later switches the map to the real position */
+  if(!LOCW.retry&&('geolocation' in navigator))LOCW.retry=setInterval(function(){if(!CONSENT.location){clearInterval(LOCW.retry);LOCW.retry=null;return}try{navigator.geolocation.getCurrentPosition(goLive,function(){},{enableHighAccuracy:true,timeout:8000,maximumAge:30000})}catch(e){}},20000)}
 function locate(){
   if(!CONSENT.location){LOC.status='idle';return}
-  LOC={status:'locating',sample:false};renderEE();
-  if(!('geolocation' in navigator)){LOC={status:'denied',err:'This device does not share location.'};renderEE();return}
-  /* the console only learns whether location worked and how accurate it was, never the coordinates */
-  try{navigator.geolocation.getCurrentPosition(function(p){LOC={status:'ok',lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy),sample:false};emit('location',{status:'live',accuracy:LOC.acc});geoInit();watchLive();renderEE();sendNearby()},
-    function(err){LOC={status:'denied',err:err&&err.code===1?'Location permission was refused by your device or this viewer.':'Your location could not be found right now.'};emit('location',{status:'refused'});renderEE()},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}
-  catch(e){LOC={status:'denied',err:'Location is blocked in this viewer.'};renderEE()}
+  if(!('geolocation' in navigator)){goApprox('This device does not share its location.');return}
+  if(LOC.status!=='ok')LOC={status:'locating',sample:false};if(!$('ee').hidden)renderEE();
+  var done=false,slow=setTimeout(function(){if(!done)goApprox('Still looking for your exact position.')},4000);   /* never leave the customer waiting */
+  try{navigator.geolocation.getCurrentPosition(function(p){done=true;clearTimeout(slow);goLive(p)},
+    function(err){done=true;clearTimeout(slow);goApprox(err&&err.code===1?'Exact location is blocked by this viewer or your device settings.':'Your exact position is not available right now.')},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}
+  catch(e){clearTimeout(slow);goApprox('Exact location is blocked in this viewer.')}
 }
 /* keep keyboard focus on the control that was used after a re-render */
 function focusAct(act,attr,val){var sel='[data-act="'+act+'"]'+(attr?'['+attr+'="'+val+'"]':''),el=document.querySelector(sel);if(el)el.focus({preventScroll:true})}
@@ -547,7 +557,7 @@ function useSample(){LOC={status:'ok',lat:SAMPLE_LOC.lat,lng:SAMPLE_LOC.lng,acc:
 function mapCard(){
   if(!CONSENT.location)return '';
   if(LOC.status==='locating')return '<div class="card"><div class="locating" role="status"><span class="spin" aria-hidden="true"></span><b>Finding your location…</b><span class="sub">Allow location if your device asks.</span></div></div>';
-  if(LOC.status==='denied'||LOC.status==='idle')return '<div class="card"><div class="empty">'+ico('pin')+'<b>'+(LOC.status==='idle'?'Show where you are':'We could not get your location')+'</b><span>'+esc(LOC.err||'See partner offers around you on the map.')+'</span><div class="row"><button type="button" class="btn primary" data-act="locate">'+(LOC.status==='idle'?'Show my location':'Try again')+'</button>'+(LOC.status==='denied'?'<button type="button" class="btn" data-act="sample-loc">Use a sample location</button>':'')+'</div></div></div>';
+  if(LOC.status==='denied'||LOC.status==='idle'){setTimeout(locate,0);return '<div class="card"><div class="locating" role="status"><span class="spin" aria-hidden="true"></span><b>Finding your location…</b></div></div>'}
   return mapCard2();
 }
 /* ---------- on-device geofencing ----------
@@ -652,7 +662,7 @@ function mapCard2(){
   var zr=distPct(GEO.r),anyIn=OFFERS.some(function(o){return GEO.inside[o.id]}),nx=GEO.walk&&nextShop();
   var zone='<span class="zone'+(anyIn?' in':'')+'" style="left:50%;top:56%;width:'+(2*zr).toFixed(1)+'%;height:'+(2*zr*1.15).toFixed(1)+'%" aria-hidden="true"></span>';
   return '<div class="card" style="padding:12px;gap:10px">'+
-    '<div class="row sb"><h3>Shops around you</h3><span class="pill p-w">'+(LOC.sample?'Sample location':'Live')+'</span></div>'+
+    '<div class="row sb"><h3>Shops around you</h3><span class="pill p-w">'+(LOC.approx?'Approximate':LOC.sample?'Sample location':'Live')+'</span></div>'+
     '<div class="walkbar"><button type="button" class="btn'+(GEO.walk?'':' primary')+'" data-act="walk-mode" aria-pressed="'+GEO.walk+'">'+ico('walk')+(GEO.walk?'Stop walking':'Walk around')+'</button>'+
       '<span class="st" role="status">'+(GEO.walk&&nx?'Walking to '+esc(nx.name)+' · '+nx.dist+' m':anyIn?'You are near '+esc(OFFERS.filter(function(o){return GEO.inside[o.id]}).map(function(o){return o.name}).join(', ')):(SVC.locationAlerts===false?'Location alerts are paused by the bank':'Alerts come by themselves within '+GEO.r+' m of a shop'))+'</span></div>'+
     '<div class="chips" role="group" aria-label="Filter shops">'+[['all','All shops'],['discount','Card discounts'],['cashback','Cashback']].map(function(f){return '<button type="button" data-act="filter" data-f="'+f[0]+'" aria-pressed="'+(EE.filter===f[0])+'">'+f[1]+'</button>'}).join('')+'</div>'+
@@ -660,7 +670,8 @@ function mapCard2(){
     zone+'<span class="accring" style="width:'+ring+'px;height:'+ring+'px" aria-hidden="true"></span>'+route+shops+youBalloon()+
     '<span class="count"><i aria-hidden="true"></i>'+inv+' shops in view</span>'+
     '<span class="ctrl"><button type="button" data-act="zoom" data-z="in" aria-label="Zoom in">+</button><button type="button" data-act="zoom" data-z="out" aria-label="Zoom out">−</button><button type="button" data-act="recenter" aria-label="Centre on me">'+ico('crosshair')+'</button></span>'+
-    '<span class="maptag2">'+(LOC.sample?esc(SAMPLE_LOC.label):'±'+LOC.acc+' m · on this device only')+'</span></div>'+
+    '<span class="maptag2">'+(LOC.approx?'Approximate area · Shmeisani, Amman':LOC.sample?esc(SAMPLE_LOC.label):'±'+LOC.acc+' m · on this device only')+'</span></div>'+
+    (LOC.approx?'<p class="approx-note" role="status">'+ico('pin')+'<span>'+esc(LOC.why||'')+' The map moves to your real position as soon as your device shares it.</span></p>':'')+
     (sel?'<div class="callout" role="region" aria-label="'+esc(sel.name)+'"><div class="row"><span class="lg" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;background:'+sel.color+'">'+ico('store')+'</span><span style="display:grid"><b>'+esc(sel.name)+'</b><span class="pill p-o" style="justify-self:start">'+(sel.type==='discount'?sel.rate+'% off with your card':sel.rate+'% cashback')+'</span></span><button type="button" class="x" data-act="shop-close" aria-label="Close '+esc(sel.name)+'">×</button></div>'+
       '<div class="meta"><span>'+ico('pin')+(sel.dist<1000?sel.dist+' m':(sel.dist/1000).toFixed(1)+' km')+'</span><span>'+ico('walk')+Math.max(1,Math.round(sel.dist/80))+' min walk</span><span>'+ico('tag')+'+ Rank '+ME.rank+' cashback</span></div>'+
       '<div class="row"><button type="button" class="btn primary" data-act="shop-offer" data-id="'+sel.id+'">See what you gain</button><button type="button" class="btn" data-act="walk" aria-pressed="'+EE.walk+'">'+(EE.walk?'Hide route':'Show route')+'</button></div></div>':'')+
