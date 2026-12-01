@@ -1387,6 +1387,7 @@ function agentCard(){
     '<div class="seg2" role="group" aria-label="تشغيل الوكيل"><button type="button" class="sg go" data-act="agent-start" aria-pressed="'+run+'">'+
       '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>شغّل الوكيل</button>'+
       '<button type="button" class="sg stop" data-act="agent-stop" aria-pressed="'+!run+'"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>أوقف الوكيل</button></div>'+
+    (muteOf(custRef)?'<div class="note warn mute-note">كتم العميل تنبيهات الوكيل '+muteAr(muteOf(custRef))+'. الوكيل يوقف كل تنبيه حتى ذلك الوقت؛ القرار للعميل.</div>':'')+
     (!cs.location||!cs.marketing?'<div class="note warn">العميل أوقف '+(!cs.location?'الموقع':'العروض')+': الوكيل لن يرسل له شيئاً.</div>':'')+
     (sm?'<div class="np-wrap"><span class="np-l">عينة الإشعار التالي</span><div class="np" aria-label="عينة إشعار"><span class="np-a"><i aria-hidden="true"></i><b>Etihad Everywhere</b><small>now</small></span><b class="np-t">'+esc(sm.title)+'</b><span class="np-b">'+esc(sm.body)+'</span><span class="np-w">'+esc(sm.why)+'</span></div>'+
       '<button type="button" class="btn" data-act="agent-preview">اعرض العينة على هاتف العميل</button></div>':'')+
@@ -1405,7 +1406,7 @@ function agentStart(){setAutopilot(true);PATROL.ref=custRef;appCmd({cmd:'patrol'
 function agentStop(){setAutopilot(false);appCmd({cmd:'patrol',on:false});clearInterval(PATROL.timer);PATROL.ref=null;toast('أُوقف الوكيل: لا تنبيهات موقع.');rerender()}
 /* activity list: each item opens with + to show its details */
 var ACT_OPEN={},ACT_OPEN_ALL=false;
-var KEY_AR={id:'المتجر',name:'الاسم',dist:'المسافة (م)',type:'النوع',rate:'النسبة %',status:'الحالة',accuracy:'الدقة (م)',source:'المصدر',confirmed:'مؤكد',amount:'المبلغ (د.أ)',from:'من',to:'إلى',undo:'تراجع',via:'من خلال',on:'تشغيل',title:'العنوان'};
+var KEY_AR={until:'حتى',id:'المتجر',name:'الاسم',dist:'المسافة (م)',type:'النوع',rate:'النسبة %',status:'الحالة',accuracy:'الدقة (م)',source:'المصدر',confirmed:'مؤكد',amount:'المبلغ (د.أ)',from:'من',to:'إلى',undo:'تراجع',via:'من خلال',on:'تشغيل',title:'العنوان'};
 function actDetail(x){var d=x.data||{},rows=[['الوقت',String(x.at).replace('T',' ').slice(0,19)],['النوع',EV_AR[x.kind]||x.kind]];
   Object.keys(d).forEach(function(k){if(k==='consent'&&d.consent){rows.push(['تحليل الإنفاق',d.consent.analysis?'مفعّل':'متوقف'],['الموقع',d.consent.location?'مفعّل':'متوقف'],['العروض',d.consent.marketing?'مفعّلة':'متوقفة'])}else if(typeof d[k]!=='object')rows.push([KEY_AR[k]||k,d[k]===true?'نعم':d[k]===false?'لا':String(d[k])])});
   if(x.kind==='geofence'){var dec=(S.agentLog||[]).filter(function(l){return l.ref===x.ref&&l.shop===d.id&&Math.abs(Date.parse(l.at)-Date.parse(x.at))<12e4})[0];
@@ -1415,10 +1416,11 @@ function actItem(x){var k=x.at+'|'+x.kind,open=ACT_OPEN_ALL||ACT_OPEN[k];
   return '<li><details class="act"'+(open?' open':'')+' data-k="'+esc(k)+'"><summary><span class="pm" aria-hidden="true"></span><span class="pill p-n">'+esc(String(x.at).slice(11,16))+'</span><span class="tx">'+esc(eventText(x))+'</span></summary>'+actDetail(x)+'</details></li>'}
 document.addEventListener('toggle',function(e){var d=e.target;if(d.classList&&d.classList.contains('act'))ACT_OPEN[d.getAttribute('data-k')]=d.open},true);
 function agentRow(x){return '<li><span class="pill '+(x.decision==='sent'?'p-ok':'p-warn')+'">'+(x.decision==='sent'?'أرسل':'أوقف')+'</span><span>'+esc(x.name)+' · '+x.dist+' م · سلوك '+(x.score!=null?x.score:'—')+'/100 <span class="muted sm">'+esc(String(x.at).slice(11,16))+(x.decision==='sent'?' · '+(x.writer==='claude'?'كتبه Claude':'قالب ثابت'):'')+'</span>'+(x.decision==='sent'?'<br><span class="sm">'+esc(x.title)+'</span>':'')+(x.reasons&&x.reasons.length?'<br><span class="muted sm">'+esc(x.reasons.join(' · '))+'</span>':'')+'</span></li>'}
-var EV_AR={'geofence':'دخل منطقة متجر','walk':'وضع المشي','consent':'غيّر الموافقات','offer-view':'فتح متجراً على الخريطة','offer-calc':'حسب ما يربحه عند متجر','plan-switch':'غيّر باقته','vault-claim':'سحب رصيد الـ vault','alert-dismiss':'رفض تنبيهاً','alert-undismiss':'تراجع عن رفض تنبيه','alert-why':'سأل «لماذا وصلني؟»','keep-plan':'أبقى باقته (لا اقتراح 3 أشهر)','location':'الموقع','open':'فتح Etihad Everywhere'};
+var EV_AR={'mute':'كتم تنبيهات الوكيل','geofence':'دخل منطقة متجر','walk':'وضع المشي','consent':'غيّر الموافقات','offer-view':'فتح متجراً على الخريطة','offer-calc':'حسب ما يربحه عند متجر','plan-switch':'غيّر باقته','vault-claim':'سحب رصيد الـ vault','alert-dismiss':'رفض تنبيهاً','alert-undismiss':'تراجع عن رفض تنبيه','alert-why':'سأل «لماذا وصلني؟»','keep-plan':'أبقى باقته (لا اقتراح 3 أشهر)','location':'الموقع','open':'فتح Etihad Everywhere'};
 function eventText(x){var d=x.data||{},t=EV_AR[x.kind]||x.kind;
   if(x.kind==='consent')return t+': تحليل '+(d.consent&&d.consent.analysis?'✓':'✗')+' · موقع '+(d.consent&&d.consent.location?'✓':'✗')+' · عروض '+(d.consent&&d.consent.marketing?'✓':'✗')+(d.confirmed?' · مؤكد':'')+(d.source?' ('+d.source+')':'');
   if(x.kind==='plan-switch')return t+': '+d.from+' ← '+d.to+(d.undo?' (تراجع)':'');
+  if(x.kind==='mute')return d.until?t+' '+muteAr(d.until):'ألغى كتم تنبيهات الوكيل';
   if(x.kind==='geofence')return t+': '+(d.name||d.id)+' · '+d.dist+' م';
   if(x.kind==='walk')return t+': '+(d.on?'بدأ':'توقف');
   if(x.kind==='vault-claim')return t+': '+fmt(d.amount,2)+' د.أ';
@@ -1764,6 +1766,7 @@ function appCustomerState(ref){
     assumptions:{atm_fee:REF.assumptions.atm_fee,point_value:REF.assumptions.point_value,avg_discount_pct:REF.assumptions.avg_discount_pct,min_gain:REF.assumptions.min_gain,cb_rate:REF.merchants.cb_rate},
     kill:!!S.state.kill,
     services:svcForApp(),
+    mute:muteOf(ref),
     recs:recsForApp(ref),
     offers:activeCatalog().filter(function(m){return m.type==='cashback'||(m.type==='discount'&&m.rate>0)}).map(function(m){return {id:m.id,name:m.name,type:m.type==='cashback'?'cashback':'discount',rate:m.rate}}),
     alerts:alerts};
@@ -1786,6 +1789,7 @@ function onAppEvent(m){
   S.appEvents=(S.appEvents||[]).concat([ev]).slice(-500);
   var acc=Object.assign({},S.accounts||{}),a=Object.assign({},acc[ref]||{}),jobs=[];
   if(m.kind==='consent'&&d.consent){var map=Object.assign({},S.consents);map[ref]=Object.assign({},map[ref]||{},{analysis:!!d.consent.analysis,location:!!d.consent.location,marketing:!!d.consent.marketing,confirmed:!!d.confirmed,confirmedAt:d.confirmed?((map[ref]||{}).confirmedAt||nowISO()):'',at:nowISO()});S.consents=map;jobs.push(['ops/consents',{map:map}])}
+  if(m.kind==='mute'){var mm=Object.assign({},S.consents);mm[ref]=Object.assign({},mm[ref]||{},{muteUntil:d.until||null,muteAt:nowISO()});S.consents=mm;jobs.push(['ops/consents',{map:mm}])}
   if(m.kind==='plan-switch'&&PLANS[d.to]){a.plan=d.to;a.planAt=nowISO();acc[ref]=a;S.accounts=acc;jobs.push(['ops/accounts',{map:acc}])}
   if(m.kind==='vault-claim'){a.vaultClaimed=true;a.vaultAmount=+d.amount||0;a.vaultAt=nowISO();acc[ref]=a;S.accounts=acc;jobs.push(['ops/accounts',{map:acc}])}
   if(m.kind==='keep-plan'){var t=new Date();t.setMonth(t.getMonth()+3);a.noPlanOfferUntil=t.toISOString().slice(0,10);acc[ref]=a;S.accounts=acc;jobs.push(['ops/accounts',{map:acc}])}
@@ -1795,7 +1799,7 @@ function onAppEvent(m){
   if(m.kind==='walk'&&d.blocked)toast(d.blocked==='not-confirmed'?'العميل لم يؤكد شاشة الموافقة بعد؛ الوكيل ينتظر موافقته.':'العميل أوقف مشاركة الموقع؛ الوكيل لا يتابعه.');   /* the Location Agent decides by itself */
   if(S.raw)runPipeline(S.raw);
   rerender();
-  jobs.reduce(function(p,j){return p.then(function(){return saveQuiet(j[0],j[1])})},Promise.resolve()).then(function(){if(['consent','plan-switch','vault-claim'].indexOf(m.kind)>=0&&db&&CAN.write)return audit('من تطبيق العميل',ref+' · '+eventText(ev))});
+  jobs.reduce(function(p,j){return p.then(function(){return saveQuiet(j[0],j[1])})},Promise.resolve()).then(function(){if(['consent','plan-switch','vault-claim','mute'].indexOf(m.kind)>=0&&db&&CAN.write)return audit('من تطبيق العميل',ref+' · '+eventText(ev))});
 }
 window.addEventListener('message',function(e){
   var f=$('app-frame');if(!f||e.source!==f.contentWindow||!e.data)return;
@@ -1837,6 +1841,9 @@ function svcForApp(){var o={};SERVICES.forEach(function(s){o[s.id]=svcOn(s.id)})
 function saveService(id,patch,label){var m=Object.assign({},S.services||{});m[id]=Object.assign({},m[id]||{},patch,{by:CAN.id||'',at:nowISO()});S.services=m;pushApp();
   return save('sys/services',{map:m}).then(function(){return audit('الخدمات',label)}).then(function(){toast(label)},function(){})}
 var GEO_R=150,GEO_PH=['shop','offer','distance'],AGENT={busy:{}};
+/* the customer's own mute (set in the app): the agent holds every alert until it ends; the bank cannot lift it */
+function muteOf(ref,now){var u=((S.consents||{})[ref]||{}).muteUntil;if(!u)return null;if(u==='forever')return u;return Date.parse(u)>(now||new Date()).getTime()?u:null}
+function muteAr(u){if(!u)return '';if(u==='forever')return 'حتى يعيد تشغيلها';var d=new Date(u);return 'حتى '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+(d.toDateString()===new Date().toDateString()?' اليوم':' يوم '+d.getDate()+'/'+(d.getMonth()+1))}
 function autopilotOn(){return S.state.autopilot!==false}
 function alertsOf(ref){return (S.appAlerts||{})[ref]||[]}
 /* Behavioural analysis: is this offer worth interrupting this customer for, judged from how they actually use their card and the app?
@@ -1862,7 +1869,8 @@ function decideGeofence(ev){
   var now=ev.now||new Date(),list=alertsOf(ev.ref),cs=consentOf(ev.ref),day=now.toISOString().slice(0,10);
   var sentToday=list.filter(function(a){return String(a.at).slice(0,10)===day}).length;
   var od=offerDecision({ref:ev.ref,merchant:ev.shop,hour:now.getHours(),sentToday:sentToday,locConsent:cs.location});
-  var c=[{ok:svcOn('locationAlerts'),t:'خدمة تنبيهات الموقع مفعّلة'},{ok:autopilotOn(),t:'الوكيل الآلي يعمل'}];
+  var mu=muteOf(ev.ref,now);
+  var c=[{ok:svcOn('locationAlerts'),t:'خدمة تنبيهات الموقع مفعّلة'},{ok:autopilotOn(),t:'الوكيل الآلي يعمل'},{ok:!mu,t:mu?'العميل كتم تنبيهات الوكيل '+muteAr(mu):'العميل لم يكتم تنبيهات الوكيل'}];
   c=c.concat(od.checks||[{ok:false,t:'العميل غير موجود في البيانات النظيفة أو سحب موافقة التحليل'}]);
   var R=svcSet('locationAlerts','radius'),PD=svcSet('locationAlerts','perDay'),QF=svcSet('locationAlerts','quietFrom'),QT=svcSet('locationAlerts','quietTo'),hr=now.getHours();
   c.push({ok:!(hr>=QF||hr<QT),t:'خارج ساعات الهدوء المضبوطة ('+QF+':00–'+QT+':00)'});
@@ -2024,6 +2032,16 @@ function runTests(){
       var top=recommendFor(r).items;if(!recommendFor(r).live)out.push('لم يستخدم المسافات من التطبيق');
       S.services={recommend:{on:false}};if(recsForApp(r).length)out.push('وصلت توصيات والخدمة موقوفة');
     }finally{S.services=keep;S.near=kn;S.catalog=kc}
+    return out.length?out.join('؛ '):true});
+  t('C28','كتم العميل لتنبيهات الوكيل يوقفها حتى نهايته ثم تعود',function(){
+    var m=activeCatalog().filter(function(x){return x.type==='discount'&&x.rate>0})[0],r=S.dec.filter(function(d){var c=consentOf(d.ref);return c.location&&c.marketing&&behaviourScore(d.ref,m.id).score>=60})[0],out=[];
+    var kc=S.consents,ks=S.state,ka=S.appAlerts,day=new Date(),noon=new Date(day.getFullYear(),day.getMonth(),day.getDate(),13);
+    try{S.state=Object.assign({},ks,{kill:false,autopilot:true});S.appAlerts={};S.consents=Object.assign({},kc);
+      S.consents[r.ref]=Object.assign({},kc[r.ref]||{},{muteUntil:new Date(noon.getTime()+3600e3).toISOString()});if(decideGeofence({ref:r.ref,shop:m.id,dist:60,now:noon}).send)out.push('أرسل والعميل كاتم');
+      S.consents[r.ref].muteUntil='forever';if(decideGeofence({ref:r.ref,shop:m.id,dist:60,now:noon}).send)out.push('أرسل والكتم دائم');
+      S.consents[r.ref].muteUntil=new Date(noon.getTime()-60e3).toISOString();if(!decideGeofence({ref:r.ref,shop:m.id,dist:60,now:noon}).send)out.push('لم يعد يرسل بعد انتهاء الكتم');
+      S.consents[r.ref].muteUntil='forever';var st=appCustomerState(r.ref);if(!st||st.mute!=='forever')out.push('حالة الكتم لا تصل للتطبيق');
+    }finally{S.consents=kc;S.state=ks;S.appAlerts=ka}
     return out.length?out.join('؛ '):true});
   t('C24','تغيير الباقة من التطبيق يصل لقرارات الوكيل',function(){var r=S.q.clean.filter(function(c){return c.plan==='Standard'})[0].customer_ref,keep=S.accounts;S.accounts=Object.assign({},keep);S.accounts[r]={plan:'Pro'};runPipeline(S.raw);var p=S.byRef[r]&&S.byRef[r].plan;S.accounts=keep;runPipeline(S.raw);return p==='Pro'||('الباقة '+p)});
   t('C15','الصفحة تعلن UTF-8 والعربية من اليمين لليسار',function(){return document.characterSet==='UTF-8'&&document.documentElement.dir==='rtl'||document.characterSet});

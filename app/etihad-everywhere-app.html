@@ -126,6 +126,10 @@ button,input{font:inherit;color:inherit}
 .p-ok{background:var(--ok-soft);color:var(--ok)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-o{background:var(--o-soft);color:var(--o-text)}.p-w{background:#F6E6EA;color:var(--wine)}
 .reco{border:1.5px solid var(--o2);background:linear-gradient(160deg,#FFF6F1,#fff)}
 .list{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.mute .row{gap:10px;flex-wrap:nowrap}.mute .mi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#F1ECE8;flex:none}.mute .mi .ico{width:20px;height:20px}
+.mute .mt{display:grid;flex:1;min-width:0}.mute .mt b{font-size:.92rem}.mute .mt small{color:var(--muted);font-size:.76rem}
+.mute.on{background:linear-gradient(160deg,#FFF4EC,#fff);box-shadow:inset 0 0 0 1px rgb(240 78 26 / .35)}.mute.on .mi{background:linear-gradient(150deg,var(--burg1),var(--o1));color:#fff}
+.mopts{display:grid;gap:8px;margin-block:6px}.mopt{justify-content:flex-start;width:100%}
 .reclist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .rec{width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;text-align:start;padding:10px;border-radius:14px;border:1px solid rgb(0 0 0 / .06);background:#fff;cursor:pointer;font:inherit;color:inherit;transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
 .rec:active{transform:scale(.98)}
@@ -434,7 +438,7 @@ function geoUpdate(silent){
 var LOCAL_SENT={};
 function localGeoAlert(o){
   var h=new Date().getHours(),today=new Date().toISOString().slice(0,10),n=INBOX.filter(function(x){return x.auto&&x.day===today}).length;
-  if(!CONSENT.marketing||!CONSENT.location||h>=22||h<8||n>=2||LOCAL_SENT[o.id])return;
+  if(isMuted()||!CONSENT.marketing||!CONSENT.location||h>=22||h<8||n>=2||LOCAL_SENT[o.id])return;
   LOCAL_SENT[o.id]=1;
   var a={id:'g'+Date.now(),auto:true,day:today,offer:o.id,title:o.name+' is '+o.dist+' m away',body:(o.type==='discount'?o.rate+'% off when you pay with your Bank al Etihad card':o.rate+'% cashback at this partner')+', and your Rank '+ME.rank+' cashback still applies.',why:'You are within '+GEO.r+' m of a partner shop, and location and offers are on. At most 2 alerts a day, never between 22:00 and 08:00.'};
   INBOX.unshift(a);SEEN[a.id]=1;$('bell-dot').hidden=false;showPush(a);
@@ -458,7 +462,21 @@ function watchLive(){
 }
 /* push banner for alerts that arrive while the app is open */
 var SEEN={};
-function showPush(n){var ph=$('phone'),old=$('push');if(old)old.remove();var b=document.createElement('button');b.type='button';b.className='push';b.id='push';b.setAttribute('aria-live','polite');
+/* mute: the customer can silence the agent's alerts for a while; the bank's agent holds every alert until then */
+var MUTE=null;try{MUTE=localStorage.getItem('ee_mute')||null}catch(e){}
+function isMuted(){return MUTE==='forever'||(!!MUTE&&Date.parse(MUTE)>Date.now())}
+function muteText(){if(MUTE==='forever')return 'until you turn them back on';var d=new Date(MUTE),t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');return 'until '+(d.toDateString()===new Date().toDateString()?t+' today':d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' '+t)}
+function setMute(code){var u=null,now=new Date();
+  if(code==='1')u=new Date(now.getTime()+3600e3).toISOString();
+  else if(code==='tomorrow'){var t=new Date(now);t.setDate(t.getDate()+1);t.setHours(8,0,0,0);u=t.toISOString()}
+  else if(code==='week')u=new Date(now.getTime()+7*864e5).toISOString();
+  else if(code==='forever')u='forever';
+  MUTE=u;try{if(u)localStorage.setItem('ee_mute',u);else localStorage.removeItem('ee_mute')}catch(e){}
+  emit('mute',{until:u});closeOverlay();renderEE();var b=$('bell-dot');if(b&&u)b.hidden=true}
+function muteSheet(){showSheet('<h3>Mute agent alerts</h3><span class="sub">You will not get location alerts while muted. Your cashback, discounts and monthly summary keep working.</span>'+
+  '<div class="mopts">'+[['1','For 1 hour'],['tomorrow','Until tomorrow, 08:00'],['week','For 1 week'],['forever','Until I turn them back on']].map(function(o){return '<button type="button" class="btn mopt" data-act="mute-set" data-m="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>'+
+  '<button type="button" class="btn ghost full" data-act="scrim">Cancel</button>','Mute agent alerts')}
+function showPush(n){if(isMuted()&&!/^Sample/.test(n.title||''))return;var ph=$('phone'),old=$('push');if(old)old.remove();var b=document.createElement('button');b.type='button';b.className='push';b.id='push';b.setAttribute('aria-live','polite');
   b.innerHTML='<i aria-hidden="true">'+ico('pin')+'</i><small>Etihad Everywhere · now</small><b>'+esc(n.title)+'</b><span>'+esc(n.body)+'</span>';
   b.addEventListener('click',function(){b.remove();openEE('alerts',$('bell'))});ph.appendChild(b);setTimeout(function(){if(b.isConnected)b.remove()},6500)}
 
@@ -585,7 +603,9 @@ function tabAlerts(){
   if(KILL)return '<div class="card empty">'+ico('shield')+'<b>Alerts are paused by the bank</b><span>Your cashback and card discounts still work when you pay.</span></div>';
   var items=INBOX.filter(function(n){return !n.dismissed});
   if(!CONSENT.marketing&&!CONSENT.location)return '<div class="card empty">'+ico('bell')+'<b>Alerts are off</b><span>You turned off location and offers. Your monthly summary is still in For you.</span></div>';
-  return '<div class="card"><div class="row sb"><h3>Alerts</h3><span class="sub">Max '+SVC.limits.perDay+' a day · quiet '+SVC.limits.quietFrom+':00–'+String(SVC.limits.quietTo).padStart(2,'0')+':00</span></div>'+(items.length?items.map(function(n){var o=n.offer&&OFFERS.filter(function(x){return x.id===n.offer})[0];
+  var mc=isMuted()?'<div class="card mute on"><div class="row sb"><span class="mi">'+ico('bell')+'</span><span class="mt"><b>Agent alerts are muted</b><small>'+muteText()+'</small></span><button type="button" class="btn primary" data-act="mute-off">Unmute</button></div></div>'
+    :'<div class="card mute"><div class="row sb"><span class="mi">'+ico('bell')+'</span><span class="mt"><b>Agent alerts are on</b><small>Need a break? Mute them for a while.</small></span><button type="button" class="btn" data-act="mute">Mute</button></div></div>';
+  return mc+'<div class="card"><div class="row sb"><h3>Alerts</h3><span class="sub">Max '+SVC.limits.perDay+' a day · quiet '+SVC.limits.quietFrom+':00–'+String(SVC.limits.quietTo).padStart(2,'0')+':00</span></div>'+(items.length?items.map(function(n){var o=n.offer&&OFFERS.filter(function(x){return x.id===n.offer})[0];
     return '<article class="notif" aria-labelledby="nt-'+n.id+'"><span class="app"><i aria-hidden="true"></i>Etihad Everywhere · now</span><b id="nt-'+n.id+'">'+esc(n.title)+'</b><span>'+esc(n.body)+'</span>'+(n.showWhy?'<span class="why">'+esc(n.why)+'</span>':'')+
     '<div class="row"><button type="button" class="btn primary" data-act="'+(o?'see-offer':'tab')+'" data-tab="you" data-id="'+(o?o.id:'')+'">'+(o?'Show offer':'Open summary')+'</button><button type="button" class="btn ghost" data-act="why" data-id="'+n.id+'" aria-expanded="'+!!n.showWhy+'">Why did I get this?</button><button type="button" class="btn ghost" data-act="dismiss" data-id="'+n.id+'" aria-label="Not interested in: '+esc(n.title)+'">Not interested</button></div></article>'}).join(''):'<div class="empty">'+ico('bell')+'<b>All caught up</b><span>New alerts appear here when you are near a partner.</span></div>')+'</div>';
 }
@@ -632,6 +652,9 @@ document.addEventListener('click',function(e){
   if(a==='shop'){var sid=b.getAttribute('data-id');EE.sel=EE.sel===sid?null:sid;EE.walk=!!EE.sel;if(EE.sel){var so2=OFFERS.filter(function(o){return o.id===sid})[0];emit('offer-view',{id:sid,name:so2&&so2.name,via:'map'})}renderEE();var cb=document.querySelector('.callout .btn.primary');if(cb)cb.focus({preventScroll:true});return}
   if(a==='shop-close'){var was=EE.sel;EE.sel=null;EE.walk=false;renderEE();focusAct('shop','data-id',was);return}
   if(a==='walk'){EE.walk=!EE.walk;renderEE();focusAct('walk');return}
+  if(a==='mute'){muteSheet();return}
+  if(a==='mute-set'){setMute(b.getAttribute('data-m'));return}
+  if(a==='mute-off'){setMute(null);return}
   if(a==='walk-mode'){if(!GEO.base||!Object.keys(GEO.base).length)geoInit();walkToggle(!GEO.walk);focusAct('walk-mode');return}
   if(a==='shop-offer'){a='pin'}
   if(a==='pin'){var pid=b.getAttribute('data-id');EE.openOffer=pid;var po=OFFERS.filter(function(o){return o.id===pid})[0];emit('offer-calc',{id:pid,name:po&&po.name});renderEE();var row=document.querySelector('[data-act="offer"][data-id="'+pid+'"]');if(row){row.scrollIntoView({block:'center'});row.focus({preventScroll:true})}return}
@@ -684,6 +707,7 @@ function applyState(s){
   CONFIRMED=s.confirmed?{at:s.confirmedAt||'',choices:CONSENT}:null;
   if(s.assumptions)A=Object.assign(A,s.assumptions);
   KILL=!!s.kill;
+  if('mute' in s){MUTE=s.mute||null;try{if(MUTE)localStorage.setItem('ee_mute',MUTE);else localStorage.removeItem('ee_mute')}catch(e){}}
   if(Array.isArray(s.recs)){var rs=JSON.stringify(s.recs),ch=rs!==applyState.recSig;applyState.recSig=rs;RECS=s.recs;if(ch&&EE.tab==='near'&&!$('ee').hidden){var rc=document.querySelector('.card.recs');if(rc){var t=document.createElement('div');t.innerHTML=recCard();if(t.firstChild)rc.replaceWith(t.firstChild)}}}
   if(s.services){SVC=Object.assign({},s.services);SVC.limits=Object.assign({radius:150,perDay:2,quietFrom:22,quietTo:8,minGain:1},s.services.limits||{});GEO.r=SVC.limits.radius;A.min_gain=SVC.limits.minGain}
   if(Array.isArray(s.offers)&&s.offers.length){OFFERS=s.offers.map(function(o){var h=hashN(o.id+o.name);var known={Fraij:120,'Ikura Jordan':340,'Souq Fann':450};
