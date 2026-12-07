@@ -427,7 +427,7 @@ h1{font-size:1.75rem;font-weight:600}
 .spark .ar{fill:rgb(255 123 63 / .12)}
 .spark circle{fill:var(--accent)}
 .spark.s-m .ln{stroke:#8E7F87}.spark.s-m .ar{fill:rgb(142 127 135 / .14)}.spark.s-m circle{fill:#8E7F87}
-.dz-d{font-size:.76rem;font-family:var(--f-data)}.dz-d small{font-family:var(--f-body);color:var(--muted)}
+.dz-d{font-size:.76rem;font-family:var(--f-body)}.dz-d small{font-family:var(--f-body);color:var(--muted)}
 .dz-d.up{color:var(--ok)}.dz-d.down{color:var(--warn)}.dz-d.flat{color:var(--muted)}
 .dz-sec{display:grid;gap:var(--s3);min-width:0}
 .dz-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2)}
@@ -608,6 +608,7 @@ h1{font-size:1.75rem;font-weight:600}
 .kpis.flash .kpi{animation:flash .9s var(--ease)}
 @keyframes flash{0%{background:rgb(255 123 63 / .22)}100%{background:transparent}}
 .rp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--s4)}
+.rp-grid>.card,.g2>.card,.dz-grid>.card,.pa-grid>.card{align-content:start;align-self:start}
 .sp-wrap{display:grid;grid-template-columns:180px minmax(0,1fr);gap:var(--s4);align-items:center}
 .donut{width:180px;height:180px;display:block}
 .donut .dseg{transition:transform .2s var(--ease),opacity .2s var(--ease);transform-origin:90px 90px;outline:none;cursor:default;animation:segin .6s var(--ease) both}
@@ -1369,7 +1370,9 @@ var SVC_ICON={savings:'<path d="M3 12a7 6 0 0 1 14-1h2v4h-2a7 6 0 0 1-3 3v2h-3v-
  nearMe:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',easyPay:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
  locationAlerts:'<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/>',
  aiWriter:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
- monthlyMsg:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'};
+ monthlyMsg:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ recommend:'<path d="M12 2l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 15.6 6.6 18.5l1.2-6L3.3 8.3l6.1-.7z"/>',
+ personaTips:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/>'};
 function svIco(id){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+(SVC_ICON[id]||'')+'</svg>'}
 function lastDays(n){var a=[];for(var i=n-1;i>=0;i--){var dt=new Date(Date.now()-i*864e5);a.push({iso:dt.toISOString().slice(0,10),short:dt.getDate()+'/'+(dt.getMonth()+1)})}return a}
 function byDay(list,days,pred){return days.map(function(d){return list.filter(function(x){return String(x.at).slice(0,10)===d.iso&&(!pred||pred(x))}).length})}
