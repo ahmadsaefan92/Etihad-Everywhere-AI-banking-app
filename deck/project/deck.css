@@ -2,7 +2,7 @@
   --dark:#1A1216; --dark2:#241A1F; --card:#2E2228; --line:#4A3840;
   --ink:#FBEFE3; --muted:#CDB9B0;
   --paper:#F7EEE6; --paper2:#EFE2D6; --text:#2A1B22; --text2:#5E4A52;
-  --or:#FF8A3D; --or-strong:#C2410C; --burg:#8A1030; --rose:#E8607F; --ok:#5BC08A;
+  --or:#FF8A3D; --or-strong:#C2410C; --burg:#8A1030; --rose:#8A1030; --ok:#5BC08A;
 }
 body{font-family:'Inter',Arial,sans-serif}
 section{padding:128px;background:var(--dark);color:var(--ink);font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.4;display:flex;flex-direction:column;gap:40px;counter-increment:page}
