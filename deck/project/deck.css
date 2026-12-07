@@ -27,7 +27,7 @@ p{margin:0}
 /* cover */
 section.cover{background:linear-gradient(130deg,#5E0A22 0%,#2A0E18 55%,#1A1216 100%);justify-content:center;gap:48px}
 .cover-logo{display:flex;align-items:center;gap:40px}
-.wordmark{font-family:'Poppins',Arial,sans-serif;font-style:italic;font-weight:800;font-size:120px;line-height:1.0;color:#F28CA5}
+.wordmark{font-family:'Poppins',Arial,sans-serif;font-style:italic;font-weight:800;font-size:120px;line-height:1.0;color:#EAD7BC}
 .wordmark2{font-family:'Poppins',Arial,sans-serif;font-style:italic;font-weight:800;font-size:96px;line-height:1.0;color:var(--or)}
 .cover h1{font-family:'Inter',Arial,sans-serif;font-size:44px;font-weight:600;line-height:1.25;color:var(--ink);max-width:1300px}
 .cover .meta{font-size:24px;color:var(--muted)}
