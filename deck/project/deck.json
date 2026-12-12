@@ -1,1 +1,77 @@
-{"v":5,"createdOnFiles":{"v":1,"at":"2026-12-07T10:34:57Z"},"lists":"css","format":{"v":1,"shared":["project/deck.css"]},"title":"Etihad Everywhere — Program Deck","order":["cover","agentlist","links","benchmark","bankvalue","jordan","cashflow","segments","app","agents","release","next"],"sections":{"s1":{"description":"What Etihad Everywhere is.","start":"cover"},"s2":{"description":"What similar programs did for global banks.","start":"benchmark"},"s3":{"description":"What it means for Bank al Etihad: impact, trust and cashflow.","start":"jordan"},"s4":{"description":"Who it serves and where it sits in the digital journey.","start":"segments"},"s5":{"description":"The agents, the first release and the decision.","start":"agents"}},"faces":{"space-grotesk":{"family":"Space Grotesk","href":"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600;700&family=Poppins:ital,wght@1,800&display=swap"},"inter":{"family":"Inter","href":"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600;700&family=Poppins:ital,wght@1,800&display=swap"},"poppins":{"family":"Poppins","href":"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600;700&family=Poppins:ital,wght@1,800&display=swap"},"cairo":{"family":"Cairo","href":"https://fonts.googleapis.com/css2?family=Cairo:wght@800&display=swap"}},"designSystems":[]}
+{
+  "v": 5,
+  "attachments": {},
+  "createdOnFiles": {
+    "at": "2026-12-07T10:34:57Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "cairo": {
+      "family": "Cairo",
+      "href": "https://fonts.googleapis.com/css2?family=Cairo:wght@800&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600;700&family=Poppins:ital,wght@1,800&display=swap"
+    },
+    "poppins": {
+      "family": "Poppins",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600;700&family=Poppins:ital,wght@1,800&display=swap"
+    },
+    "space-grotesk": {
+      "family": "Space Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600;700&family=Poppins:ital,wght@1,800&display=swap"
+    }
+  },
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "cover",
+    "why",
+    "agentlist",
+    "agents",
+    "segments",
+    "links",
+    "app",
+    "jordan",
+    "cashflow",
+    "release",
+    "next",
+    "benchmark",
+    "bankvalue"
+  ],
+  "sections": {
+    "s1": {
+      "description": "What Etihad Everywhere is.",
+      "start": "cover"
+    },
+    "s2": {
+      "before": "jordan",
+      "description": "What similar programs did for global banks.",
+      "seq": 0,
+      "start": null
+    },
+    "s3": {
+      "description": "What it means for Bank al Etihad: impact, trust and cashflow.",
+      "start": "jordan"
+    },
+    "s4": {
+      "before": "release",
+      "description": "Who it serves and where it sits in the digital journey.",
+      "seq": 0,
+      "start": null
+    },
+    "s5": {
+      "before": null,
+      "description": "The agents, the first release and the decision.",
+      "start": "release"
+    }
+  },
+  "title": "Etihad Everywhere — Program Deck"
+}

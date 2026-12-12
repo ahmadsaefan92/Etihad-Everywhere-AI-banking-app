@@ -119,3 +119,8 @@ table{font-family:'Inter',Arial,sans-serif;font-size:24px;color:var(--text);widt
 .pe{background:#5E0A22;border-radius:16px;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pe .pe-ar{font-family:Cairo,'Segoe UI',Tahoma,Arial,sans-serif;font-weight:800;font-size:24px;line-height:1.4;color:var(--ink);white-space:nowrap}
 .pe .pe-n{font-family:'Space Grotesk',Arial,sans-serif;font-size:28px;font-weight:700;color:var(--or)}
+/* value, persona, why and advantage (slide 2) */
+.why-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.card.why{padding:24px 28px;gap:10px}
+.why .why-l{font-size:24px;line-height:1.35;color:var(--muted)}
+.why .why-l b{color:var(--ink)}
