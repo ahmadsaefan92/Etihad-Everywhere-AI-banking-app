@@ -25,7 +25,7 @@ p{margin:0}
 .accent{color:var(--or)}
 .light .accent{color:var(--or-strong)}
 /* cover */
-section.cover{background:linear-gradient(130deg,#5E0A22 0%,#2A0E18 55%,#1A1216 100%);justify-content:center;gap:48px}
+section.cover{background:#161215;justify-content:center;gap:36px}
 .cover-logo{display:flex;align-items:center;gap:40px}
 .wordmark{font-family:'Poppins',Arial,sans-serif;font-style:italic;font-weight:800;font-size:120px;line-height:1.0;color:#EAD7BC}
 .wordmark2{font-family:'Poppins',Arial,sans-serif;font-style:italic;font-weight:800;font-size:96px;line-height:1.0;color:var(--or)}
@@ -74,3 +74,27 @@ table{font-family:'Inter',Arial,sans-serif;font-size:24px;color:var(--text);widt
 .step .a{font-size:24px;font-weight:700;color:var(--burg);line-height:1.3}
 .card.ev .big{font-size:56px}
 .statement{font-family:'Space Grotesk',Arial,sans-serif;font-size:72px;font-weight:700;line-height:1.1;color:var(--ink)}
+/* cover: the animated project logo (same as the presentation page), colours as on black */
+.cv-logo{margin:-24px 0 0 -40px}
+.cv-logo svg *{transform-box:fill-box;transform-origin:center}
+.cv-logo text{font-family:Poppins,'Segoe UI',Arial,sans-serif}
+.cv-logo text[direction="rtl"]{direction:rtl;font-family:Cairo,Tahoma,Arial,sans-serif}
+.cv-logo .pin{animation:cv-bob 3s ease-in-out infinite}
+.cv-logo .ros{animation:cv-glow 2.4s ease-in-out infinite}
+.cv-logo .r{animation:cv-rip 3s ease-out infinite}
+.cv-logo .r2{animation-delay:.5s}.cv-logo .r3{animation-delay:1s}
+.cv-logo .ray{animation:cv-ping 2s ease-in-out infinite}
+.cv-logo .d1{animation-delay:.15s}.cv-logo .d2{animation-delay:.3s}.cv-logo .d3{animation-delay:.45s}.cv-logo .d4{animation-delay:.6s}
+.cv-logo .gs{animation:cv-gs 3s ease-in-out infinite}
+.cv-logo .st{animation:cv-pop 4s ease-out infinite}
+.cv-logo .ring{animation:cv-rg 4s ease-out infinite;opacity:0}
+.cv-logo .ev{animation:cv-evg 4s ease-in-out infinite}
+@keyframes cv-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes cv-glow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,140,30,0))}50%{filter:drop-shadow(0 0 14px rgba(255,140,30,.95)) brightness(1.12)}}
+@keyframes cv-rip{0%{transform:scale(.4);opacity:0}30%{opacity:.9}100%{transform:scale(1.15);opacity:0}}
+@keyframes cv-ping{0%,100%{opacity:.2;transform:scale(.7)}40%{opacity:1;transform:scale(1.15)}}
+@keyframes cv-gs{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(.7);opacity:.25}}
+@keyframes cv-pop{0%{transform:scale(1)}6%{transform:scale(1.9)}18%,100%{transform:scale(1)}}
+@keyframes cv-rg{0%{transform:scale(1);opacity:0}4%{opacity:.9}22%,100%{transform:scale(3.4);opacity:0}}
+@keyframes cv-evg{0%,100%{filter:drop-shadow(0 5px 4px rgba(74,6,24,.28))}50%{filter:drop-shadow(0 5px 4px rgba(74,6,24,.28)) brightness(1.1)}}
+@media (prefers-reduced-motion:reduce){.cv-logo svg *{animation:none!important}.cv-logo .trav{display:none}}
