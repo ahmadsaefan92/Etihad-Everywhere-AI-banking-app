@@ -628,8 +628,8 @@ section[id]{scroll-margin-top:80px}
 @keyframes ee-rg{0%{transform:scale(1);opacity:0}4%{opacity:.9}22%,100%{transform:scale(3.4);opacity:0}}
 @keyframes ee-evg{0%,100%{filter:drop-shadow(0 5px 4px rgba(74,6,24,.28))}50%{filter:drop-shadow(0 5px 4px rgba(74,6,24,.28)) brightness(1.1)}}
 @media (prefers-reduced-motion:reduce){.ee-logo svg *{animation:none!important}.ee-logo .trav{display:none}}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ee-logo text[fill="#7A0C27"]{fill:#E8607F}}
-:root[data-theme="dark"] .ee-logo text[fill="#7A0C27"]{fill:#E8607F}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ee-logo text[fill="#7A0C27"]{fill:#EAD7BC}}
+:root[data-theme="dark"] .ee-logo text[fill="#7A0C27"]{fill:#EAD7BC}
 /* header brand: pin + wordmark */
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none}
 /* the app's Hub tile as the header mark: burgundy-to-orange tile, cream pin with the rosette, radar rings, glint */
@@ -640,7 +640,7 @@ section[id]{scroll-margin-top:80px}
 @keyframes btRadar{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.6);opacity:0}}@keyframes btGlint{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @media (prefers-reduced-motion:reduce){.brand-tile .bp,.brand-tile .bg{animation:none;opacity:0}}
 .brand-word{font-family:Poppins,"Segoe UI",Arial,sans-serif;font-style:italic;font-weight:800;font-size:1.08rem;white-space:nowrap}
-.brand-word b{color:var(--accent-text);font-weight:800}
+.brand-word b{color:#EAD7BC;font-weight:800}
 .brand-word i{color:var(--accent);font-style:italic}
 .top::after{background:linear-gradient(90deg,var(--brand-o1),var(--brand-o2),var(--gold))}
 .hero-name{gap:0}
@@ -3031,12 +3031,12 @@ function runRegression(){
     var b=savingsModel(heavy);if(b.best.net<0)return 'اقترح صافياً سالباً';
     var vals=[a.cardCb,a.discMissed,a.partnerCb,b.cardCb,b.best.net];for(var i=0;i<vals.length;i++)if(!isFinite(vals[i]))return 'قيمة غير رقمية';
     return true});
-  t('R25','الصفحة دائماً بالخلفية السوداء، وكلمات «الاتحاد / Etihad» بيرجندي فاتح مقروء','الهوية · خلفية سوداء ثابتة على كل الأجهزة',function(){
+  t('R25','الصفحة دائماً بالخلفية السوداء، وكلمة «Etihad» في الشعار بيج مقروء (مثل الكونسول)','الهوية · خلفية سوداء ثابتة على كل الأجهزة',function(){
     if(document.documentElement.getAttribute('data-theme')!=='dark')return 'الصفحة ليست مثبتة على الخلفية السوداء';
     function L(c){var m=c.match(/\d+(\.\d+)?/g).slice(0,3).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*m[0]+.7152*m[1]+.0722*m[2]}
     var b=document.querySelector('.brand-word b'),c=getComputedStyle(b).color,bg=getComputedStyle(document.body).backgroundColor;
     if(L(bg)>.02)return 'الخلفية ليست سوداء: '+bg;
-    if(!/232, 96, 127/.test(c))return 'لون Etihad '+c;
+    if(!/234, 215, 188/.test(c))return 'لون Etihad '+c;
     var r=(L(c)+.05)/(L(bg)+.05);return r>=4.5||('تباين Etihad '+r.toFixed(2))});
   t('R24','كل مرجع له نسخة وتاريخ سريان ومصدر ومالك، وكل قرار يحمل نسخة المراجع السارية لشهره','DAMA 08 · Reference Data',function(){
     for(var i=0;i<REF.sets.length;i++){var s=REF.sets[i];if(!s.version||!/^\d{4}-\d{2}-\d{2}$/.test(s.effective_from)||!s.source||!s.owner||!s.status)return 'مرجع ناقص: '+s.key}
