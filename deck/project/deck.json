@@ -37,6 +37,7 @@
     "question",
     "problem",
     "solution",
+    "moment",
     "app",
     "ai",
     "agentlist",
@@ -45,6 +46,7 @@
     "jordan",
     "benchmark",
     "release",
+    "demo",
     "next"
   ],
   "sections": {
