@@ -184,3 +184,7 @@ table{font-family:'Inter',Arial,sans-serif;font-size:24px;color:var(--text);widt
 .st-us .st-k{color:#FFB27A}
 .st-us h3,.st-us .st-i{color:#FFFFFF}
 .st-goal{background:#C2410C;color:#FFFFFF;border-radius:20px;padding:28px 36px;font-family:'Space Grotesk',Arial,sans-serif;font-size:34px;font-weight:700;line-height:1.25}
+/* agents slide in English */
+.ag .ag-t{font-family:'Space Grotesk',Arial,sans-serif;font-size:30px;font-weight:700;line-height:1.25;color:var(--or)}
+.card.ag{padding:20px 24px;gap:6px}
+.pe .pe-en{font-size:24px;font-weight:700;line-height:1.4;color:var(--ink);white-space:nowrap}
