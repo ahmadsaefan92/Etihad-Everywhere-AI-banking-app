@@ -124,3 +124,7 @@ table{font-family:'Inter',Arial,sans-serif;font-size:24px;color:var(--text);widt
 .card.why{padding:24px 28px;gap:10px}
 .why .why-l{font-size:24px;line-height:1.35;color:var(--muted)}
 .why .why-l b{color:var(--ink)}
+/* one question (slide 2) */
+.card.q-card{gap:16px;padding:36px}
+.q-card h3{font-size:40px;line-height:1.15;color:var(--ink)}
+.q-line{font-family:'Space Grotesk',Arial,sans-serif;font-size:36px;font-weight:700;color:var(--or)}

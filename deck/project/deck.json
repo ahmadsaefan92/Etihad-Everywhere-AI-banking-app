@@ -33,18 +33,19 @@
   "lists": "css",
   "order": [
     "cover",
+    "question",
     "why",
-    "agentlist",
-    "agents",
-    "segments",
-    "links",
-    "app",
+    "benchmark",
+    "bankvalue",
     "jordan",
     "cashflow",
+    "segments",
+    "agentlist",
+    "agents",
+    "links",
+    "app",
     "release",
-    "next",
-    "benchmark",
-    "bankvalue"
+    "next"
   ],
   "sections": {
     "s1": {
@@ -52,14 +53,16 @@
       "start": "cover"
     },
     "s2": {
-      "before": "jordan",
+      "before": "release",
       "description": "What similar programs did for global banks.",
       "seq": 0,
       "start": null
     },
     "s3": {
+      "before": "release",
       "description": "What it means for Bank al Etihad: impact, trust and cashflow.",
-      "start": "jordan"
+      "seq": 0,
+      "start": null
     },
     "s4": {
       "before": "release",
