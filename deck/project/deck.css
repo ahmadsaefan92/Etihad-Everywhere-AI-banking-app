@@ -169,3 +169,18 @@ table{font-family:'Inter',Arial,sans-serif;font-size:24px;color:var(--text);widt
 #problem .grid3,#solution .grid3,#benchmark .grid3{margin-top:24px}
 /* link pill at the top right (agents list: console, screenshots: app) */
 .top-link{position:absolute;top:44px;right:128px;padding:14px 30px;border-radius:999px;background:#C2410C;color:#FFFFFF;font-size:26px;font-weight:700}
+/* story (slide 2): started with, found, added */
+.st-top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
+.st-kpis{display:flex;gap:20px;flex:none}
+.st-kpi{background:#6E1530;border-radius:20px;padding:20px 28px;display:flex;flex-direction:column;gap:4px}
+.st-n{font-family:'Space Grotesk',Arial,sans-serif;font-size:52px;font-weight:700;line-height:1;color:#FFFFFF}
+.st-l{font-size:24px;color:#F6DCCB}
+.st-grid{flex:1;min-height:0}
+.card.st{padding:36px;gap:14px}
+.st .st-k{font-size:24px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--or-strong)}
+.st h3{font-size:40px;color:#6E1530}
+.st .st-i{font-size:28px;line-height:1.35;color:var(--text)}
+.light .card.st-us{background:#6E1530;border-color:#6E1530}
+.st-us .st-k{color:#FFB27A}
+.st-us h3,.st-us .st-i{color:#FFFFFF}
+.st-goal{background:#C2410C;color:#FFFFFF;border-radius:20px;padding:28px 36px;font-family:'Space Grotesk',Arial,sans-serif;font-size:34px;font-weight:700;line-height:1.25}

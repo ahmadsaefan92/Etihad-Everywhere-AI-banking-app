@@ -33,6 +33,7 @@
   "lists": "css",
   "order": [
     "cover",
+    "story",
     "question",
     "problem",
     "solution",
