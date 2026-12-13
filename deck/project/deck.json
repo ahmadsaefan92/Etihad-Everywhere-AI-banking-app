@@ -42,9 +42,9 @@
     "agentlist",
     "agents",
     "links",
-    "benchmark",
     "bankvalue",
     "jordan",
+    "benchmark",
     "release",
     "next"
   ],
@@ -62,8 +62,8 @@
       "start": "ai"
     },
     "s4": {
-      "description": "Global lessons, value for the bank and the base case.",
-      "start": "benchmark"
+      "description": "Value for the bank, the base case and global peers.",
+      "start": "bankvalue"
     },
     "s5": {
       "description": "The pilot and the decision.",

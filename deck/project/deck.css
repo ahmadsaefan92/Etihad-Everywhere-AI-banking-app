@@ -167,3 +167,5 @@ table{font-family:'Inter',Arial,sans-serif;font-size:24px;color:var(--text);widt
 #solution .so-n{font-size:96px}
 #solution .so .lbl,#benchmark .gb .lbl{font-size:32px}
 #problem .grid3,#solution .grid3,#benchmark .grid3{margin-top:24px}
+/* link pill at the top right (agents list: console, screenshots: app) */
+.top-link{position:absolute;top:44px;right:128px;padding:14px 30px;border-radius:999px;background:#C2410C;color:#FFFFFF;font-size:26px;font-weight:700}
