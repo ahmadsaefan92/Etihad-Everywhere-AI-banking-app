@@ -34,45 +34,39 @@
   "order": [
     "cover",
     "question",
-    "why",
-    "benchmark",
-    "bankvalue",
-    "jordan",
-    "cashflow",
+    "problem",
+    "solution",
+    "app",
     "segments",
+    "ai",
     "agentlist",
     "agents",
     "links",
-    "app",
+    "benchmark",
+    "bankvalue",
+    "jordan",
     "release",
     "next"
   ],
   "sections": {
     "s1": {
-      "description": "What Etihad Everywhere is.",
+      "description": "The question, the problem and our answer.",
       "start": "cover"
     },
     "s2": {
-      "before": "release",
-      "description": "What similar programs did for global banks.",
-      "seq": 0,
-      "start": null
+      "description": "How it works for customers, and who it serves.",
+      "start": "app"
     },
     "s3": {
-      "before": "release",
-      "description": "What it means for Bank al Etihad: impact, trust and cashflow.",
-      "seq": 0,
-      "start": null
+      "description": "The AI agents and the working system.",
+      "start": "ai"
     },
     "s4": {
-      "before": "release",
-      "description": "Who it serves and where it sits in the digital journey.",
-      "seq": 0,
-      "start": null
+      "description": "Global lessons, value for the bank and the base case.",
+      "start": "benchmark"
     },
     "s5": {
-      "before": null,
-      "description": "The agents, the first release and the decision.",
+      "description": "The pilot and the decision.",
       "start": "release"
     }
   },

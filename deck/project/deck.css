@@ -128,3 +128,42 @@ table{font-family:'Inter',Arial,sans-serif;font-size:24px;color:var(--text);widt
 .card.q-card{gap:16px;padding:36px}
 .q-card h3{font-size:40px;line-height:1.15;color:var(--ink)}
 .q-line{font-family:'Space Grotesk',Arial,sans-serif;font-size:36px;font-weight:700;color:var(--or)}
+/* judges flow: problem, solution, flow steps, benchmark, ROI */
+.card.pb{padding:36px;gap:14px}
+.pb-l{font-size:28px;line-height:1.35;color:var(--ink)}
+.light .pb-l{color:var(--text)}
+.light .q-line{color:var(--or-strong)}
+.light .card.pb .pb-l{color:var(--text)}
+.card.so{padding:40px;gap:16px}
+.so-n{font-family:'Space Grotesk',Arial,sans-serif;font-size:64px;font-weight:700;line-height:1;color:var(--or)}
+.so h3{font-size:44px;color:var(--ink)}
+.so .lbl{font-size:28px}
+.flow{display:flex;align-items:stretch;gap:12px}
+.fl{flex:1;min-width:0;background:var(--card);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.light .fl{background:#FFFFFF;border:1px solid #E3D3C6}
+.fl-t{font-family:'Space Grotesk',Arial,sans-serif;font-size:36px;font-weight:700;color:var(--or)}
+.light .fl-t{color:var(--or-strong)}
+.fl-d{font-size:24px;line-height:1.3;color:var(--muted)}
+.light .fl-d{color:var(--text2)}
+.fl-a{align-self:center;font-size:36px;font-weight:700;color:var(--or)}
+.light .fl-a{color:var(--or-strong)}
+.card.gb{gap:12px;padding:32px}
+.gb-b{font-family:'Space Grotesk',Arial,sans-serif;font-size:36px;font-weight:700;color:var(--ink)}
+.gb-b span{font-family:'Inter',Arial,sans-serif;font-size:24px;font-weight:600;color:var(--or)}
+.gb .lbl{font-size:26px}
+.card.gb-us{background:#5E0A22}
+.gb-us .gb-b{color:var(--or)}
+.gb-us .lbl{color:var(--ink)}
+.roi{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.ro{border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px;background:#FFFFFF;border:1px solid #E3D3C6}
+.ro.minus{background:#F6DCCB;border-color:#EBC3AA}
+.ro-s{font-family:'Space Grotesk',Arial,sans-serif;font-size:48px;font-weight:700;line-height:1;color:#1F7A4D}
+.ro.minus .ro-s{color:var(--burg)}
+.ro-t{font-size:26px;font-weight:700;line-height:1.25;color:var(--text)}
+.fx{font-size:28px;line-height:1.35;color:var(--text)}
+.fx b{color:var(--or-strong)}
+#problem .card.pb,#solution .card.so,#benchmark .card.gb{padding:44px}
+#problem .pb-l{font-size:34px}
+#solution .so-n{font-size:96px}
+#solution .so .lbl,#benchmark .gb .lbl{font-size:32px}
+#problem .grid3,#solution .grid3,#benchmark .grid3{margin-top:24px}
