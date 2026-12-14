@@ -33,8 +33,8 @@
   "lists": "css",
   "order": [
     "cover",
+    "benchmark",
     "story",
-    "question",
     "problem",
     "solution",
     "app",
@@ -43,17 +43,16 @@
     "agents",
     "bankvalue",
     "jordan",
-    "benchmark",
     "release",
     "next"
   ],
   "sections": {
     "s1": {
-      "description": "The question, the problem and our answer.",
+      "description": "Global context, our story, the problem and our answer.",
       "start": "cover"
     },
     "s2": {
-      "description": "How it works for customers, and who it serves.",
+      "description": "How it works for customers.",
       "start": "app"
     },
     "s3": {
@@ -61,7 +60,7 @@
       "start": "ai"
     },
     "s4": {
-      "description": "Value for the bank, the base case and global peers.",
+      "description": "Value for the bank and the base case.",
       "start": "bankvalue"
     },
     "s5": {
