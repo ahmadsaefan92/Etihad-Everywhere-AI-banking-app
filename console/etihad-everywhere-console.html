@@ -1808,7 +1808,7 @@ VIEWS.services=function(){
   var mg=svcSet('planAdvice','minGain'),outN=0;S.outbox.forEach(function(b){outN+=(b.items||[]).length});
   var use={savings:fmt(S.dec.length)+' عميل',planAdvice:fmt(S.dec.filter(function(d){return d.act!=='stay'&&Math.abs(d.gain)>=mg}).length)+' نصيحة',vault:fmt(t.vault)+' تذكير',
     nearMe:fmt(activeCatalog().length)+' عرض معتمد',easyPay:'5 وكلاء',locationAlerts:fmt(lg.filter(function(x){return x.decision==='sent'}).length)+' اليوم',
-    monthlyMsgRun:'',aiWriter:(function(){var s=lg.filter(function(x){return x.decision==='sent'});return s.length?fmt(s.filter(function(x){return x.writer==='claude'}).length/s.length*100)+'% Claude':'—'})(),monthlyMsg:fmt(outN)+' رسالة'};
+    monthlyMsgRun:'',aiWriter:(function(){var s=lg.filter(function(x){return x.decision==='sent'});return s.length?fmt(s.filter(function(x){return x.writer==='claude'}).length/s.length*100)+'% Claude':'—'})(),monthlyMsg:fmt(outN)+' رسالة',personaTips:fmt(S.dec.length)+' شخصية محسوبة'};
   var on=SERVICES.filter(function(s){return svcOn(s.id)}).length;
   var chs=[];SERVICES.forEach(function(s){if(chs.indexOf(s.ch)<0)chs.push(s.ch)});
   return head('Services','خدمات التطبيق')+seg+
@@ -1816,7 +1816,7 @@ VIEWS.services=function(){
   chs.map(function(ch){return '<section class="svc-grp" aria-label="'+ch+'"><h2 class="svc-ch">'+ch+'</h2><ul class="svc-list">'+SERVICES.filter(function(s){return s.ch===ch}).map(function(s){
     var o=svcOn(s.id),r=svcRaw(s.id);
     return '<li class="svc'+(o?'':' off')+'"><div class="svc-main"><span class="svc-t"><b>'+s.name+'</b><small class="ltr">'+s.en+'</small></span><span class="svc-w">'+s.where+'</span></div>'+
-      '<span class="svc-use data">'+use[s.id]+'</span>'+
+      '<span class="svc-use data">'+(use[s.id]!=null?use[s.id]:'—')+'</span>'+
       '<button type="button" class="sw" role="switch" aria-checked="'+o+'" data-act="svc-toggle" data-id="'+s.id+'" aria-label="'+(o?'أوقف':'شغّل')+' '+s.name+'"'+dis()+'><i aria-hidden="true"></i></button>'+
       (s.set?'<details class="svc-set"><summary>الإعدادات'+(r.at?' <span class="muted sm">· آخر تعديل '+esc(String(r.at).slice(5,16).replace('T',' '))+'</span>':'')+'</summary><div class="form">'+Object.keys(s.set).map(function(k){var sp=s.set[k];
         return '<div class="field"><label for="sv-'+s.id+'-'+k+'">'+sp.l+' <span class="muted sm">('+sp.min+'–'+sp.max+')</span></label><input id="sv-'+s.id+'-'+k+'" type="number" inputmode="decimal" min="'+sp.min+'" max="'+sp.max+'" step="'+sp.step+'" value="'+svcSet(s.id,k)+'"'+(CAN.write?'':' disabled')+'></div>'}).join('')+
