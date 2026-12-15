@@ -41,7 +41,6 @@
     "ai",
     "agentlist",
     "agents",
-    "bankvalue",
     "jordan",
     "release",
     "next"
@@ -60,8 +59,9 @@
       "start": "ai"
     },
     "s4": {
+      "before": null,
       "description": "Value for the bank and the base case.",
-      "start": "bankvalue"
+      "start": "jordan"
     },
     "s5": {
       "description": "The pilot and the decision.",
